@@ -6,48 +6,49 @@
 
 @layer base {
   :root {
-    --background: 220 12% 10%; /* Chumbo Dark / Lead */
+    /* Premium Dark Mode Palette: Lead (Chumbo) and Deep Blue */
+    --background: 222 20% 8%; /* Lead Dark */
     --foreground: 210 40% 98%;
-    --card: 220 12% 13%;
+    --card: 222 20% 12%;
     --card-foreground: 210 40% 98%;
-    --popover: 220 12% 13%;
+    --popover: 222 20% 12%;
     --popover-foreground: 210 40% 98%;
-    --primary: 215 85% 35%; /* Deep Blue */
+    --primary: 215 90% 45%; /* Deep Blue */
     --primary-foreground: 210 40% 98%;
-    --secondary: 220 12% 16%;
+    --secondary: 222 20% 16%;
     --secondary-foreground: 210 40% 98%;
-    --muted: 220 12% 18%;
+    --muted: 222 20% 18%;
     --muted-foreground: 215 20% 70%;
-    --accent: 215 85% 35%;
+    --accent: 215 90% 45%;
     --accent-foreground: 210 40% 98%;
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 210 40% 98%;
-    --border: 220 12% 20%;
-    --input: 220 12% 20%;
-    --ring: 215 85% 45%;
+    --border: 222 20% 20%;
+    --input: 222 20% 20%;
+    --ring: 215 90% 55%;
     --radius: 0.5rem;
   }
 
   .dark {
-    --background: 220 12% 10%;
+    --background: 222 20% 8%;
     --foreground: 210 40% 98%;
-    --card: 220 12% 13%;
+    --card: 222 20% 12%;
     --card-foreground: 210 40% 98%;
-    --popover: 220 12% 13%;
+    --popover: 222 20% 12%;
     --popover-foreground: 210 40% 98%;
-    --primary: 215 85% 35%;
+    --primary: 215 90% 45%;
     --primary-foreground: 210 40% 98%;
-    --secondary: 220 12% 16%;
+    --secondary: 222 20% 16%;
     --secondary-foreground: 210 40% 98%;
-    --muted: 220 12% 18%;
+    --muted: 222 20% 18%;
     --muted-foreground: 215 20% 70%;
-    --accent: 215 85% 35%;
+    --accent: 215 90% 45%;
     --accent-foreground: 210 40% 98%;
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 210 40% 98%;
-    --border: 220 12% 20%;
-    --input: 220 12% 20%;
-    --ring: 215 85% 45%;
+    --border: 222 20% 20%;
+    --input: 222 20% 20%;
+    --ring: 215 90% 55%;
   }
 
   * {
