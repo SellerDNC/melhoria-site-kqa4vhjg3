@@ -26480,7 +26480,7 @@ function Hero() {
 								"data-uid": "src/components/sections/Hero.tsx:23:13",
 								"data-prohibitions": "[]",
 								className: "text-[10px] md:text-xs font-medium text-primary uppercase tracking-[0.3em]",
-								children: "Excelência em Reabilitação"
+								children: "Excelencia em Odontologia Estética"
 							})]
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("h1", {
@@ -29075,4 +29075,4 @@ var App = () => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(BrowserRouter, {
 }));
 //#endregion
 
-//# sourceMappingURL=index-DB8eb1s2.js.map
+//# sourceMappingURL=index-B7pcOgZE.js.map

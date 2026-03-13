@@ -21,7 +21,7 @@ export function Hero() {
           <div className="flex items-center gap-4 mb-8">
             <span className="h-[1px] w-12 bg-primary block"></span>
             <span className="text-[10px] md:text-xs font-medium text-primary uppercase tracking-[0.3em]">
-              Excelência em Reabilitação
+              Excelencia em Odontologia Estética
             </span>
           </div>
 
