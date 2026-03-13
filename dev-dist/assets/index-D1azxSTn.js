@@ -25836,28 +25836,17 @@ function Header() {
 		window.addEventListener("scroll", handleScroll);
 		return () => window.removeEventListener("scroll", handleScroll);
 	}, []);
-	const navLinks = [
-		{
-			name: "Início",
-			href: "#home"
-		},
-		{
-			name: "Tratamentos",
-			href: "#treatments"
-		},
-		{
-			name: "Sobre",
-			href: "#about"
-		},
-		{
-			name: "Depoimentos",
-			href: "#testimonials"
-		}
-	];
+	const navLinks = [{
+		name: "Dr. André Godoy",
+		href: "#sobre"
+	}, {
+		name: "Tratamentos",
+		href: "#especialidades"
+	}];
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("header", {
-		"data-uid": "src/components/layout/Header.tsx:26:5",
+		"data-uid": "src/components/layout/Header.tsx:24:5",
 		"data-prohibitions": "[editContent]",
-		className: `fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${isScrolled ? "bg-white/95 backdrop-blur-md shadow-sm py-4" : "bg-transparent py-6"}`,
+		className: `fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${isScrolled ? "bg-background/95 backdrop-blur-md shadow-sm py-4 border-b border-border/50" : "bg-transparent py-6"}`,
 		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 			"data-uid": "src/components/layout/Header.tsx:31:7",
 			"data-prohibitions": "[editContent]",
@@ -25875,19 +25864,19 @@ function Header() {
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 							"data-uid": "src/components/layout/Header.tsx:34:13",
 							"data-prohibitions": "[]",
-							className: "text-2xl md:text-3xl font-serif font-bold text-slate-900 leading-none",
+							className: "text-2xl md:text-3xl font-serif font-light text-foreground leading-none",
 							children: "André Godoy"
 						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 							"data-uid": "src/components/layout/Header.tsx:37:13",
 							"data-prohibitions": "[]",
-							className: "text-xs md:text-sm font-medium text-primary mt-1 uppercase tracking-wider",
+							className: "text-[10px] md:text-xs font-medium text-primary mt-1.5 uppercase tracking-[0.2em]",
 							children: "Odontologia Avançada"
 						})]
 					}),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("nav", {
 						"data-uid": "src/components/layout/Header.tsx:43:11",
 						"data-prohibitions": "[editContent]",
-						className: "hidden md:flex items-center space-x-8",
+						className: "hidden md:flex items-center space-x-10",
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("ul", {
 							"data-uid": "src/components/layout/Header.tsx:44:13",
 							"data-prohibitions": "[editContent]",
@@ -25899,7 +25888,7 @@ function Header() {
 									"data-uid": "src/components/layout/Header.tsx:47:19",
 									"data-prohibitions": "[editContent]",
 									href: link.href,
-									className: "text-sm font-medium text-slate-700 hover:text-primary transition-colors",
+									className: "text-xs font-medium text-foreground/80 hover:text-primary transition-colors uppercase tracking-[0.15em]",
 									children: link.name
 								})
 							}, link.name))
@@ -25909,7 +25898,7 @@ function Header() {
 							children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Button, {
 								"data-uid": "src/components/layout/Header.tsx:57:15",
 								"data-prohibitions": "[]",
-								className: "shadow-md hover:shadow-lg transition-all",
+								className: "rounded-none text-[10px] uppercase tracking-[0.2em] font-medium h-12 px-6 shadow-md hover:shadow-lg transition-all",
 								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Phone, {
 									"data-uid": "src/components/layout/Header.tsx:58:17",
 									"data-prohibitions": "[editContent]",
@@ -25921,7 +25910,7 @@ function Header() {
 					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 						"data-uid": "src/components/layout/Header.tsx:65:11",
 						"data-prohibitions": "[editContent]",
-						className: "md:hidden z-50 p-2 text-slate-700",
+						className: "md:hidden z-50 p-2 text-foreground",
 						onClick: () => setIsMobileMenuOpen(!isMobileMenuOpen),
 						"aria-label": "Toggle menu",
 						children: isMobileMenuOpen ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(X, {
@@ -25939,7 +25928,7 @@ function Header() {
 		}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 			"data-uid": "src/components/layout/Header.tsx:76:7",
 			"data-prohibitions": "[editContent]",
-			className: `fixed inset-0 bg-white z-40 transition-transform duration-300 ease-in-out md:hidden flex flex-col justify-center items-center ${isMobileMenuOpen ? "translate-x-0" : "translate-x-full"}`,
+			className: `fixed inset-0 bg-background z-40 transition-transform duration-500 ease-in-out md:hidden flex flex-col justify-center items-center ${isMobileMenuOpen ? "translate-x-0" : "translate-x-full"}`,
 			children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("nav", {
 				"data-uid": "src/components/layout/Header.tsx:81:9",
 				"data-prohibitions": "[editContent]",
@@ -25948,13 +25937,13 @@ function Header() {
 					"data-uid": "src/components/layout/Header.tsx:83:13",
 					"data-prohibitions": "[editContent]",
 					href: link.href,
-					className: "text-2xl font-serif font-medium text-slate-900 hover:text-primary transition-colors",
+					className: "text-2xl font-serif font-light text-foreground hover:text-primary transition-colors",
 					onClick: () => setIsMobileMenuOpen(false),
 					children: link.name
 				}, link.name)), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 					"data-uid": "src/components/layout/Header.tsx:92:11",
 					"data-prohibitions": "[]",
-					className: "w-full pt-8 border-t border-slate-100",
+					className: "w-full pt-10 mt-4 border-t border-border/50",
 					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ContactDialog, {
 						"data-uid": "src/components/layout/Header.tsx:93:13",
 						"data-prohibitions": "[]",
@@ -25962,11 +25951,11 @@ function Header() {
 							"data-uid": "src/components/layout/Header.tsx:94:15",
 							"data-prohibitions": "[]",
 							size: "lg",
-							className: "w-full text-lg",
+							className: "w-full h-14 rounded-none text-xs uppercase tracking-[0.2em]",
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Phone, {
-								"data-uid": "src/components/layout/Header.tsx:95:17",
+								"data-uid": "src/components/layout/Header.tsx:98:17",
 								"data-prohibitions": "[editContent]",
-								className: "w-5 h-5 mr-2"
+								className: "w-4 h-4 mr-2"
 							}), "Agendar Consulta"]
 						})
 					})
@@ -26310,7 +26299,7 @@ function Hero() {
 		"data-uid": "src/components/sections/Hero.tsx:8:5",
 		"data-prohibitions": "[editContent]",
 		id: "home",
-		className: "relative min-h-[90vh] md:min-h-screen flex items-center pt-24 pb-16 overflow-hidden bg-slate-50",
+		className: "relative min-h-[90vh] md:min-h-screen flex items-center pt-24 pb-16 overflow-hidden bg-background",
 		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 			"data-uid": "src/components/sections/Hero.tsx:13:7",
 			"data-prohibitions": "[editContent]",
@@ -26318,17 +26307,17 @@ function Hero() {
 			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 				"data-uid": "src/components/sections/Hero.tsx:14:9",
 				"data-prohibitions": "[editContent]",
-				className: "absolute inset-0 bg-cover bg-[center_top_10%] md:bg-[right_15%_top_15%] bg-no-repeat opacity-45 mix-blend-multiply",
+				className: "absolute inset-0 bg-cover bg-[center_top_10%] md:bg-[right_15%_top_15%] bg-no-repeat opacity-30 grayscale mix-blend-luminosity",
 				style: { backgroundImage: `url(${_1x1_4_1562c_default})` }
 			}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 				"data-uid": "src/components/sections/Hero.tsx:19:9",
 				"data-prohibitions": "[editContent]",
-				className: "absolute inset-0 bg-gradient-to-t from-slate-50 via-slate-50/85 to-slate-50/20 md:bg-gradient-to-r md:from-slate-50 md:via-slate-50/90 md:to-transparent"
+				className: "absolute inset-0 bg-gradient-to-t from-background via-background/80 to-background/20 md:bg-gradient-to-r md:from-background md:via-background/70 md:to-transparent"
 			})]
 		}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 			"data-uid": "src/components/sections/Hero.tsx:22:7",
 			"data-prohibitions": "[editContent]",
-			className: "container relative z-10 mx-auto px-4 md:px-6",
+			className: "container relative z-10 mx-auto px-6 md:px-12",
 			children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 				"data-uid": "src/components/sections/Hero.tsx:23:9",
 				"data-prohibitions": "[editContent]",
@@ -26336,12 +26325,12 @@ function Hero() {
 				children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 					"data-uid": "src/components/sections/Hero.tsx:24:11",
 					"data-prohibitions": "[editContent]",
-					className: "flex flex-col items-start space-y-8 animate-fade-in-up",
+					className: "flex flex-col items-start space-y-10 animate-fade-in-up",
 					children: [
 						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 							"data-uid": "src/components/sections/Hero.tsx:25:13",
 							"data-prohibitions": "[]",
-							className: "inline-flex items-center space-x-2 bg-white/90 backdrop-blur-sm px-4 py-2 rounded-full border border-slate-200 shadow-sm",
+							className: "inline-flex items-center space-x-3 bg-card/40 backdrop-blur-md px-5 py-2 border border-border/50 shadow-sm rounded-none",
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 								"data-uid": "src/components/sections/Hero.tsx:26:15",
 								"data-prohibitions": "[editContent]",
@@ -26349,106 +26338,107 @@ function Hero() {
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 								"data-uid": "src/components/sections/Hero.tsx:27:15",
 								"data-prohibitions": "[]",
-								className: "text-sm font-medium text-slate-800",
+								className: "text-[10px] font-medium text-foreground uppercase tracking-[0.2em]",
 								children: "Agende sua avaliação hoje"
 							})]
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							"data-uid": "src/components/sections/Hero.tsx:30:13",
+							"data-uid": "src/components/sections/Hero.tsx:32:13",
 							"data-prohibitions": "[]",
-							className: "space-y-4",
+							className: "space-y-6",
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("h1", {
-								"data-uid": "src/components/sections/Hero.tsx:31:15",
+								"data-uid": "src/components/sections/Hero.tsx:33:15",
 								"data-prohibitions": "[]",
-								className: "text-5xl md:text-6xl lg:text-7xl font-serif font-bold text-slate-900 leading-tight tracking-tight drop-shadow-sm",
+								className: "text-5xl md:text-6xl lg:text-7xl font-serif font-light text-foreground leading-[1.1] tracking-tight drop-shadow-sm",
 								children: ["Excelência em ", /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-									"data-uid": "src/components/sections/Hero.tsx:32:31",
+									"data-uid": "src/components/sections/Hero.tsx:34:31",
 									"data-prohibitions": "[]",
 									className: "text-primary italic block mt-2",
 									children: "Implantes"
 								})]
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-								"data-uid": "src/components/sections/Hero.tsx:34:15",
+								"data-uid": "src/components/sections/Hero.tsx:36:15",
 								"data-prohibitions": "[]",
-								className: "text-lg md:text-xl text-slate-800 max-w-lg leading-relaxed font-medium",
+								className: "text-lg md:text-xl text-muted-foreground max-w-lg leading-relaxed font-light",
 								children: "Recupere sua autoestima e qualidade de vida com tratamentos odontológicos avançados e personalizados para você."
 							})]
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							"data-uid": "src/components/sections/Hero.tsx:40:13",
+							"data-uid": "src/components/sections/Hero.tsx:42:13",
 							"data-prohibitions": "[]",
 							className: "flex flex-col sm:flex-row gap-4 w-full sm:w-auto pt-2",
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ContactDialog, {
-								"data-uid": "src/components/sections/Hero.tsx:41:15",
+								"data-uid": "src/components/sections/Hero.tsx:43:15",
 								"data-prohibitions": "[]",
 								children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Button, {
-									"data-uid": "src/components/sections/Hero.tsx:42:17",
+									"data-uid": "src/components/sections/Hero.tsx:44:17",
 									"data-prohibitions": "[]",
 									size: "lg",
-									className: "w-full sm:w-auto text-base group shadow-lg hover:shadow-xl transition-all duration-300 h-14 px-8",
+									className: "w-full sm:w-auto text-[11px] uppercase tracking-[0.2em] font-medium rounded-none bg-primary text-primary-foreground hover:bg-primary/90 transition-all duration-300 h-14 px-8 group",
 									children: ["Agendar Consulta", /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ArrowRight, {
-										"data-uid": "src/components/sections/Hero.tsx:47:19",
+										"data-uid": "src/components/sections/Hero.tsx:49:19",
 										"data-prohibitions": "[editContent]",
-										className: "ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform"
+										className: "ml-3 h-4 w-4 group-hover:translate-x-1 transition-transform"
 									})]
 								})
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
-								"data-uid": "src/components/sections/Hero.tsx:50:15",
+								"data-uid": "src/components/sections/Hero.tsx:52:15",
 								"data-prohibitions": "[]",
 								size: "lg",
 								variant: "outline",
-								className: "w-full sm:w-auto text-base bg-white/70 backdrop-blur-sm hover:bg-white border-slate-300 h-14 px-8",
+								className: "w-full sm:w-auto text-[11px] uppercase tracking-[0.2em] font-medium rounded-none bg-transparent text-foreground hover:bg-transparent border-border hover:border-primary hover:text-primary transition-all duration-300 h-14 px-8",
 								asChild: true,
 								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", {
-									"data-uid": "src/components/sections/Hero.tsx:56:17",
+									"data-uid": "src/components/sections/Hero.tsx:58:17",
 									"data-prohibitions": "[]",
-									href: "#treatments",
+									href: "#especialidades",
 									children: "Conhecer Tratamentos"
 								})
 							})]
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							"data-uid": "src/components/sections/Hero.tsx:60:13",
+							"data-uid": "src/components/sections/Hero.tsx:62:13",
 							"data-prohibitions": "[editContent]",
-							className: "flex items-center space-x-4 pt-6 border-t border-slate-300/60 w-full max-w-md",
+							className: "flex items-center space-x-6 pt-8 border-t border-border/50 w-full max-w-md",
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-								"data-uid": "src/components/sections/Hero.tsx:61:15",
+								"data-uid": "src/components/sections/Hero.tsx:63:15",
 								"data-prohibitions": "[editContent]",
-								className: "flex -space-x-3",
+								className: "flex -space-x-4",
 								children: [
 									1,
 									2,
 									3,
 									4
 								].map((i) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
-									"data-uid": "src/components/sections/Hero.tsx:63:19",
+									"data-uid": "src/components/sections/Hero.tsx:65:19",
 									"data-prohibitions": "[editContent]",
 									src: `https://img.usecurling.com/ppl/thumbnail?gender=${i % 2 === 0 ? "male" : "female"}&seed=${i + 15}`,
 									alt: "Paciente",
-									className: "w-12 h-12 rounded-full border-2 border-white shadow-sm"
+									className: "w-12 h-12 rounded-full border-2 border-background shadow-sm grayscale opacity-80"
 								}, i))
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								"data-uid": "src/components/sections/Hero.tsx:71:15",
+								"data-uid": "src/components/sections/Hero.tsx:73:15",
 								"data-prohibitions": "[editContent]",
 								className: "flex flex-col",
 								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-									"data-uid": "src/components/sections/Hero.tsx:72:17",
+									"data-uid": "src/components/sections/Hero.tsx:74:17",
 									"data-prohibitions": "[editContent]",
-									className: "flex items-center space-x-1",
+									className: "flex items-center space-x-1 mb-1",
 									children: [...Array(5)].map((_, i) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Star, {
-										"data-uid": "src/components/sections/Hero.tsx:74:21",
+										"data-uid": "src/components/sections/Hero.tsx:76:21",
 										"data-prohibitions": "[editContent]",
-										className: "w-4 h-4 fill-amber-400 text-amber-400"
+										className: "w-3.5 h-3.5 fill-primary text-primary"
 									}, i))
 								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-									"data-uid": "src/components/sections/Hero.tsx:77:17",
+									"data-uid": "src/components/sections/Hero.tsx:79:17",
 									"data-prohibitions": "[]",
-									className: "text-sm font-medium text-slate-800 mt-1",
+									className: "text-xs font-medium text-foreground/80 uppercase tracking-wider",
 									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("strong", {
-										"data-uid": "src/components/sections/Hero.tsx:78:19",
+										"data-uid": "src/components/sections/Hero.tsx:80:19",
 										"data-prohibitions": "[]",
+										className: "text-primary font-bold",
 										children: "+500"
-									}), " pacientes sorrindo"]
+									}), " pacientes"]
 								})]
 							})]
 						})
@@ -28731,4 +28721,4 @@ var App = () => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(BrowserRouter, {
 }));
 //#endregion
 
-//# sourceMappingURL=index-B0-Afq0v.js.map
+//# sourceMappingURL=index-D1azxSTn.js.map
