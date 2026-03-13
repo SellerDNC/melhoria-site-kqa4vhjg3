@@ -1,129 +1,103 @@
 import { useState, useEffect } from 'react'
-import { useLocation, useNavigate } from 'react-router-dom'
-import { Menu } from 'lucide-react'
+import { Menu, X, Phone } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import { Sheet, SheetContent, SheetTrigger, SheetTitle } from '@/components/ui/sheet'
-import { cn } from '@/lib/utils'
-import ContactDialog from '@/components/ContactDialog'
-
-const navLinks = [
-  { name: 'Início', path: '#inicio' },
-  { name: 'Dr. André Godoy', path: '#sobre' },
-  { name: 'Tratamentos', path: '#especialidades' },
-  { name: 'Contato', path: '#contato' },
-]
+import { ContactDialog } from '@/components/ContactDialog'
 
 export function Header() {
-  const [scrolled, setScrolled] = useState(false)
-  const [isOpen, setIsOpen] = useState(false)
-  const location = useLocation()
-  const navigate = useNavigate()
+  const [isScrolled, setIsScrolled] = useState(false)
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
 
   useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 50)
+      setIsScrolled(window.scrollY > 20)
     }
     window.addEventListener('scroll', handleScroll)
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
 
-  const handleNavClick = (path: string) => {
-    setIsOpen(false)
-    if (location.pathname !== '/') {
-      navigate('/')
-      setTimeout(() => {
-        document.querySelector(path)?.scrollIntoView({ behavior: 'smooth' })
-      }, 100)
-    } else {
-      document.querySelector(path)?.scrollIntoView({ behavior: 'smooth' })
-    }
-  }
+  const navLinks = [
+    { name: 'Início', href: '#home' },
+    { name: 'Tratamentos', href: '#treatments' },
+    { name: 'Sobre', href: '#about' },
+    { name: 'Depoimentos', href: '#testimonials' },
+  ]
 
   return (
     <header
-      className={cn(
-        'fixed top-0 w-full z-50 transition-all duration-700 border-b',
-        scrolled
-          ? 'bg-background/95 backdrop-blur-md border-border/50 py-4 shadow-2xl'
-          : 'bg-gradient-to-b from-background/90 to-transparent border-transparent py-6',
-      )}
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+        isScrolled ? 'bg-white/95 backdrop-blur-md shadow-sm py-4' : 'bg-transparent py-6'
+      }`}
     >
-      <div className="container mx-auto px-6 md:px-12 flex items-center justify-between">
-        <div
-          onClick={() => handleNavClick('#inicio')}
-          className="flex items-center gap-3 cursor-pointer group"
-        >
-          <div className="flex flex-col">
-            <span className="font-serif font-medium text-2xl tracking-[0.15em] text-foreground uppercase leading-none group-hover:text-primary transition-colors duration-500">
+      <div className="container mx-auto px-4 md:px-6">
+        <div className="flex items-center justify-between">
+          <a href="#home" className="flex flex-col z-50">
+            <span className="text-2xl md:text-3xl font-serif font-bold text-slate-900 leading-none">
               André Godoy
             </span>
-            <span className="text-[9px] tracking-[0.4em] text-primary uppercase mt-2 opacity-80">
+            <span className="text-xs md:text-sm font-medium text-primary mt-1 uppercase tracking-wider">
               Odontologia Avançada
             </span>
-          </div>
-        </div>
+          </a>
 
-        <nav className="hidden lg:flex items-center gap-10">
-          {navLinks.map((link) => (
-            <button
-              key={link.path}
-              onClick={() => handleNavClick(link.path)}
-              className="text-[11px] font-medium transition-colors hover:text-primary text-foreground/90 uppercase tracking-[0.2em]"
-            >
-              {link.name}
-            </button>
-          ))}
-          <ContactDialog
-            trigger={
-              <Button
-                variant="outline"
-                className="border-primary text-primary hover:bg-primary hover:text-primary-foreground tracking-[0.15em] uppercase text-[10px] h-10 px-8 rounded-none transition-all duration-500"
-              >
-                Agendar
-              </Button>
-            }
-          />
-        </nav>
-
-        <div className="lg:hidden">
-          <Sheet open={isOpen} onOpenChange={setIsOpen}>
-            <SheetTrigger asChild>
-              <Button
-                variant="ghost"
-                size="icon"
-                className="text-foreground hover:bg-transparent hover:text-primary transition-colors"
-              >
-                <Menu size={32} strokeWidth={1.5} />
-              </Button>
-            </SheetTrigger>
-            <SheetContent
-              side="right"
-              className="flex flex-col gap-8 pt-20 bg-background/95 backdrop-blur-xl border-l-border/50 w-full sm:w-[400px]"
-            >
-              <SheetTitle className="sr-only">Menu</SheetTitle>
-              <nav className="flex flex-col gap-8">
-                {navLinks.map((link) => (
-                  <button
-                    key={link.path}
-                    onClick={() => handleNavClick(link.path)}
-                    className="text-2xl font-serif font-light tracking-wide transition-colors hover:text-primary text-left text-foreground"
+          {/* Desktop Nav */}
+          <nav className="hidden md:flex items-center space-x-8">
+            <ul className="flex items-center space-x-8">
+              {navLinks.map((link) => (
+                <li key={link.name}>
+                  <a
+                    href={link.href}
+                    className="text-sm font-medium text-slate-700 hover:text-primary transition-colors"
                   >
                     {link.name}
-                  </button>
-                ))}
-              </nav>
-              <div className="mt-auto pb-12 flex flex-col gap-6">
-                <ContactDialog
-                  trigger={
-                    <Button className="w-full h-14 text-sm font-medium tracking-[0.2em] uppercase rounded-none bg-primary text-primary-foreground hover:bg-primary/90">
-                      Agendar Avaliação
-                    </Button>
-                  }
-                />
-              </div>
-            </SheetContent>
-          </Sheet>
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <ContactDialog>
+              <Button className="shadow-md hover:shadow-lg transition-all">
+                <Phone className="w-4 h-4 mr-2" />
+                Agendar
+              </Button>
+            </ContactDialog>
+          </nav>
+
+          {/* Mobile Menu Button */}
+          <button
+            className="md:hidden z-50 p-2 text-slate-700"
+            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+            aria-label="Toggle menu"
+          >
+            {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+          </button>
         </div>
+      </div>
+
+      {/* Mobile Nav */}
+      <div
+        className={`fixed inset-0 bg-white z-40 transition-transform duration-300 ease-in-out md:hidden flex flex-col justify-center items-center ${
+          isMobileMenuOpen ? 'translate-x-0' : 'translate-x-full'
+        }`}
+      >
+        <nav className="flex flex-col items-center space-y-8 w-full px-6">
+          {navLinks.map((link) => (
+            <a
+              key={link.name}
+              href={link.href}
+              className="text-2xl font-serif font-medium text-slate-900 hover:text-primary transition-colors"
+              onClick={() => setIsMobileMenuOpen(false)}
+            >
+              {link.name}
+            </a>
+          ))}
+          <div className="w-full pt-8 border-t border-slate-100">
+            <ContactDialog>
+              <Button size="lg" className="w-full text-lg">
+                <Phone className="w-5 h-5 mr-2" />
+                Agendar Consulta
+              </Button>
+            </ContactDialog>
+          </div>
+        </nav>
       </div>
     </header>
   )

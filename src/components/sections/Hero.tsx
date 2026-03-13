@@ -1,69 +1,86 @@
-import { Play } from 'lucide-react'
+import { ArrowRight, Star } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import ContactDialog from '@/components/ContactDialog'
+import { ContactDialog } from '@/components/ContactDialog'
+import heroBg from '@/assets/1x1.4-1562c.png'
 
 export function Hero() {
   return (
-    <section id="inicio" className="relative w-full h-screen flex items-center overflow-hidden">
-      {/* Background with luxury overlay */}
+    <section
+      id="home"
+      className="relative min-h-[90vh] md:min-h-screen flex items-center pt-24 pb-16 overflow-hidden bg-slate-50"
+    >
+      {/* Background Image & Overlay */}
       <div className="absolute inset-0 z-0">
-        <div className="absolute inset-0 bg-gradient-to-r from-background via-background/90 to-background/40 z-10" />
-        <div className="absolute inset-0 bg-background/40 z-10" />
-        <img
-          src="https://img.usecurling.com/p/1920/1080?q=dentist%20professional%20portrait&color=black&dpr=2"
-          alt="Dr. André Godoy"
-          className="w-full h-full object-cover object-center grayscale-[50%] opacity-70"
+        <div
+          className="absolute inset-0 bg-cover bg-[center_top_10%] md:bg-[right_15%_top_15%] bg-no-repeat opacity-45 mix-blend-multiply"
+          style={{ backgroundImage: `url(${heroBg})` }}
         />
+        {/* Gradient overlays to ensure text legibility */}
+        <div className="absolute inset-0 bg-gradient-to-t from-slate-50 via-slate-50/85 to-slate-50/20 md:bg-gradient-to-r md:from-slate-50 md:via-slate-50/90 md:to-transparent" />
       </div>
 
-      <div className="container px-6 md:px-12 relative z-20 pt-20">
-        <div className="max-w-3xl flex flex-col items-start animate-fade-in-up">
-          <div className="flex items-center gap-4 mb-8">
-            <span className="h-[1px] w-12 bg-primary block"></span>
-            <span className="text-[10px] md:text-xs font-medium text-primary uppercase tracking-[0.3em]">
-              Excelência em Implantes
-            </span>
-          </div>
+      <div className="container relative z-10 mx-auto px-4 md:px-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+          <div className="flex flex-col items-start space-y-8 animate-fade-in-up">
+            <div className="inline-flex items-center space-x-2 bg-white/90 backdrop-blur-sm px-4 py-2 rounded-full border border-slate-200 shadow-sm">
+              <span className="flex h-2 w-2 rounded-full bg-primary animate-pulse" />
+              <span className="text-sm font-medium text-slate-800">Agende sua avaliação hoje</span>
+            </div>
 
-          <h1 className="text-5xl md:text-7xl lg:text-[5.5rem] font-serif font-normal tracking-tight mb-8 text-balance leading-[1.05] text-foreground">
-            Implantes Totais <br />
-            <span className="italic font-light text-primary/90">Sem Enxerto Ósseo.</span>
-          </h1>
+            <div className="space-y-4">
+              <h1 className="text-5xl md:text-6xl lg:text-7xl font-serif font-bold text-slate-900 leading-tight tracking-tight drop-shadow-sm">
+                Excelência em <span className="text-primary italic block mt-2">Implantes</span>
+              </h1>
+              <p className="text-lg md:text-xl text-slate-800 max-w-lg leading-relaxed font-medium">
+                Recupere sua autoestima e qualidade de vida com tratamentos odontológicos avançados
+                e personalizados para você.
+              </p>
+            </div>
 
-          <p className="text-lg md:text-xl text-muted-foreground max-w-xl mb-12 leading-relaxed font-light">
-            Recupere seu sorriso e sua confiança com a técnica All-On-4. Resultados definitivos,
-            carga imediata e altíssima precisão técnica.
-          </p>
-
-          <div className="flex flex-col sm:flex-row gap-6 w-full sm:w-auto">
-            <ContactDialog
-              trigger={
+            <div className="flex flex-col sm:flex-row gap-4 w-full sm:w-auto pt-2">
+              <ContactDialog>
                 <Button
                   size="lg"
-                  className="h-14 px-10 text-[11px] font-medium uppercase tracking-[0.2em] rounded-none bg-primary text-primary-foreground hover:bg-primary/90 transition-all duration-500 w-full sm:w-auto"
+                  className="w-full sm:w-auto text-base group shadow-lg hover:shadow-xl transition-all duration-300 h-14 px-8"
                 >
-                  Agendar Avaliação
+                  Agendar Consulta
+                  <ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
                 </Button>
-              }
-            />
-            <Button
-              size="lg"
-              variant="outline"
-              className="h-14 px-8 text-[11px] font-medium uppercase tracking-[0.2em] rounded-none border-border text-foreground hover:bg-white/5 hover:text-white transition-all duration-500 w-full sm:w-auto gap-3"
-              asChild
-            >
-              <a href="#sobre">
-                <Play className="h-4 w-4 text-primary" fill="currentColor" /> Conhecer o Doutor
-              </a>
-            </Button>
+              </ContactDialog>
+              <Button
+                size="lg"
+                variant="outline"
+                className="w-full sm:w-auto text-base bg-white/70 backdrop-blur-sm hover:bg-white border-slate-300 h-14 px-8"
+                asChild
+              >
+                <a href="#treatments">Conhecer Tratamentos</a>
+              </Button>
+            </div>
+
+            <div className="flex items-center space-x-4 pt-6 border-t border-slate-300/60 w-full max-w-md">
+              <div className="flex -space-x-3">
+                {[1, 2, 3, 4].map((i) => (
+                  <img
+                    key={i}
+                    src={`https://img.usecurling.com/ppl/thumbnail?gender=${i % 2 === 0 ? 'male' : 'female'}&seed=${i + 15}`}
+                    alt="Paciente"
+                    className="w-12 h-12 rounded-full border-2 border-white shadow-sm"
+                  />
+                ))}
+              </div>
+              <div className="flex flex-col">
+                <div className="flex items-center space-x-1">
+                  {[...Array(5)].map((_, i) => (
+                    <Star key={i} className="w-4 h-4 fill-amber-400 text-amber-400" />
+                  ))}
+                </div>
+                <span className="text-sm font-medium text-slate-800 mt-1">
+                  <strong>+500</strong> pacientes sorrindo
+                </span>
+              </div>
+            </div>
           </div>
         </div>
-      </div>
-
-      {/* Scroll indicator */}
-      <div className="absolute bottom-10 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center gap-2 animate-bounce opacity-50">
-        <span className="text-[9px] uppercase tracking-[0.3em] text-foreground/70">Scroll</span>
-        <div className="w-[1px] h-12 bg-gradient-to-b from-foreground/50 to-transparent"></div>
       </div>
     </section>
   )
