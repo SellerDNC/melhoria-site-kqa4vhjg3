@@ -25971,7 +25971,7 @@ function Header() {
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("header", {
 		"data-uid": "src/components/layout/Header.tsx:44:5",
 		"data-prohibitions": "[editContent]",
-		className: cn$1("fixed top-0 w-full z-50 transition-all duration-700 border-b", scrolled ? "bg-background/95 backdrop-blur-md border-border/50 py-4 shadow-2xl" : "bg-gradient-to-b from-black/80 to-transparent border-transparent py-6"),
+		className: cn$1("fixed top-0 w-full z-50 transition-all duration-700 border-b", scrolled ? "bg-background/95 backdrop-blur-md border-border/50 py-4 shadow-2xl" : "bg-gradient-to-b from-background/90 to-transparent border-transparent py-6"),
 		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 			"data-uid": "src/components/layout/Header.tsx:52:7",
 			"data-prohibitions": "[editContent]",
@@ -26448,7 +26448,7 @@ function Hero() {
 					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 						"data-uid": "src/components/sections/Hero.tsx:11:9",
 						"data-prohibitions": "[editContent]",
-						className: "absolute inset-0 bg-black/40 z-10"
+						className: "absolute inset-0 bg-background/40 z-10"
 					}),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
 						"data-uid": "src/components/sections/Hero.tsx:12:9",
@@ -29075,4 +29075,4 @@ var App = () => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(BrowserRouter, {
 }));
 //#endregion
 
-//# sourceMappingURL=index-DGy2KaCd.js.map
+//# sourceMappingURL=index-DB8eb1s2.js.map

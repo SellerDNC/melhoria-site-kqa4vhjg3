@@ -46,7 +46,7 @@ export function Header() {
         'fixed top-0 w-full z-50 transition-all duration-700 border-b',
         scrolled
           ? 'bg-background/95 backdrop-blur-md border-border/50 py-4 shadow-2xl'
-          : 'bg-gradient-to-b from-black/80 to-transparent border-transparent py-6',
+          : 'bg-gradient-to-b from-background/90 to-transparent border-transparent py-6',
       )}
     >
       <div className="container mx-auto px-6 md:px-12 flex items-center justify-between">

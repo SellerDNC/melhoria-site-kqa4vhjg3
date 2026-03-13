@@ -514,48 +514,48 @@ video {
 }
 
 :root {
-    /* Luxury Dark Palette inspired by Gustavo Giordani */
-    --background: 0 0% 4%; /* Deepest Black/Gray */
+    /* Luxury Petrol Blue (Azul-petróleo) Palette */
+    --background: 191 79% 11%;
     --foreground: 0 0% 98%;
-    --card: 0 0% 6%;
+    --card: 191 60% 14%;
     --card-foreground: 0 0% 98%;
-    --popover: 0 0% 6%;
+    --popover: 191 60% 14%;
     --popover-foreground: 0 0% 98%;
     --primary: 43 65% 55%; /* Elegant Gold / Bronze */
-    --primary-foreground: 0 0% 10%;
-    --secondary: 0 0% 10%;
+    --primary-foreground: 191 79% 11%;
+    --secondary: 191 50% 18%;
     --secondary-foreground: 0 0% 98%;
-    --muted: 0 0% 15%;
-    --muted-foreground: 0 0% 65%;
+    --muted: 191 40% 22%;
+    --muted-foreground: 191 20% 75%;
     --accent: 43 65% 55%;
-    --accent-foreground: 0 0% 10%;
+    --accent-foreground: 191 79% 11%;
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 0 0% 98%;
-    --border: 0 0% 15%;
-    --input: 0 0% 15%;
+    --border: 191 40% 22%;
+    --input: 191 40% 22%;
     --ring: 43 65% 55%;
     --radius: 0rem; /* Sharp edges for luxury editorial feel */
   }
 
 .dark {
-    --background: 0 0% 4%;
+    --background: 191 79% 11%;
     --foreground: 0 0% 98%;
-    --card: 0 0% 6%;
+    --card: 191 60% 14%;
     --card-foreground: 0 0% 98%;
-    --popover: 0 0% 6%;
+    --popover: 191 60% 14%;
     --popover-foreground: 0 0% 98%;
     --primary: 43 65% 55%;
-    --primary-foreground: 0 0% 10%;
-    --secondary: 0 0% 10%;
+    --primary-foreground: 191 79% 11%;
+    --secondary: 191 50% 18%;
     --secondary-foreground: 0 0% 98%;
-    --muted: 0 0% 15%;
-    --muted-foreground: 0 0% 65%;
+    --muted: 191 40% 22%;
+    --muted-foreground: 191 20% 75%;
     --accent: 43 65% 55%;
-    --accent-foreground: 0 0% 10%;
+    --accent-foreground: 191 79% 11%;
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 0 0% 98%;
-    --border: 0 0% 15%;
-    --input: 0 0% 15%;
+    --border: 191 40% 22%;
+    --input: 191 40% 22%;
     --ring: 43 65% 55%;
   }
 
@@ -1879,16 +1879,16 @@ body::selection{
   background-color: hsl(var(--background) / 0.2);
 }
 
+.bg-background\/40{
+  background-color: hsl(var(--background) / 0.4);
+}
+
 .bg-background\/50{
   background-color: hsl(var(--background) / 0.5);
 }
 
 .bg-background\/95{
   background-color: hsl(var(--background) / 0.95);
-}
-
-.bg-black\/40{
-  background-color: rgb(0 0 0 / 0.4);
 }
 
 .bg-black\/80{
@@ -1986,9 +1986,9 @@ body::selection{
   --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to);
 }
 
-.from-black\/80{
-  --tw-gradient-from: rgb(0 0 0 / 0.8) var(--tw-gradient-from-position);
-  --tw-gradient-to: rgb(0 0 0 / 0) var(--tw-gradient-to-position);
+.from-background\/90{
+  --tw-gradient-from: hsl(var(--background) / 0.9) var(--tw-gradient-from-position);
+  --tw-gradient-to: hsl(var(--background) / 0) var(--tw-gradient-to-position);
   --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to);
 }
 

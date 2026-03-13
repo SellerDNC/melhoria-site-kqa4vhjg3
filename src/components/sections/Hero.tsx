@@ -5,10 +5,10 @@ import ContactDialog from '@/components/ContactDialog'
 export function Hero() {
   return (
     <section id="inicio" className="relative w-full h-screen flex items-center overflow-hidden">
-      {/* Background with luxury dark overlay */}
+      {/* Background with luxury overlay */}
       <div className="absolute inset-0 z-0">
         <div className="absolute inset-0 bg-gradient-to-r from-background via-background/90 to-background/40 z-10" />
-        <div className="absolute inset-0 bg-black/40 z-10" />
+        <div className="absolute inset-0 bg-background/40 z-10" />
         <img
           src="https://img.usecurling.com/p/1920/1080?q=dentist%20professional%20portrait&color=black&dpr=2"
           alt="Dr. André Godoy"
