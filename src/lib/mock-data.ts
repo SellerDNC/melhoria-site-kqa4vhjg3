@@ -1,41 +1,29 @@
-import { ShieldCheck, Sparkles, Stethoscope, Clock } from 'lucide-react'
+import { ShieldCheck, Sparkles, Stethoscope } from 'lucide-react'
 
 export const specialties = [
   {
     id: 1,
-    title: 'Implantes Totais All-On-4',
+    title: 'Implantodontia Avançada',
     description:
-      'Recupere seu sorriso e sua confiança com a técnica All-On-4. Dentes Fixos Sem Enxerto Ósseo e com Carga Imediata em poucos dias.',
+      'Recupere seu sorriso e sua confiança com implantes de alta tecnologia e precisão, devolvendo função e estética com máxima segurança.',
     icon: ShieldCheck,
-    className: 'md:col-span-2 md:row-span-2',
     image: 'https://img.usecurling.com/p/1200/800?q=dental%20implant%20macro&color=black&dpr=2',
   },
   {
     id: 2,
-    title: 'Sem Enxerto Ósseo',
+    title: 'Estética do Sorriso',
     description:
-      'Técnicas avançadas que dispensam procedimentos longos e dolorosos de enxertia óssea prévia.',
+      'Harmonia facial e naturalidade através de lentes de contato dental e clareamento. Cada sorriso é planejado digitalmente para resultados perfeitos.',
     icon: Sparkles,
-    className: 'md:col-span-1 md:row-span-1',
-    image: 'https://img.usecurling.com/p/600/600?q=dental%20x-ray&color=black&dpr=2',
+    image: 'https://img.usecurling.com/p/600/600?q=beautiful%20smile%20dark&color=black&dpr=2',
   },
   {
     id: 3,
-    title: 'Carga Imediata',
+    title: 'Periodontia',
     description:
-      'Saia com dentes fixos rapidamente. Previsibilidade e conforto do início ao fim do tratamento.',
-    icon: Clock,
-    className: 'md:col-span-1 md:row-span-1',
-    image: 'https://img.usecurling.com/p/600/600?q=dental%20tools%20dark&color=black&dpr=2',
-  },
-  {
-    id: 4,
-    title: 'Reabilitação Estética',
-    description:
-      'Harmonia facial e naturalidade. Cada sorriso é planejado digitalmente para resultados perfeitos.',
+      'Saúde e estética gengival. Prevenção e tratamento de doenças periodontais para garantir a longevidade e base do seu sorriso.',
     icon: Stethoscope,
-    className: 'md:col-span-2 md:row-span-1',
-    image: 'https://img.usecurling.com/p/1200/600?q=beautiful%20smile%20dark&color=black&dpr=2',
+    image: 'https://img.usecurling.com/p/600/600?q=dental%20tools%20dark&color=black&dpr=2',
   },
 ]
 

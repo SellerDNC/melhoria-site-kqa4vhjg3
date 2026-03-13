@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
-import { Menu, X } from 'lucide-react'
+import { Menu } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Sheet, SheetContent, SheetTrigger, SheetTitle } from '@/components/ui/sheet'
 import { cn } from '@/lib/utils'
@@ -8,9 +8,8 @@ import ContactDialog from '@/components/ContactDialog'
 
 const navLinks = [
   { name: 'Início', path: '#inicio' },
-  { name: 'Sobre', path: '#sobre' },
-  { name: 'Procedimentos', path: '#especialidades' },
-  { name: 'Currículo', path: '#curriculo' },
+  { name: 'Dr. André Godoy', path: '#sobre' },
+  { name: 'Tratamentos', path: '#especialidades' },
   { name: 'Contato', path: '#contato' },
 ]
 
@@ -54,13 +53,12 @@ export function Header() {
           onClick={() => handleNavClick('#inicio')}
           className="flex items-center gap-3 cursor-pointer group"
         >
-          {/* Using text logo to ensure high-end aesthetic, with image fallback structure */}
           <div className="flex flex-col">
             <span className="font-serif font-medium text-2xl tracking-[0.15em] text-foreground uppercase leading-none group-hover:text-primary transition-colors duration-500">
               André Godoy
             </span>
             <span className="text-[9px] tracking-[0.4em] text-primary uppercase mt-2 opacity-80">
-              Implantodontia Avançada
+              Odontologia Avançada
             </span>
           </div>
         </div>
