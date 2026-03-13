@@ -15,14 +15,14 @@ export default function ContactDialog({ trigger }: { trigger: ReactNode }) {
   return (
     <Dialog>
       <DialogTrigger asChild>{trigger}</DialogTrigger>
-      <DialogContent className="sm:max-w-[425px] border-border/50 bg-card">
+      <DialogContent className="sm:max-w-[425px] border-border bg-card">
         <DialogHeader>
           <DialogTitle className="text-2xl font-serif font-bold text-foreground">
-            Agendar Consulta
+            Agendar Avaliação
           </DialogTitle>
           <DialogDescription className="text-muted-foreground">
-            Preencha seus dados e nossa equipe de concierge entrará em contato rapidamente para
-            confirmar seu horário.
+            Preencha seus dados. Nossa equipe de concierge entrará em contato para agendar seu
+            horário exclusivo.
           </DialogDescription>
         </DialogHeader>
         <div className="grid gap-4 py-4">
@@ -32,8 +32,8 @@ export default function ContactDialog({ trigger }: { trigger: ReactNode }) {
             </label>
             <Input
               id="name"
-              placeholder="Seu nome"
-              className="bg-background/50 border-border/50 text-foreground"
+              placeholder="Ex: João da Silva"
+              className="bg-background border-border text-foreground h-12"
             />
           </div>
           <div className="grid gap-2">
@@ -43,7 +43,7 @@ export default function ContactDialog({ trigger }: { trigger: ReactNode }) {
             <Input
               id="phone"
               placeholder="(11) 99999-9999"
-              className="bg-background/50 border-border/50 text-foreground"
+              className="bg-background border-border text-foreground h-12"
             />
           </div>
           <div className="grid gap-2">
@@ -52,24 +52,26 @@ export default function ContactDialog({ trigger }: { trigger: ReactNode }) {
             </label>
             <Input
               id="interest"
-              placeholder="Ex: Lentes de Contato"
-              className="bg-background/50 border-border/50 text-foreground"
+              placeholder="Ex: Lentes de Contato, Implantes..."
+              className="bg-background border-border text-foreground h-12"
             />
           </div>
         </div>
-        <div className="flex flex-col gap-3">
-          <Button className="w-full h-12 text-base font-semibold">Solicitar Agendamento</Button>
-          <div className="relative">
+        <div className="flex flex-col gap-4">
+          <Button className="w-full h-12 text-base font-semibold shadow-lg">
+            Solicitar Agendamento
+          </Button>
+          <div className="relative my-2">
             <div className="absolute inset-0 flex items-center">
-              <span className="w-full border-t border-border/50" />
+              <span className="w-full border-t border-border" />
             </div>
-            <div className="relative flex justify-center text-xs uppercase">
-              <span className="bg-card px-2 text-muted-foreground">Ou prefere agora?</span>
+            <div className="relative flex justify-center text-xs uppercase tracking-wider">
+              <span className="bg-card px-3 text-muted-foreground">Ou</span>
             </div>
           </div>
           <Button
             variant="outline"
-            className="w-full h-12 text-base border-primary/30 hover:bg-primary/10 gap-2 text-foreground"
+            className="w-full h-12 text-base border-primary/50 hover:bg-primary hover:text-primary-foreground gap-2 transition-colors"
             asChild
           >
             <a href="https://wa.me/5511999999999" target="_blank" rel="noreferrer">

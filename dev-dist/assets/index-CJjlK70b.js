@@ -18109,7 +18109,7 @@ function handleAndDispatchCustomEvent$1(name, handler, detail, { discrete }) {
 	if (discrete) dispatchDiscreteCustomEvent(target, event);
 	else target.dispatchEvent(event);
 }
-var Root$4 = DismissableLayer;
+var Root$3 = DismissableLayer;
 var Branch = DismissableLayerBranch;
 //#endregion
 //#region ../../cache/modules/melhoria-site-4d716/node_modules/.pnpm/@radix-ui+react-use-layout-effect@1.1.1_@types+react@19.2.14_react@19.2.4/node_modules/@radix-ui/react-use-layout-effect/dist/index.mjs
@@ -18309,12 +18309,12 @@ var VisuallyHidden = import_react.forwardRef((props, forwardedRef) => {
 	});
 });
 VisuallyHidden.displayName = NAME$1;
-var Root$3 = VisuallyHidden;
+var Root$2 = VisuallyHidden;
 //#endregion
 //#region ../../cache/modules/melhoria-site-4d716/node_modules/.pnpm/@radix-ui+react-toast@1.2.15_@types+react-dom@19.2.3_@types+react@19.2.14__@types+react_4581e89c6ba13e4159ce65546c8b2a16/node_modules/@radix-ui/react-toast/dist/index.mjs
 var PROVIDER_NAME$1 = "ToastProvider";
-var [Collection$1, useCollection$1, createCollectionScope$1] = createCollection("Toast");
-var [createToastContext, createToastScope] = createContextScope("Toast", [createCollectionScope$1]);
+var [Collection, useCollection, createCollectionScope] = createCollection("Toast");
+var [createToastContext, createToastScope] = createContextScope("Toast", [createCollectionScope]);
 var [ToastProviderProvider, useToastProviderContext] = createToastContext(PROVIDER_NAME$1);
 var ToastProvider$1 = (props) => {
 	const { __scopeToast, label = "Notification", duration = 5e3, swipeDirection = "right", swipeThreshold = 50, children } = props;
@@ -18323,7 +18323,7 @@ var ToastProvider$1 = (props) => {
 	const isFocusedToastEscapeKeyDownRef = import_react.useRef(false);
 	const isClosePausedRef = import_react.useRef(false);
 	if (!label.trim()) console.error(`Invalid prop \`label\` supplied to \`${PROVIDER_NAME$1}\`. Expected non-empty \`string\`.`);
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Collection$1.Provider, {
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Collection.Provider, {
 		scope: __scopeToast,
 		children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ToastProviderProvider, {
 			scope: __scopeToast,
@@ -18350,7 +18350,7 @@ var VIEWPORT_RESUME = "toast.viewportResume";
 var ToastViewport$1 = import_react.forwardRef((props, forwardedRef) => {
 	const { __scopeToast, hotkey = VIEWPORT_DEFAULT_HOTKEY, label = "Notifications ({hotkey})", ...viewportProps } = props;
 	const context = useToastProviderContext(VIEWPORT_NAME, __scopeToast);
-	const getItems = useCollection$1(__scopeToast);
+	const getItems = useCollection(__scopeToast);
 	const wrapperRef = import_react.useRef(null);
 	const headFocusProxyRef = import_react.useRef(null);
 	const tailFocusProxyRef = import_react.useRef(null);
@@ -18448,7 +18448,7 @@ var ToastViewport$1 = import_react.forwardRef((props, forwardedRef) => {
 					focusFirst$1(getSortedTabbableCandidates({ tabbingDirection: "forwards" }));
 				}
 			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Collection$1.Slot, {
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Collection.Slot, {
 				scope: __scopeToast,
 				children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Primitive.ol, {
 					tabIndex: -1,
@@ -18607,9 +18607,9 @@ var ToastImpl = import_react.forwardRef((props, forwardedRef) => {
 	}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ToastInteractiveProvider, {
 		scope: __scopeToast,
 		onClose: handleClose,
-		children: import_react_dom.createPortal(/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Collection$1.ItemSlot, {
+		children: import_react_dom.createPortal(/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Collection.ItemSlot, {
 			scope: __scopeToast,
-			children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Root$4, {
+			children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Root$3, {
 				asChild: true,
 				onEscapeKeyDown: composeEventHandlers(onEscapeKeyDown, () => {
 					if (!context.isFocusedToastEscapeKeyDownRef.current) handleClose();
@@ -18839,7 +18839,7 @@ function focusFirst$1(candidates) {
 }
 var Provider$1 = ToastProvider$1;
 var Viewport = ToastViewport$1;
-var Root2$2 = Toast$2;
+var Root2$1 = Toast$2;
 var Title$1 = ToastTitle$1;
 var Description$1 = ToastDescription$1;
 var Action = ToastAction$1;
@@ -19035,15 +19035,6 @@ var ArrowRight = createLucideIcon("arrow-right", [["path", {
 	d: "m12 5 7 7-7 7",
 	key: "xquz4c"
 }]]);
-var Award = createLucideIcon("award", [["path", {
-	d: "m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526",
-	key: "1yiouv"
-}], ["circle", {
-	cx: "12",
-	cy: "8",
-	r: "6",
-	key: "1vp47v"
-}]]);
 var Calendar = createLucideIcon("calendar", [
 	["path", {
 		d: "M8 2v4",
@@ -19066,10 +19057,6 @@ var Calendar = createLucideIcon("calendar", [
 		key: "8toen8"
 	}]
 ]);
-var ChevronDown = createLucideIcon("chevron-down", [["path", {
-	d: "m6 9 6 6 6-6",
-	key: "qrunsl"
-}]]);
 var CircleCheck = createLucideIcon("circle-check", [["circle", {
 	cx: "12",
 	cy: "12",
@@ -19078,19 +19065,6 @@ var CircleCheck = createLucideIcon("circle-check", [["circle", {
 }], ["path", {
 	d: "m9 12 2 2 4-4",
 	key: "dzmm74"
-}]]);
-var Clock = createLucideIcon("clock", [["circle", {
-	cx: "12",
-	cy: "12",
-	r: "10",
-	key: "1mglay"
-}], ["path", {
-	d: "M12 6v6l4 2",
-	key: "mmk7yg"
-}]]);
-var Diamond = createLucideIcon("diamond", [["path", {
-	d: "M2.7 10.3a2.41 2.41 0 0 0 0 3.41l7.59 7.59a2.41 2.41 0 0 0 3.41 0l7.59-7.59a2.41 2.41 0 0 0 0-3.41l-7.59-7.59a2.41 2.41 0 0 0-3.41 0Z",
-	key: "1f1r0c"
 }]]);
 var Instagram = createLucideIcon("instagram", [
 	["rect", {
@@ -19171,6 +19145,32 @@ var MessageSquare = createLucideIcon("message-square", [["path", {
 	d: "M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z",
 	key: "18887p"
 }]]);
+var Microscope = createLucideIcon("microscope", [
+	["path", {
+		d: "M6 18h8",
+		key: "1borvv"
+	}],
+	["path", {
+		d: "M3 22h18",
+		key: "8prr45"
+	}],
+	["path", {
+		d: "M14 22a7 7 0 1 0 0-14h-1",
+		key: "1jwaiy"
+	}],
+	["path", {
+		d: "M9 14h2",
+		key: "197e7h"
+	}],
+	["path", {
+		d: "M9 12a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2Z",
+		key: "1bmzmy"
+	}],
+	["path", {
+		d: "M12 6V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3",
+		key: "1drr47"
+	}]
+]);
 var Phone = createLucideIcon("phone", [["path", {
 	d: "M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384",
 	key: "9njp5v"
@@ -19182,10 +19182,54 @@ var ShieldCheck = createLucideIcon("shield-check", [["path", {
 	d: "m9 12 2 2 4-4",
 	key: "dzmm74"
 }]]);
+var Sparkles = createLucideIcon("sparkles", [
+	["path", {
+		d: "M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z",
+		key: "1s2grr"
+	}],
+	["path", {
+		d: "M20 2v4",
+		key: "1rf3ol"
+	}],
+	["path", {
+		d: "M22 4h-4",
+		key: "gwowj6"
+	}],
+	["circle", {
+		cx: "4",
+		cy: "20",
+		r: "2",
+		key: "6kqj1y"
+	}]
+]);
 var Star = createLucideIcon("star", [["path", {
 	d: "M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z",
 	key: "r04s7s"
 }]]);
+var Stethoscope = createLucideIcon("stethoscope", [
+	["path", {
+		d: "M11 2v2",
+		key: "1539x4"
+	}],
+	["path", {
+		d: "M5 2v2",
+		key: "1yf1q8"
+	}],
+	["path", {
+		d: "M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1",
+		key: "rb5t3r"
+	}],
+	["path", {
+		d: "M8 15a6 6 0 0 0 12 0v-3",
+		key: "x18d4x"
+	}],
+	["circle", {
+		cx: "20",
+		cy: "10",
+		r: "2",
+		key: "ts1r5v"
+	}]
+]);
 var X = createLucideIcon("x", [["path", {
 	d: "M18 6 6 18",
 	key: "1bl5f8"
@@ -20633,7 +20677,7 @@ var toastVariants = cva("group pointer-events-auto relative flex w-full items-ce
 	defaultVariants: { variant: "default" }
 });
 var Toast$1 = import_react.forwardRef(({ className, variant, ...props }, ref) => {
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Root2$2, {
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Root2$1, {
 		"data-uid": "src/components/ui/toast.tsx:47:5",
 		"data-prohibitions": "[editContent]",
 		ref,
@@ -20641,7 +20685,7 @@ var Toast$1 = import_react.forwardRef(({ className, variant, ...props }, ref) =>
 		...props
 	});
 });
-Toast$1.displayName = Root2$2.displayName;
+Toast$1.displayName = Root2$1.displayName;
 var ToastAction = import_react.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Action, {
 	"data-uid": "src/components/ui/toast.tsx:60:3",
 	"data-prohibitions": "[editContent]",
@@ -23367,7 +23411,7 @@ var Arrow$1 = import_react.forwardRef((props, forwardedRef) => {
 	});
 });
 Arrow$1.displayName = NAME;
-var Root$2 = Arrow$1;
+var Root$1 = Arrow$1;
 //#endregion
 //#region ../../cache/modules/melhoria-site-4d716/node_modules/.pnpm/@radix-ui+react-use-size@1.1.1_@types+react@19.2.14_react@19.2.4/node_modules/@radix-ui/react-use-size/dist/index.mjs
 function useSize(element) {
@@ -23438,11 +23482,11 @@ var PopperAnchor = import_react.forwardRef((props, forwardedRef) => {
 	});
 });
 PopperAnchor.displayName = ANCHOR_NAME;
-var CONTENT_NAME$4 = "PopperContent";
-var [PopperContentProvider, useContentContext] = createPopperContext(CONTENT_NAME$4);
+var CONTENT_NAME$2 = "PopperContent";
+var [PopperContentProvider, useContentContext] = createPopperContext(CONTENT_NAME$2);
 var PopperContent = import_react.forwardRef((props, forwardedRef) => {
 	const { __scopePopper, side = "bottom", sideOffset = 0, align = "center", alignOffset = 0, arrowPadding = 0, avoidCollisions = true, collisionBoundary = [], collisionPadding: collisionPaddingProp = 0, sticky = "partial", hideWhenDetached = false, updatePositionStrategy = "optimized", onPlaced, ...contentProps } = props;
-	const context = usePopperContext(CONTENT_NAME$4, __scopePopper);
+	const context = usePopperContext(CONTENT_NAME$2, __scopePopper);
 	const [content, setContent] = import_react.useState(null);
 	const composedRefs = useComposedRefs(forwardedRef, (node) => setContent(node));
 	const [arrow$4, setArrow] = import_react.useState(null);
@@ -23555,7 +23599,7 @@ var PopperContent = import_react.forwardRef((props, forwardedRef) => {
 		})
 	});
 });
-PopperContent.displayName = CONTENT_NAME$4;
+PopperContent.displayName = CONTENT_NAME$2;
 var ARROW_NAME$1 = "PopperArrow";
 var OPPOSITE_SIDE = {
 	top: "bottom",
@@ -23588,7 +23632,7 @@ var PopperArrow = import_react.forwardRef(function PopperArrow2(props, forwarded
 			}[contentContext.placedSide],
 			visibility: contentContext.shouldHideArrow ? "hidden" : void 0
 		},
-		children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Root$2, {
+		children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Root$1, {
 			...arrowProps,
 			ref: forwardedRef,
 			style: {
@@ -23643,9 +23687,9 @@ function getSideAndAlignFromPlacement(placement) {
 	const [side, align = "center"] = placement.split("-");
 	return [side, align];
 }
-var Root2$1 = Popper;
+var Root2 = Popper;
 var Anchor = PopperAnchor;
-var Content$2 = PopperContent;
+var Content$1 = PopperContent;
 var Arrow = PopperArrow;
 //#endregion
 //#region ../../cache/modules/melhoria-site-4d716/node_modules/.pnpm/@radix-ui+react-tooltip@1.2.8_@types+react-dom@19.2.3_@types+react@19.2.14__@types+reac_9074d9fb06315b089b2bee17c4c65951/node_modules/@radix-ui/react-tooltip/dist/index.mjs
@@ -23739,7 +23783,7 @@ var Tooltip$1 = (props) => {
 			}
 		};
 	}, []);
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Root2$1, {
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Root2, {
 		...popperScope,
 		children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TooltipContextProvider, {
 			scope: __scopeTooltip,
@@ -23771,11 +23815,11 @@ var Tooltip$1 = (props) => {
 	});
 };
 Tooltip$1.displayName = TOOLTIP_NAME;
-var TRIGGER_NAME$3 = "TooltipTrigger";
+var TRIGGER_NAME$1 = "TooltipTrigger";
 var TooltipTrigger$1 = import_react.forwardRef((props, forwardedRef) => {
 	const { __scopeTooltip, ...triggerProps } = props;
-	const context = useTooltipContext(TRIGGER_NAME$3, __scopeTooltip);
-	const providerContext = useTooltipProviderContext(TRIGGER_NAME$3, __scopeTooltip);
+	const context = useTooltipContext(TRIGGER_NAME$1, __scopeTooltip);
+	const providerContext = useTooltipProviderContext(TRIGGER_NAME$1, __scopeTooltip);
 	const popperScope = usePopperScope(__scopeTooltip);
 	const composedRefs = useComposedRefs(forwardedRef, import_react.useRef(null), context.onTriggerChange);
 	const isPointerDownRef = import_react.useRef(false);
@@ -23816,7 +23860,7 @@ var TooltipTrigger$1 = import_react.forwardRef((props, forwardedRef) => {
 		})
 	});
 });
-TooltipTrigger$1.displayName = TRIGGER_NAME$3;
+TooltipTrigger$1.displayName = TRIGGER_NAME$1;
 var PORTAL_NAME$1 = "TooltipPortal";
 var [PortalProvider$1, usePortalContext$1] = createTooltipContext(PORTAL_NAME$1, { forceMount: void 0 });
 var TooltipPortal = (props) => {
@@ -23836,11 +23880,11 @@ var TooltipPortal = (props) => {
 	});
 };
 TooltipPortal.displayName = PORTAL_NAME$1;
-var CONTENT_NAME$3 = "TooltipContent";
+var CONTENT_NAME$1 = "TooltipContent";
 var TooltipContent$1 = import_react.forwardRef((props, forwardedRef) => {
-	const portalContext = usePortalContext$1(CONTENT_NAME$3, props.__scopeTooltip);
+	const portalContext = usePortalContext$1(CONTENT_NAME$1, props.__scopeTooltip);
 	const { forceMount = portalContext.forceMount, side = "top", ...contentProps } = props;
-	const context = useTooltipContext(CONTENT_NAME$3, props.__scopeTooltip);
+	const context = useTooltipContext(CONTENT_NAME$1, props.__scopeTooltip);
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Presence, {
 		present: forceMount || context.open,
 		children: context.disableHoverableContent ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TooltipContentImpl, {
@@ -23855,8 +23899,8 @@ var TooltipContent$1 = import_react.forwardRef((props, forwardedRef) => {
 	});
 });
 var TooltipContentHoverable = import_react.forwardRef((props, forwardedRef) => {
-	const context = useTooltipContext(CONTENT_NAME$3, props.__scopeTooltip);
-	const providerContext = useTooltipProviderContext(CONTENT_NAME$3, props.__scopeTooltip);
+	const context = useTooltipContext(CONTENT_NAME$1, props.__scopeTooltip);
+	const providerContext = useTooltipProviderContext(CONTENT_NAME$1, props.__scopeTooltip);
 	const ref = import_react.useRef(null);
 	const composedRefs = useComposedRefs(forwardedRef, ref);
 	const [pointerGraceArea, setPointerGraceArea] = import_react.useState(null);
@@ -23933,7 +23977,7 @@ var [VisuallyHiddenContentContextProvider, useVisuallyHiddenContentContext] = cr
 var Slottable = /* @__PURE__ */ createSlottable("TooltipContent");
 var TooltipContentImpl = import_react.forwardRef((props, forwardedRef) => {
 	const { __scopeTooltip, children, "aria-label": ariaLabel, onEscapeKeyDown, onPointerDownOutside, ...contentProps } = props;
-	const context = useTooltipContext(CONTENT_NAME$3, __scopeTooltip);
+	const context = useTooltipContext(CONTENT_NAME$1, __scopeTooltip);
 	const popperScope = usePopperScope(__scopeTooltip);
 	const { onClose } = context;
 	import_react.useEffect(() => {
@@ -23956,7 +24000,7 @@ var TooltipContentImpl = import_react.forwardRef((props, forwardedRef) => {
 		onPointerDownOutside,
 		onFocusOutside: (event) => event.preventDefault(),
 		onDismiss: onClose,
-		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Content$2, {
+		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Content$1, {
 			"data-state": context.stateAttribute,
 			...popperScope,
 			...contentProps,
@@ -23972,7 +24016,7 @@ var TooltipContentImpl = import_react.forwardRef((props, forwardedRef) => {
 			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Slottable, { children }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(VisuallyHiddenContentContextProvider, {
 				scope: __scopeTooltip,
 				isInside: true,
-				children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Root$3, {
+				children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Root$2, {
 					id: context.contentId,
 					role: "tooltip",
 					children: ariaLabel || children
@@ -23981,7 +24025,7 @@ var TooltipContentImpl = import_react.forwardRef((props, forwardedRef) => {
 		})
 	});
 });
-TooltipContent$1.displayName = CONTENT_NAME$3;
+TooltipContent$1.displayName = CONTENT_NAME$1;
 var ARROW_NAME = "TooltipArrow";
 var TooltipArrow = import_react.forwardRef((props, forwardedRef) => {
 	const { __scopeTooltip, ...arrowProps } = props;
@@ -24124,11 +24168,11 @@ function getHullPresorted(points) {
 	else return upperHull.concat(lowerHull);
 }
 var Provider = TooltipProvider$1;
-var Content2$1 = TooltipContent$1;
+var Content2 = TooltipContent$1;
 //#endregion
 //#region src/components/ui/tooltip.tsx
 var TooltipProvider = Provider;
-var TooltipContent = import_react.forwardRef(({ className, sideOffset = 4, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Content2$1, {
+var TooltipContent = import_react.forwardRef(({ className, sideOffset = 4, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Content2, {
 	"data-uid": "src/components/ui/tooltip.tsx:17:3",
 	"data-prohibitions": "[editContent]",
 	ref,
@@ -24136,7 +24180,7 @@ var TooltipContent = import_react.forwardRef(({ className, sideOffset = 4, ...pr
 	className: cn$1("z-50 overflow-hidden rounded-md border bg-popover px-3 py-1.5 text-sm text-popover-foreground shadow-md animate-in fade-in-0 zoom-in-95 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 origin-[--radix-tooltip-content-transform-origin]", className),
 	...props
 }));
-TooltipContent.displayName = Content2$1.displayName;
+TooltipContent.displayName = Content2.displayName;
 //#endregion
 //#region ../../cache/modules/melhoria-site-4d716/node_modules/.pnpm/@radix-ui+react-slot@1.2.4_@types+react@19.2.14_react@19.2.4/node_modules/@radix-ui/react-slot/dist/index.mjs
 var REACT_LAZY_TYPE = Symbol.for("react.lazy");
@@ -25332,23 +25376,23 @@ var Dialog$1 = (props) => {
 	});
 };
 Dialog$1.displayName = DIALOG_NAME;
-var TRIGGER_NAME$2 = "DialogTrigger";
+var TRIGGER_NAME = "DialogTrigger";
 var DialogTrigger$1 = import_react.forwardRef((props, forwardedRef) => {
 	const { __scopeDialog, ...triggerProps } = props;
-	const context = useDialogContext(TRIGGER_NAME$2, __scopeDialog);
+	const context = useDialogContext(TRIGGER_NAME, __scopeDialog);
 	const composedTriggerRef = useComposedRefs(forwardedRef, context.triggerRef);
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Primitive.button, {
 		type: "button",
 		"aria-haspopup": "dialog",
 		"aria-expanded": context.open,
 		"aria-controls": context.contentId,
-		"data-state": getState$2(context.open),
+		"data-state": getState(context.open),
 		...triggerProps,
 		ref: composedTriggerRef,
 		onClick: composeEventHandlers(props.onClick, context.onOpenToggle)
 	});
 });
-DialogTrigger$1.displayName = TRIGGER_NAME$2;
+DialogTrigger$1.displayName = TRIGGER_NAME;
 var PORTAL_NAME = "DialogPortal";
 var [PortalProvider, usePortalContext] = createDialogContext(PORTAL_NAME, { forceMount: void 0 });
 var DialogPortal$1 = (props) => {
@@ -25391,7 +25435,7 @@ var DialogOverlayImpl = import_react.forwardRef((props, forwardedRef) => {
 		allowPinchZoom: true,
 		shards: [context.contentRef],
 		children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Primitive.div, {
-			"data-state": getState$2(context.open),
+			"data-state": getState(context.open),
 			...overlayProps,
 			ref: forwardedRef,
 			style: {
@@ -25401,11 +25445,11 @@ var DialogOverlayImpl = import_react.forwardRef((props, forwardedRef) => {
 		})
 	});
 });
-var CONTENT_NAME$2 = "DialogContent";
+var CONTENT_NAME = "DialogContent";
 var DialogContent$1 = import_react.forwardRef((props, forwardedRef) => {
-	const portalContext = usePortalContext(CONTENT_NAME$2, props.__scopeDialog);
+	const portalContext = usePortalContext(CONTENT_NAME, props.__scopeDialog);
 	const { forceMount = portalContext.forceMount, ...contentProps } = props;
-	const context = useDialogContext(CONTENT_NAME$2, props.__scopeDialog);
+	const context = useDialogContext(CONTENT_NAME, props.__scopeDialog);
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Presence, {
 		present: forceMount || context.open,
 		children: context.modal ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(DialogContentModal, {
@@ -25417,9 +25461,9 @@ var DialogContent$1 = import_react.forwardRef((props, forwardedRef) => {
 		})
 	});
 });
-DialogContent$1.displayName = CONTENT_NAME$2;
+DialogContent$1.displayName = CONTENT_NAME;
 var DialogContentModal = import_react.forwardRef((props, forwardedRef) => {
-	const context = useDialogContext(CONTENT_NAME$2, props.__scopeDialog);
+	const context = useDialogContext(CONTENT_NAME, props.__scopeDialog);
 	const contentRef = import_react.useRef(null);
 	const composedRefs = useComposedRefs(forwardedRef, context.contentRef, contentRef);
 	import_react.useEffect(() => {
@@ -25444,7 +25488,7 @@ var DialogContentModal = import_react.forwardRef((props, forwardedRef) => {
 	});
 });
 var DialogContentNonModal = import_react.forwardRef((props, forwardedRef) => {
-	const context = useDialogContext(CONTENT_NAME$2, props.__scopeDialog);
+	const context = useDialogContext(CONTENT_NAME, props.__scopeDialog);
 	const hasInteractedOutsideRef = import_react.useRef(false);
 	const hasPointerDownOutsideRef = import_react.useRef(false);
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(DialogContentImpl, {
@@ -25475,7 +25519,7 @@ var DialogContentNonModal = import_react.forwardRef((props, forwardedRef) => {
 });
 var DialogContentImpl = import_react.forwardRef((props, forwardedRef) => {
 	const { __scopeDialog, trapFocus, onOpenAutoFocus, onCloseAutoFocus, ...contentProps } = props;
-	const context = useDialogContext(CONTENT_NAME$2, __scopeDialog);
+	const context = useDialogContext(CONTENT_NAME, __scopeDialog);
 	const contentRef = import_react.useRef(null);
 	const composedRefs = useComposedRefs(forwardedRef, contentRef);
 	useFocusGuards();
@@ -25490,7 +25534,7 @@ var DialogContentImpl = import_react.forwardRef((props, forwardedRef) => {
 			id: context.contentId,
 			"aria-describedby": context.descriptionId,
 			"aria-labelledby": context.titleId,
-			"data-state": getState$2(context.open),
+			"data-state": getState(context.open),
 			...contentProps,
 			ref: composedRefs,
 			onDismiss: () => context.onOpenChange(false)
@@ -25534,12 +25578,12 @@ var DialogClose$1 = import_react.forwardRef((props, forwardedRef) => {
 	});
 });
 DialogClose$1.displayName = CLOSE_NAME;
-function getState$2(open) {
+function getState(open) {
 	return open ? "open" : "closed";
 }
 var TITLE_WARNING_NAME = "DialogTitleWarning";
 var [WarningProvider, useWarningContext] = createContext2(TITLE_WARNING_NAME, {
-	contentName: CONTENT_NAME$2,
+	contentName: CONTENT_NAME,
 	titleName: TITLE_NAME,
 	docsSlug: "dialog"
 });
@@ -25572,18 +25616,18 @@ var DescriptionWarning = ({ contentRef, descriptionId }) => {
 	]);
 	return null;
 };
-var Root$1 = Dialog$1;
-var Trigger$1 = DialogTrigger$1;
+var Root = Dialog$1;
+var Trigger = DialogTrigger$1;
 var Portal = DialogPortal$1;
 var Overlay = DialogOverlay$1;
-var Content$1 = DialogContent$1;
+var Content = DialogContent$1;
 var Title = DialogTitle$1;
 var Description = DialogDescription$1;
 var Close = DialogClose$1;
 //#endregion
 //#region src/components/ui/sheet.tsx
-var Sheet = Root$1;
-var SheetTrigger = Trigger$1;
+var Sheet = Root;
+var SheetTrigger = Trigger;
 var SheetPortal = Portal;
 var SheetOverlay = import_react.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Overlay, {
 	"data-uid": "src/components/ui/sheet.tsx:21:3",
@@ -25608,7 +25652,7 @@ var SheetContent = import_react.forwardRef(({ side = "right", className, childre
 	children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SheetOverlay, {
 		"data-uid": "src/components/ui/sheet.tsx:61:5",
 		"data-prohibitions": "[editContent]"
-	}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Content$1, {
+	}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Content, {
 		"data-uid": "src/components/ui/sheet.tsx:62:5",
 		"data-prohibitions": "[editContent]",
 		ref,
@@ -25631,7 +25675,7 @@ var SheetContent = import_react.forwardRef(({ side = "right", className, childre
 		})]
 	})]
 }));
-SheetContent.displayName = Content$1.displayName;
+SheetContent.displayName = Content.displayName;
 var SheetHeader = ({ className, ...props }) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 	"data-uid": "src/components/ui/sheet.tsx:74:3",
 	"data-prohibitions": "[editContent]",
@@ -25664,8 +25708,8 @@ var SheetDescription = import_react.forwardRef(({ className, ...props }, ref) =>
 SheetDescription.displayName = Description.displayName;
 //#endregion
 //#region src/components/ui/dialog.tsx
-var Dialog = Root$1;
-var DialogTrigger = Trigger$1;
+var Dialog = Root;
+var DialogTrigger = Trigger;
 var DialogPortal = Portal;
 var DialogOverlay = import_react.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Overlay, {
 	"data-uid": "src/components/ui/dialog.tsx:20:3",
@@ -25681,7 +25725,7 @@ var DialogContent = import_react.forwardRef(({ className, children, ...props }, 
 	children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(DialogOverlay, {
 		"data-uid": "src/components/ui/dialog.tsx:36:5",
 		"data-prohibitions": "[editContent]"
-	}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Content$1, {
+	}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Content, {
 		"data-uid": "src/components/ui/dialog.tsx:37:5",
 		"data-prohibitions": "[editContent]",
 		ref,
@@ -25704,7 +25748,7 @@ var DialogContent = import_react.forwardRef(({ className, children, ...props }, 
 		})]
 	})]
 }));
-DialogContent.displayName = Content$1.displayName;
+DialogContent.displayName = Content.displayName;
 var DialogHeader = ({ className, ...props }) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 	"data-uid": "src/components/ui/dialog.tsx:56:3",
 	"data-prohibitions": "[editContent]",
@@ -25762,7 +25806,7 @@ function ContactDialog({ trigger }) {
 		}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(DialogContent, {
 			"data-uid": "src/components/ContactDialog.tsx:18:7",
 			"data-prohibitions": "[]",
-			className: "sm:max-w-[425px] border-border/50 bg-card",
+			className: "sm:max-w-[425px] border-border bg-card",
 			children: [
 				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(DialogHeader, {
 					"data-uid": "src/components/ContactDialog.tsx:19:9",
@@ -25771,12 +25815,12 @@ function ContactDialog({ trigger }) {
 						"data-uid": "src/components/ContactDialog.tsx:20:11",
 						"data-prohibitions": "[]",
 						className: "text-2xl font-serif font-bold text-foreground",
-						children: "Agendar Consulta"
+						children: "Agendar Avaliação"
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(DialogDescription, {
 						"data-uid": "src/components/ContactDialog.tsx:23:11",
 						"data-prohibitions": "[]",
 						className: "text-muted-foreground",
-						children: "Preencha seus dados e nossa equipe de concierge entrará em contato rapidamente para confirmar seu horário."
+						children: "Preencha seus dados. Nossa equipe de concierge entrará em contato para agendar seu horário exclusivo."
 					})]
 				}),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
@@ -25798,8 +25842,8 @@ function ContactDialog({ trigger }) {
 								"data-uid": "src/components/ContactDialog.tsx:33:13",
 								"data-prohibitions": "[editContent]",
 								id: "name",
-								placeholder: "Seu nome",
-								className: "bg-background/50 border-border/50 text-foreground"
+								placeholder: "Ex: João da Silva",
+								className: "bg-background border-border text-foreground h-12"
 							})]
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
@@ -25817,7 +25861,7 @@ function ContactDialog({ trigger }) {
 								"data-prohibitions": "[editContent]",
 								id: "phone",
 								placeholder: "(11) 99999-9999",
-								className: "bg-background/50 border-border/50 text-foreground"
+								className: "bg-background border-border text-foreground h-12"
 							})]
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
@@ -25834,8 +25878,8 @@ function ContactDialog({ trigger }) {
 								"data-uid": "src/components/ContactDialog.tsx:53:13",
 								"data-prohibitions": "[editContent]",
 								id: "interest",
-								placeholder: "Ex: Lentes de Contato",
-								className: "bg-background/50 border-border/50 text-foreground"
+								placeholder: "Ex: Lentes de Contato, Implantes...",
+								className: "bg-background border-border text-foreground h-12"
 							})]
 						})
 					]
@@ -25843,53 +25887,53 @@ function ContactDialog({ trigger }) {
 				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 					"data-uid": "src/components/ContactDialog.tsx:60:9",
 					"data-prohibitions": "[]",
-					className: "flex flex-col gap-3",
+					className: "flex flex-col gap-4",
 					children: [
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
 							"data-uid": "src/components/ContactDialog.tsx:61:11",
 							"data-prohibitions": "[]",
-							className: "w-full h-12 text-base font-semibold",
+							className: "w-full h-12 text-base font-semibold shadow-lg",
 							children: "Solicitar Agendamento"
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							"data-uid": "src/components/ContactDialog.tsx:62:11",
+							"data-uid": "src/components/ContactDialog.tsx:64:11",
 							"data-prohibitions": "[]",
-							className: "relative",
+							className: "relative my-2",
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-								"data-uid": "src/components/ContactDialog.tsx:63:13",
+								"data-uid": "src/components/ContactDialog.tsx:65:13",
 								"data-prohibitions": "[]",
 								className: "absolute inset-0 flex items-center",
 								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-									"data-uid": "src/components/ContactDialog.tsx:64:15",
+									"data-uid": "src/components/ContactDialog.tsx:66:15",
 									"data-prohibitions": "[editContent]",
-									className: "w-full border-t border-border/50"
+									className: "w-full border-t border-border"
 								})
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-								"data-uid": "src/components/ContactDialog.tsx:66:13",
+								"data-uid": "src/components/ContactDialog.tsx:68:13",
 								"data-prohibitions": "[]",
-								className: "relative flex justify-center text-xs uppercase",
+								className: "relative flex justify-center text-xs uppercase tracking-wider",
 								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-									"data-uid": "src/components/ContactDialog.tsx:67:15",
+									"data-uid": "src/components/ContactDialog.tsx:69:15",
 									"data-prohibitions": "[]",
-									className: "bg-card px-2 text-muted-foreground",
-									children: "Ou prefere agora?"
+									className: "bg-card px-3 text-muted-foreground",
+									children: "Ou"
 								})
 							})]
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
-							"data-uid": "src/components/ContactDialog.tsx:70:11",
+							"data-uid": "src/components/ContactDialog.tsx:72:11",
 							"data-prohibitions": "[]",
 							variant: "outline",
-							className: "w-full h-12 text-base border-primary/30 hover:bg-primary/10 gap-2 text-foreground",
+							className: "w-full h-12 text-base border-primary/50 hover:bg-primary hover:text-primary-foreground gap-2 transition-colors",
 							asChild: true,
 							children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("a", {
-								"data-uid": "src/components/ContactDialog.tsx:75:13",
+								"data-uid": "src/components/ContactDialog.tsx:77:13",
 								"data-prohibitions": "[]",
 								href: "https://wa.me/5511999999999",
 								target: "_blank",
 								rel: "noreferrer",
 								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Phone, {
-									"data-uid": "src/components/ContactDialog.tsx:76:15",
+									"data-uid": "src/components/ContactDialog.tsx:78:15",
 									"data-prohibitions": "[editContent]",
 									className: "h-4 w-4"
 								}), " Atendimento via WhatsApp"]
@@ -25909,7 +25953,7 @@ var navLinks = [
 		path: "#inicio"
 	},
 	{
-		name: "Sobre o Dr.",
+		name: "Sobre",
 		path: "#sobre"
 	},
 	{
@@ -25917,11 +25961,11 @@ var navLinks = [
 		path: "#especialidades"
 	},
 	{
-		name: "Casos Clínicos",
+		name: "Resultados",
 		path: "#resultados"
 	}
 ];
-function Header$1() {
+function Header() {
 	const [scrolled, setScrolled] = (0, import_react.useState)(false);
 	const [isOpen, setIsOpen] = (0, import_react.useState)(false);
 	const location = useLocation();
@@ -25945,7 +25989,7 @@ function Header$1() {
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("header", {
 		"data-uid": "src/components/layout/Header.tsx:43:5",
 		"data-prohibitions": "[editContent]",
-		className: cn$1("fixed top-0 w-full z-50 transition-all duration-300", scrolled ? "bg-background/80 backdrop-blur-md border-b border-border/50 py-4 shadow-sm" : "bg-transparent py-6"),
+		className: cn$1("fixed top-0 w-full z-50 transition-all duration-500", scrolled ? "bg-background/90 backdrop-blur-lg border-b border-border/50 py-4 shadow-sm" : "bg-transparent py-6"),
 		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 			"data-uid": "src/components/layout/Header.tsx:51:7",
 			"data-prohibitions": "[editContent]",
@@ -25955,33 +25999,28 @@ function Header$1() {
 					"data-uid": "src/components/layout/Header.tsx:52:9",
 					"data-prohibitions": "[]",
 					onClick: () => handleNavClick("#inicio"),
-					className: "flex items-center gap-2 group cursor-pointer",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+					className: "flex flex-col cursor-pointer group",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 						"data-uid": "src/components/layout/Header.tsx:56:11",
 						"data-prohibitions": "[]",
-						className: "text-primary group-hover:scale-105 transition-transform",
-						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Diamond, {
-							"data-uid": "src/components/layout/Header.tsx:57:13",
-							"data-prohibitions": "[editContent]",
-							size: 28,
-							strokeWidth: 2
-						})
+						className: "font-serif font-bold text-2xl tracking-widest text-foreground uppercase leading-none group-hover:text-primary transition-colors",
+						children: "André Godoy"
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 						"data-uid": "src/components/layout/Header.tsx:59:11",
 						"data-prohibitions": "[]",
-						className: "font-serif font-bold text-xl tracking-wide text-foreground uppercase",
-						children: "André Godoy"
+						className: "text-[10px] tracking-[0.3em] text-muted-foreground uppercase mt-1",
+						children: "Odontologia Estética"
 					})]
 				}),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("nav", {
 					"data-uid": "src/components/layout/Header.tsx:65:9",
 					"data-prohibitions": "[editContent]",
-					className: "hidden md:flex items-center gap-8",
+					className: "hidden md:flex items-center gap-10",
 					children: [navLinks.map((link) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 						"data-uid": "src/components/layout/Header.tsx:67:13",
 						"data-prohibitions": "[editContent]",
 						onClick: () => handleNavClick(link.path),
-						className: "text-sm font-medium transition-colors hover:text-primary text-muted-foreground",
+						className: "text-sm font-medium transition-colors hover:text-primary text-muted-foreground uppercase tracking-wider",
 						children: link.name
 					}, link.path)), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ContactDialog, {
 						"data-uid": "src/components/layout/Header.tsx:75:11",
@@ -25989,7 +26028,7 @@ function Header$1() {
 						trigger: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
 							"data-uid": "src/components/layout/Header.tsx:76:22",
 							"data-prohibitions": "[]",
-							className: "font-semibold shadow-md",
+							className: "font-semibold shadow-lg",
 							children: "Agendar Consulta"
 						})
 					})]
@@ -26012,11 +26051,11 @@ function Header$1() {
 								"data-prohibitions": "[]",
 								variant: "ghost",
 								size: "icon",
-								className: "text-foreground",
+								className: "text-foreground hover:bg-transparent",
 								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Menu, {
 									"data-uid": "src/components/layout/Header.tsx:85:17",
 									"data-prohibitions": "[editContent]",
-									size: 24
+									size: 28
 								})
 							})
 						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(SheetContent, {
@@ -26024,33 +26063,42 @@ function Header$1() {
 							"data-prohibitions": "[editContent]",
 							side: "right",
 							className: "flex flex-col gap-8 pt-16 bg-background border-l-border/50",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("nav", {
-								"data-uid": "src/components/layout/Header.tsx:92:15",
-								"data-prohibitions": "[editContent]",
-								className: "flex flex-col gap-6",
-								children: navLinks.map((link) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-									"data-uid": "src/components/layout/Header.tsx:94:19",
+							children: [
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SheetTitle, {
+									"data-uid": "src/components/layout/Header.tsx:92:15",
+									"data-prohibitions": "[]",
+									className: "sr-only",
+									children: "Menu de Navegação"
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("nav", {
+									"data-uid": "src/components/layout/Header.tsx:93:15",
 									"data-prohibitions": "[editContent]",
-									onClick: () => handleNavClick(link.path),
-									className: "text-2xl font-serif font-bold transition-colors hover:text-primary text-left text-muted-foreground",
-									children: link.name
-								}, link.path))
-							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-								"data-uid": "src/components/layout/Header.tsx:103:15",
-								"data-prohibitions": "[]",
-								className: "mt-auto pb-8",
-								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ContactDialog, {
-									"data-uid": "src/components/layout/Header.tsx:104:17",
-									"data-prohibitions": "[editContent]",
-									trigger: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
-										"data-uid": "src/components/layout/Header.tsx:106:21",
-										"data-prohibitions": "[]",
-										className: "w-full h-12 text-base font-semibold",
-										size: "lg",
-										children: "Agendar Consulta"
+									className: "flex flex-col gap-6",
+									children: navLinks.map((link) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+										"data-uid": "src/components/layout/Header.tsx:95:19",
+										"data-prohibitions": "[editContent]",
+										onClick: () => handleNavClick(link.path),
+										className: "text-2xl font-serif font-bold transition-colors hover:text-primary text-left text-foreground",
+										children: link.name
+									}, link.path))
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+									"data-uid": "src/components/layout/Header.tsx:104:15",
+									"data-prohibitions": "[]",
+									className: "mt-auto pb-8",
+									children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ContactDialog, {
+										"data-uid": "src/components/layout/Header.tsx:105:17",
+										"data-prohibitions": "[editContent]",
+										trigger: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
+											"data-uid": "src/components/layout/Header.tsx:107:21",
+											"data-prohibitions": "[]",
+											className: "w-full h-14 text-base font-semibold",
+											size: "lg",
+											children: "Agendar Consulta"
+										})
 									})
 								})
-							})]
+							]
 						})]
 					})
 				})
@@ -26064,7 +26112,7 @@ function Footer() {
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("footer", {
 		"data-uid": "src/components/layout/Footer.tsx:6:5",
 		"data-prohibitions": "[editContent]",
-		className: "bg-background border-t border-border/50 pt-16 pb-8",
+		className: "bg-card border-t border-border/50 pt-20 pb-10",
 		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 			"data-uid": "src/components/layout/Footer.tsx:7:7",
 			"data-prohibitions": "[editContent]",
@@ -26072,64 +26120,57 @@ function Footer() {
 			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 				"data-uid": "src/components/layout/Footer.tsx:8:9",
 				"data-prohibitions": "[]",
-				className: "grid grid-cols-1 md:grid-cols-4 gap-12 mb-16",
+				className: "grid grid-cols-1 md:grid-cols-12 gap-12 mb-16",
 				children: [
 					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 						"data-uid": "src/components/layout/Footer.tsx:9:11",
 						"data-prohibitions": "[]",
-						className: "col-span-1 md:col-span-2 flex flex-col gap-6",
+						className: "col-span-1 md:col-span-4 flex flex-col gap-6",
 						children: [
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Link, {
 								"data-uid": "src/components/layout/Footer.tsx:10:13",
 								"data-prohibitions": "[]",
 								to: "/",
-								className: "flex items-center gap-2",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								className: "flex flex-col",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 									"data-uid": "src/components/layout/Footer.tsx:11:15",
 									"data-prohibitions": "[]",
-									className: "text-primary",
-									children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Diamond, {
-										"data-uid": "src/components/layout/Footer.tsx:12:17",
-										"data-prohibitions": "[editContent]",
-										size: 24,
-										strokeWidth: 2
-									})
+									className: "font-serif font-bold text-2xl tracking-widest text-foreground uppercase leading-none",
+									children: "André Godoy"
 								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 									"data-uid": "src/components/layout/Footer.tsx:14:15",
 									"data-prohibitions": "[]",
-									className: "font-serif font-bold text-xl tracking-wide uppercase text-foreground",
-									children: "André Godoy"
+									className: "text-[10px] tracking-[0.3em] text-muted-foreground uppercase mt-1",
+									children: "Odontologia Estética"
 								})]
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 								"data-uid": "src/components/layout/Footer.tsx:18:13",
 								"data-prohibitions": "[]",
-								className: "text-muted-foreground text-sm max-w-sm leading-relaxed",
-								children: "Odontologia de alta performance com foco em estética, reabilitação e implantes. Transformando sorrisos com arte, ciência e tecnologia em um ambiente premium e exclusivo."
+								className: "text-muted-foreground text-sm leading-relaxed max-w-sm",
+								children: "Clínica odontológica de alto padrão especializada em implantes e reabilitação estética. Transformando sorrisos com excelência e tecnologia em São Paulo."
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								"data-uid": "src/components/layout/Footer.tsx:23:13",
+								"data-uid": "src/components/layout/Footer.tsx:22:13",
 								"data-prohibitions": "[]",
-								className: "flex items-center gap-4 mt-2",
+								className: "flex items-center gap-4 mt-4",
 								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", {
-									"data-uid": "src/components/layout/Footer.tsx:24:15",
+									"data-uid": "src/components/layout/Footer.tsx:23:15",
 									"data-prohibitions": "[]",
 									href: "#",
-									"aria-label": "Instagram",
-									className: "w-10 h-10 rounded-full border border-border/50 flex items-center justify-center text-muted-foreground hover:bg-primary hover:text-primary-foreground hover:border-primary transition-all",
+									className: "w-10 h-10 rounded-full bg-background border border-border flex items-center justify-center text-foreground hover:bg-primary hover:text-primary-foreground hover:border-primary transition-all",
 									children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Instagram, {
-										"data-uid": "src/components/layout/Footer.tsx:29:17",
+										"data-uid": "src/components/layout/Footer.tsx:27:17",
 										"data-prohibitions": "[editContent]",
 										size: 18
 									})
 								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", {
-									"data-uid": "src/components/layout/Footer.tsx:31:15",
+									"data-uid": "src/components/layout/Footer.tsx:29:15",
 									"data-prohibitions": "[]",
 									href: "#",
-									"aria-label": "LinkedIn",
-									className: "w-10 h-10 rounded-full border border-border/50 flex items-center justify-center text-muted-foreground hover:bg-primary hover:text-primary-foreground hover:border-primary transition-all",
+									className: "w-10 h-10 rounded-full bg-background border border-border flex items-center justify-center text-foreground hover:bg-primary hover:text-primary-foreground hover:border-primary transition-all",
 									children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Linkedin, {
-										"data-uid": "src/components/layout/Footer.tsx:36:17",
+										"data-uid": "src/components/layout/Footer.tsx:33:17",
 										"data-prohibitions": "[editContent]",
 										size: 18
 									})
@@ -26138,111 +26179,117 @@ function Footer() {
 						]
 					}),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						"data-uid": "src/components/layout/Footer.tsx:41:11",
+						"data-uid": "src/components/layout/Footer.tsx:38:11",
 						"data-prohibitions": "[]",
-						className: "flex flex-col gap-4",
+						className: "col-span-1 md:col-span-3 md:col-start-6 flex flex-col gap-6",
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
-							"data-uid": "src/components/layout/Footer.tsx:42:13",
+							"data-uid": "src/components/layout/Footer.tsx:39:13",
 							"data-prohibitions": "[]",
-							className: "font-serif font-bold text-foreground text-lg mb-2",
+							className: "font-serif font-bold text-foreground text-lg uppercase tracking-wider",
 							children: "Tratamentos"
 						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("nav", {
-							"data-uid": "src/components/layout/Footer.tsx:43:13",
+							"data-uid": "src/components/layout/Footer.tsx:42:13",
 							"data-prohibitions": "[]",
-							className: "flex flex-col gap-3 text-sm text-muted-foreground",
+							className: "flex flex-col gap-4 text-sm text-muted-foreground",
 							children: [
 								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", {
-									"data-uid": "src/components/layout/Footer.tsx:44:15",
+									"data-uid": "src/components/layout/Footer.tsx:43:15",
 									"data-prohibitions": "[]",
 									href: "#especialidades",
 									className: "hover:text-primary transition-colors",
 									children: "Implantes Dentários"
 								}),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", {
-									"data-uid": "src/components/layout/Footer.tsx:47:15",
+									"data-uid": "src/components/layout/Footer.tsx:46:15",
 									"data-prohibitions": "[]",
 									href: "#especialidades",
 									className: "hover:text-primary transition-colors",
 									children: "Lentes de Contato"
 								}),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", {
-									"data-uid": "src/components/layout/Footer.tsx:50:15",
+									"data-uid": "src/components/layout/Footer.tsx:49:15",
 									"data-prohibitions": "[]",
 									href: "#especialidades",
 									className: "hover:text-primary transition-colors",
-									children: "Estética Dental"
+									children: "Reabilitação Oral"
 								}),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", {
-									"data-uid": "src/components/layout/Footer.tsx:53:15",
+									"data-uid": "src/components/layout/Footer.tsx:52:15",
 									"data-prohibitions": "[]",
 									href: "#especialidades",
 									className: "hover:text-primary transition-colors",
-									children: "Cirurgia Oral"
+									children: "Odontologia Digital"
 								})
 							]
 						})]
 					}),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						"data-uid": "src/components/layout/Footer.tsx:59:11",
+						"data-uid": "src/components/layout/Footer.tsx:58:11",
 						"data-prohibitions": "[]",
-						className: "flex flex-col gap-4",
+						className: "col-span-1 md:col-span-4 flex flex-col gap-6",
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
-							"data-uid": "src/components/layout/Footer.tsx:60:13",
+							"data-uid": "src/components/layout/Footer.tsx:59:13",
 							"data-prohibitions": "[]",
-							className: "font-serif font-bold text-foreground text-lg mb-2",
-							children: "Contato"
+							className: "font-serif font-bold text-foreground text-lg uppercase tracking-wider",
+							children: "Contato & Local"
 						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							"data-uid": "src/components/layout/Footer.tsx:61:13",
+							"data-uid": "src/components/layout/Footer.tsx:62:13",
 							"data-prohibitions": "[]",
 							className: "flex flex-col gap-4 text-sm text-muted-foreground",
 							children: [
 								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-									"data-uid": "src/components/layout/Footer.tsx:62:15",
+									"data-uid": "src/components/layout/Footer.tsx:63:15",
 									"data-prohibitions": "[]",
 									className: "flex items-start gap-3",
 									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(MapPin, {
-										"data-uid": "src/components/layout/Footer.tsx:63:17",
+										"data-uid": "src/components/layout/Footer.tsx:64:17",
 										"data-prohibitions": "[editContent]",
 										className: "h-5 w-5 text-primary shrink-0"
 									}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-										"data-uid": "src/components/layout/Footer.tsx:64:17",
+										"data-uid": "src/components/layout/Footer.tsx:65:17",
 										"data-prohibitions": "[]",
+										className: "leading-relaxed",
 										children: [
 											"Av. Pres. Juscelino Kubitschek, 1400",
 											/* @__PURE__ */ (0, import_jsx_runtime.jsx)("br", {
-												"data-uid": "src/components/layout/Footer.tsx:66:19",
+												"data-uid": "src/components/layout/Footer.tsx:67:19",
 												"data-prohibitions": "[editContent]"
 											}),
-											"Vila Nova Conceição, São Paulo - SP"
+											"Vila Nova Conceição, São Paulo - SP",
+											/* @__PURE__ */ (0, import_jsx_runtime.jsx)("br", {
+												"data-uid": "src/components/layout/Footer.tsx:69:19",
+												"data-prohibitions": "[editContent]"
+											}),
+											"CEP 04543-000"
 										]
 									})]
 								}),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-									"data-uid": "src/components/layout/Footer.tsx:70:15",
+									"data-uid": "src/components/layout/Footer.tsx:73:15",
 									"data-prohibitions": "[]",
 									className: "flex items-center gap-3",
 									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Phone, {
-										"data-uid": "src/components/layout/Footer.tsx:71:17",
+										"data-uid": "src/components/layout/Footer.tsx:74:17",
 										"data-prohibitions": "[editContent]",
 										className: "h-5 w-5 text-primary shrink-0"
 									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-										"data-uid": "src/components/layout/Footer.tsx:72:17",
+										"data-uid": "src/components/layout/Footer.tsx:75:17",
 										"data-prohibitions": "[]",
 										children: "+55 (11) 99999-9999"
 									})]
 								}),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-									"data-uid": "src/components/layout/Footer.tsx:74:15",
+									"data-uid": "src/components/layout/Footer.tsx:77:15",
 									"data-prohibitions": "[]",
 									className: "flex items-center gap-3",
 									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Mail, {
-										"data-uid": "src/components/layout/Footer.tsx:75:17",
+										"data-uid": "src/components/layout/Footer.tsx:78:17",
 										"data-prohibitions": "[editContent]",
 										className: "h-5 w-5 text-primary shrink-0"
 									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-										"data-uid": "src/components/layout/Footer.tsx:76:17",
+										"data-uid": "src/components/layout/Footer.tsx:79:17",
 										"data-prohibitions": "[]",
-										children: "contato@drandregodoy.com.br"
+										children: "contato@andregodoy.com.br"
 									})]
 								})
 							]
@@ -26250,28 +26297,34 @@ function Footer() {
 					})
 				]
 			}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-				"data-uid": "src/components/layout/Footer.tsx:82:9",
+				"data-uid": "src/components/layout/Footer.tsx:85:9",
 				"data-prohibitions": "[editContent]",
 				className: "border-t border-border/50 pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-muted-foreground",
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
-					"data-uid": "src/components/layout/Footer.tsx:83:11",
+					"data-uid": "src/components/layout/Footer.tsx:86:11",
 					"data-prohibitions": "[editContent]",
 					children: [
 						"© ",
 						(/* @__PURE__ */ new Date()).getFullYear(),
 						" Dr. André Godoy - CRO/SP 123456. Todos os direitos reservados."
 					]
-				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-					"data-uid": "src/components/layout/Footer.tsx:87:11",
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					"data-uid": "src/components/layout/Footer.tsx:90:11",
 					"data-prohibitions": "[]",
-					className: "flex gap-4",
-					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Link, {
-						"data-uid": "src/components/layout/Footer.tsx:88:13",
+					className: "flex gap-6",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Link, {
+						"data-uid": "src/components/layout/Footer.tsx:91:13",
 						"data-prohibitions": "[]",
 						to: "#",
 						className: "hover:text-foreground transition-colors",
 						children: "Política de Privacidade"
-					})
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Link, {
+						"data-uid": "src/components/layout/Footer.tsx:94:13",
+						"data-prohibitions": "[]",
+						to: "#",
+						className: "hover:text-foreground transition-colors",
+						children: "Termos de Uso"
+					})]
 				})]
 			})]
 		})
@@ -26301,7 +26354,7 @@ function Layout() {
 				"data-uid": "src/components/Layout.tsx:9:7",
 				"data-prohibitions": "[editContent]"
 			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Header$1, {
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Header, {
 				"data-uid": "src/components/Layout.tsx:10:7",
 				"data-prohibitions": "[editContent]"
 			}),
@@ -26360,6 +26413,365 @@ var NotFound = () => {
 		})
 	});
 };
+//#endregion
+//#region src/components/sections/Hero.tsx
+function Hero() {
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
+		"data-uid": "src/components/sections/Hero.tsx:7:5",
+		"data-prohibitions": "[]",
+		id: "inicio",
+		className: "relative w-full min-h-[90vh] flex items-center pt-24 pb-16 overflow-hidden",
+		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+			"data-uid": "src/components/sections/Hero.tsx:11:7",
+			"data-prohibitions": "[]",
+			className: "absolute inset-0 z-0 bg-background",
+			children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+				"data-uid": "src/components/sections/Hero.tsx:12:9",
+				"data-prohibitions": "[editContent]",
+				className: "absolute inset-0 bg-[radial-gradient(circle_at_top_right,hsl(var(--primary)/0.15),transparent_50%)]"
+			})
+		}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+			"data-uid": "src/components/sections/Hero.tsx:14:7",
+			"data-prohibitions": "[]",
+			className: "container px-4 relative z-10 grid lg:grid-cols-2 gap-12 items-center",
+			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				"data-uid": "src/components/sections/Hero.tsx:15:9",
+				"data-prohibitions": "[]",
+				className: "flex flex-col items-start animate-fade-in-up",
+				children: [
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						"data-uid": "src/components/sections/Hero.tsx:16:11",
+						"data-prohibitions": "[]",
+						className: "inline-flex items-center rounded-full border border-primary/30 px-4 py-1.5 mb-6 text-sm font-medium bg-primary/10 text-primary-foreground backdrop-blur-sm uppercase tracking-wider",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Star, {
+							"data-uid": "src/components/sections/Hero.tsx:17:13",
+							"data-prohibitions": "[editContent]",
+							className: "h-3.5 w-3.5 mr-2 text-primary",
+							fill: "currentColor"
+						}), "Excelência em Odontologia"]
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("h1", {
+						"data-uid": "src/components/sections/Hero.tsx:20:11",
+						"data-prohibitions": "[]",
+						className: "text-4xl md:text-6xl lg:text-7xl font-serif font-bold tracking-tight mb-6 text-balance leading-tight text-foreground",
+						children: [
+							"Sua autoridade em ",
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("br", {
+								"data-uid": "src/components/sections/Hero.tsx:21:31",
+								"data-prohibitions": "[editContent]"
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+								"data-uid": "src/components/sections/Hero.tsx:22:13",
+								"data-prohibitions": "[]",
+								className: "text-primary italic",
+								children: "Sorrisos Perfeitos"
+							})
+						]
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+						"data-uid": "src/components/sections/Hero.tsx:24:11",
+						"data-prohibitions": "[]",
+						className: "text-lg md:text-xl text-muted-foreground max-w-xl mb-10 leading-relaxed",
+						children: "Dr. André Godoy une ciência, arte e tecnologia de ponta para transformar sorrisos e restaurar a confiança de pacientes exigentes."
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+						"data-uid": "src/components/sections/Hero.tsx:28:11",
+						"data-prohibitions": "[]",
+						className: "flex flex-col sm:flex-row gap-4 w-full sm:w-auto",
+						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ContactDialog, {
+							"data-uid": "src/components/sections/Hero.tsx:29:13",
+							"data-prohibitions": "[editContent]",
+							trigger: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Button, {
+								"data-uid": "src/components/sections/Hero.tsx:31:17",
+								"data-prohibitions": "[]",
+								size: "lg",
+								className: "h-14 px-8 text-base shadow-lg shadow-primary/20 w-full sm:w-auto",
+								children: ["Agendar Consulta ", /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Calendar, {
+									"data-uid": "src/components/sections/Hero.tsx:35:36",
+									"data-prohibitions": "[editContent]",
+									className: "ml-2 h-5 w-5"
+								})]
+							})
+						})
+					})
+				]
+			}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+				"data-uid": "src/components/sections/Hero.tsx:41:9",
+				"data-prohibitions": "[]",
+				className: "relative animate-fade-in-up",
+				style: { animationDelay: "200ms" },
+				children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					"data-uid": "src/components/sections/Hero.tsx:42:11",
+					"data-prohibitions": "[]",
+					className: "aspect-[4/5] rounded-t-full overflow-hidden border border-border/50 shadow-2xl relative",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
+						"data-uid": "src/components/sections/Hero.tsx:43:13",
+						"data-prohibitions": "[editContent]",
+						src: "https://img.usecurling.com/p/800/1000?q=male%20dentist%20portrait&color=blue&dpr=2",
+						alt: "Dr. André Godoy",
+						className: "w-full h-full object-cover grayscale-[20%]"
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+						"data-uid": "src/components/sections/Hero.tsx:48:13",
+						"data-prohibitions": "[editContent]",
+						className: "absolute inset-0 bg-gradient-to-t from-background/80 via-transparent to-transparent"
+					})]
+				})
+			})]
+		})]
+	});
+}
+//#endregion
+//#region src/components/sections/About.tsx
+function About() {
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("section", {
+		"data-uid": "src/components/sections/About.tsx:5:5",
+		"data-prohibitions": "[editContent]",
+		id: "sobre",
+		className: "py-24 bg-secondary/20 border-y border-border/50",
+		children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+			"data-uid": "src/components/sections/About.tsx:6:7",
+			"data-prohibitions": "[editContent]",
+			className: "container px-4",
+			children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				"data-uid": "src/components/sections/About.tsx:7:9",
+				"data-prohibitions": "[editContent]",
+				className: "grid grid-cols-1 md:grid-cols-2 gap-16 items-center",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					"data-uid": "src/components/sections/About.tsx:8:11",
+					"data-prohibitions": "[]",
+					className: "relative",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
+						"data-uid": "src/components/sections/About.tsx:9:13",
+						"data-prohibitions": "[editContent]",
+						src: "https://img.usecurling.com/p/600/800?q=modern%20dental%20office&color=black&dpr=2",
+						alt: "Clínica",
+						className: "rounded-xl shadow-2xl object-cover aspect-[3/4] grayscale-[30%]"
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						"data-uid": "src/components/sections/About.tsx:14:13",
+						"data-prohibitions": "[]",
+						className: "absolute -bottom-8 -right-8 bg-card p-8 rounded-xl border border-border shadow-xl max-w-xs hidden md:block",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+							"data-uid": "src/components/sections/About.tsx:15:15",
+							"data-prohibitions": "[]",
+							className: "font-serif text-2xl font-bold text-foreground mb-2",
+							children: "15+ Anos"
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+							"data-uid": "src/components/sections/About.tsx:16:15",
+							"data-prohibitions": "[]",
+							className: "text-muted-foreground text-sm leading-relaxed",
+							children: "De dedicação exclusiva à reabilitação oral e estética dental de alta performance."
+						})]
+					})]
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					"data-uid": "src/components/sections/About.tsx:21:11",
+					"data-prohibitions": "[editContent]",
+					className: "space-y-8",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						"data-uid": "src/components/sections/About.tsx:22:13",
+						"data-prohibitions": "[]",
+						children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
+								"data-uid": "src/components/sections/About.tsx:23:15",
+								"data-prohibitions": "[]",
+								className: "text-sm font-bold text-primary tracking-widest uppercase mb-2",
+								children: "Sobre o Especialista"
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
+								"data-uid": "src/components/sections/About.tsx:26:15",
+								"data-prohibitions": "[]",
+								className: "text-3xl md:text-5xl font-serif font-bold text-foreground mb-6",
+								children: "Dr. André Godoy"
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								"data-uid": "src/components/sections/About.tsx:29:15",
+								"data-prohibitions": "[]",
+								className: "space-y-4 text-lg text-muted-foreground leading-relaxed",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+									"data-uid": "src/components/sections/About.tsx:30:17",
+									"data-prohibitions": "[]",
+									children: "Referência em Implantodontia e Odontologia Estética, o Dr. André Godoy construiu sua trajetória fundamentada na excelência técnica e no atendimento humanizado."
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+									"data-uid": "src/components/sections/About.tsx:34:17",
+									"data-prohibitions": "[]",
+									children: "Com formação pelas mais renomadas instituições, sua filosofia de trabalho alia o rigor científico à sensibilidade artística, oferecendo tratamentos minimamente invasivos que respeitam a biologia e valorizam a harmonia facial de cada paciente."
+								})]
+							})
+						]
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("ul", {
+						"data-uid": "src/components/sections/About.tsx:41:13",
+						"data-prohibitions": "[editContent]",
+						className: "space-y-4 pt-4 border-t border-border/50",
+						children: [
+							"Especialista em Implantodontia",
+							"Mestre em Prótese Dentária",
+							"Membro da Sociedade Brasileira de Odontologia Estética",
+							"Speaker e Professor de Pós-Graduação"
+						].map((item, idx) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("li", {
+							"data-uid": "src/components/sections/About.tsx:48:17",
+							"data-prohibitions": "[editContent]",
+							className: "flex items-center gap-3 text-foreground font-medium",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CircleCheck, {
+								"data-uid": "src/components/sections/About.tsx:49:19",
+								"data-prohibitions": "[editContent]",
+								className: "h-5 w-5 text-primary shrink-0"
+							}), item]
+						}, idx))
+					})]
+				})]
+			})
+		})
+	});
+}
+//#endregion
+//#region src/lib/mock-data.ts
+var specialties = [
+	{
+		id: 1,
+		title: "Implantes Dentários",
+		description: "Reabilitação oral completa com implantes de titânio e zircônia, devolvendo função mastigatória e estética natural com precisão cirúrgica.",
+		icon: ShieldCheck,
+		colSpan: "md:col-span-2 lg:col-span-2",
+		image: "https://img.usecurling.com/p/800/600?q=dental%20implant%20surgery&color=black&dpr=2"
+	},
+	{
+		id: 2,
+		title: "Lentes de Contato",
+		description: "Facetas cerâmicas ultrafinas para um sorriso harmonioso, com planejamento digital e resultados de alto impacto estético.",
+		icon: Sparkles,
+		colSpan: "md:col-span-1 lg:col-span-1",
+		image: "https://img.usecurling.com/p/600/600?q=dental%20veneers&color=blue&dpr=2"
+	},
+	{
+		id: 3,
+		title: "Reabilitação Oral",
+		description: "Tratamentos integrados para casos complexos, recuperando a saúde estrutural, funcional e estética do sistema estomatognático.",
+		icon: Stethoscope,
+		colSpan: "md:col-span-1 lg:col-span-1",
+		image: "https://img.usecurling.com/p/600/600?q=dentist%20tools&color=gray&dpr=2"
+	},
+	{
+		id: 4,
+		title: "Odontologia Digital",
+		description: "Fluxo 100% digital com escaneamento intraoral 3D e impressão de guias cirúrgicos, garantindo tratamentos mais rápidos e previsíveis.",
+		icon: Microscope,
+		colSpan: "md:col-span-2 lg:col-span-2",
+		image: "https://img.usecurling.com/p/800/600?q=3d%20dental%20scanner&color=black&dpr=2"
+	}
+];
+var testimonials = [
+	{
+		id: 1,
+		name: "Carolina M.",
+		role: "Empresária",
+		content: "A experiência na clínica foi irretocável. O Dr. André conduziu minha reabilitação com lentes de contato com uma maestria incrível. Meu novo sorriso reflete exatamente quem eu sou.",
+		avatar: "https://img.usecurling.com/ppl/thumbnail?gender=female&seed=12"
+	},
+	{
+		id: 2,
+		name: "Roberto V.",
+		role: "Advogado",
+		content: "Realizei múltiplos implantes e o processo foi surpreendentemente tranquilo. A infraestrutura tecnológica da clínica e a segurança transmitida pelo doutor fizeram toda a diferença.",
+		avatar: "https://img.usecurling.com/ppl/thumbnail?gender=male&seed=24"
+	},
+	{
+		id: 3,
+		name: "Juliana P.",
+		role: "Arquiteta",
+		content: "O nível de detalhismo no planejamento digital do meu sorriso foi espetacular. O resultado final ficou extremamente natural. Recomendo como a melhor opção em odontologia estética.",
+		avatar: "https://img.usecurling.com/ppl/thumbnail?gender=female&seed=36"
+	}
+];
+//#endregion
+//#region src/components/sections/Treatments.tsx
+function Treatments() {
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
+		"data-uid": "src/components/sections/Treatments.tsx:5:5",
+		"data-prohibitions": "[editContent]",
+		id: "especialidades",
+		className: "py-24 container px-4",
+		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+			"data-uid": "src/components/sections/Treatments.tsx:6:7",
+			"data-prohibitions": "[]",
+			className: "text-center max-w-2xl mx-auto mb-16",
+			children: [
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
+					"data-uid": "src/components/sections/Treatments.tsx:7:9",
+					"data-prohibitions": "[]",
+					className: "text-sm font-bold text-primary tracking-widest uppercase mb-2",
+					children: "Tratamentos Premium"
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
+					"data-uid": "src/components/sections/Treatments.tsx:10:9",
+					"data-prohibitions": "[]",
+					className: "text-3xl md:text-5xl font-serif font-bold mb-6 text-foreground",
+					children: "Nossas Especialidades"
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+					"data-uid": "src/components/sections/Treatments.tsx:13:9",
+					"data-prohibitions": "[]",
+					className: "text-muted-foreground text-lg",
+					children: "Procedimentos odontológicos de alto padrão, personalizados para as necessidades únicas de cada sorriso."
+				})
+			]
+		}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+			"data-uid": "src/components/sections/Treatments.tsx:18:7",
+			"data-prohibitions": "[editContent]",
+			className: "grid grid-cols-1 md:grid-cols-3 gap-6 auto-rows-[320px]",
+			children: specialties.map((service) => {
+				const Icon = service.icon;
+				return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					"data-uid": "src/components/sections/Treatments.tsx:22:13",
+					"data-prohibitions": "[editContent]",
+					className: `group relative overflow-hidden rounded-2xl border border-border bg-card transition-all duration-500 hover:border-primary/50 ${service.colSpan}`,
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						"data-uid": "src/components/sections/Treatments.tsx:26:15",
+						"data-prohibitions": "[]",
+						className: "absolute inset-0 opacity-40 group-hover:opacity-20 transition-opacity duration-500",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
+							"data-uid": "src/components/sections/Treatments.tsx:27:17",
+							"data-prohibitions": "[editContent]",
+							src: service.image,
+							alt: service.title,
+							className: "w-full h-full object-cover mix-blend-luminosity"
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+							"data-uid": "src/components/sections/Treatments.tsx:32:17",
+							"data-prohibitions": "[editContent]",
+							className: "absolute inset-0 bg-gradient-to-t from-background via-background/80 to-transparent"
+						})]
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						"data-uid": "src/components/sections/Treatments.tsx:34:15",
+						"data-prohibitions": "[editContent]",
+						className: "absolute inset-0 p-8 flex flex-col justify-end z-10",
+						children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								"data-uid": "src/components/sections/Treatments.tsx:35:17",
+								"data-prohibitions": "[]",
+								className: "h-14 w-14 rounded-full bg-background/50 border border-border/50 backdrop-blur-md flex items-center justify-center mb-6 group-hover:bg-primary transition-colors duration-300",
+								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Icon, {
+									"data-uid": "src/components/sections/Treatments.tsx:36:19",
+									"data-prohibitions": "[editContent]",
+									className: "h-6 w-6 text-foreground group-hover:text-primary-foreground transition-colors"
+								})
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h4", {
+								"data-uid": "src/components/sections/Treatments.tsx:38:17",
+								"data-prohibitions": "[editContent]",
+								className: "text-2xl font-serif font-bold mb-3 text-foreground",
+								children: service.title
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+								"data-uid": "src/components/sections/Treatments.tsx:41:17",
+								"data-prohibitions": "[editContent]",
+								className: "text-muted-foreground transform translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300",
+								children: service.description
+							})
+						]
+					})]
+				}, service.id);
+			})
+		})]
+	});
+}
 //#endregion
 //#region src/components/ui/card.tsx
 var Card = import_react.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
@@ -28021,1103 +28433,222 @@ var CarouselNext = import_react.forwardRef(({ className, variant = "outline", si
 });
 CarouselNext.displayName = "CarouselNext";
 //#endregion
-//#region ../../cache/modules/melhoria-site-4d716/node_modules/.pnpm/@radix-ui+react-collapsible@1.1.12_@types+react-dom@19.2.3_@types+react@19.2.14__@types_10a2c6d0ac3bcc7422bd3020fe61e076/node_modules/@radix-ui/react-collapsible/dist/index.mjs
-var COLLAPSIBLE_NAME = "Collapsible";
-var [createCollapsibleContext, createCollapsibleScope] = createContextScope(COLLAPSIBLE_NAME);
-var [CollapsibleProvider, useCollapsibleContext] = createCollapsibleContext(COLLAPSIBLE_NAME);
-var Collapsible = import_react.forwardRef((props, forwardedRef) => {
-	const { __scopeCollapsible, open: openProp, defaultOpen, disabled, onOpenChange, ...collapsibleProps } = props;
-	const [open, setOpen] = useControllableState({
-		prop: openProp,
-		defaultProp: defaultOpen ?? false,
-		onChange: onOpenChange,
-		caller: COLLAPSIBLE_NAME
-	});
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CollapsibleProvider, {
-		scope: __scopeCollapsible,
-		disabled,
-		contentId: useId(),
-		open,
-		onOpenToggle: import_react.useCallback(() => setOpen((prevOpen) => !prevOpen), [setOpen]),
-		children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Primitive.div, {
-			"data-state": getState$1(open),
-			"data-disabled": disabled ? "" : void 0,
-			...collapsibleProps,
-			ref: forwardedRef
-		})
-	});
-});
-Collapsible.displayName = COLLAPSIBLE_NAME;
-var TRIGGER_NAME$1 = "CollapsibleTrigger";
-var CollapsibleTrigger = import_react.forwardRef((props, forwardedRef) => {
-	const { __scopeCollapsible, ...triggerProps } = props;
-	const context = useCollapsibleContext(TRIGGER_NAME$1, __scopeCollapsible);
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Primitive.button, {
-		type: "button",
-		"aria-controls": context.contentId,
-		"aria-expanded": context.open || false,
-		"data-state": getState$1(context.open),
-		"data-disabled": context.disabled ? "" : void 0,
-		disabled: context.disabled,
-		...triggerProps,
-		ref: forwardedRef,
-		onClick: composeEventHandlers(props.onClick, context.onOpenToggle)
-	});
-});
-CollapsibleTrigger.displayName = TRIGGER_NAME$1;
-var CONTENT_NAME$1 = "CollapsibleContent";
-var CollapsibleContent = import_react.forwardRef((props, forwardedRef) => {
-	const { forceMount, ...contentProps } = props;
-	const context = useCollapsibleContext(CONTENT_NAME$1, props.__scopeCollapsible);
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Presence, {
-		present: forceMount || context.open,
-		children: ({ present }) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CollapsibleContentImpl, {
-			...contentProps,
-			ref: forwardedRef,
-			present
-		})
-	});
-});
-CollapsibleContent.displayName = CONTENT_NAME$1;
-var CollapsibleContentImpl = import_react.forwardRef((props, forwardedRef) => {
-	const { __scopeCollapsible, present, children, ...contentProps } = props;
-	const context = useCollapsibleContext(CONTENT_NAME$1, __scopeCollapsible);
-	const [isPresent, setIsPresent] = import_react.useState(present);
-	const ref = import_react.useRef(null);
-	const composedRefs = useComposedRefs(forwardedRef, ref);
-	const heightRef = import_react.useRef(0);
-	const height = heightRef.current;
-	const widthRef = import_react.useRef(0);
-	const width = widthRef.current;
-	const isOpen = context.open || isPresent;
-	const isMountAnimationPreventedRef = import_react.useRef(isOpen);
-	const originalStylesRef = import_react.useRef(void 0);
-	import_react.useEffect(() => {
-		const rAF = requestAnimationFrame(() => isMountAnimationPreventedRef.current = false);
-		return () => cancelAnimationFrame(rAF);
-	}, []);
-	useLayoutEffect2(() => {
-		const node = ref.current;
-		if (node) {
-			originalStylesRef.current = originalStylesRef.current || {
-				transitionDuration: node.style.transitionDuration,
-				animationName: node.style.animationName
-			};
-			node.style.transitionDuration = "0s";
-			node.style.animationName = "none";
-			const rect = node.getBoundingClientRect();
-			heightRef.current = rect.height;
-			widthRef.current = rect.width;
-			if (!isMountAnimationPreventedRef.current) {
-				node.style.transitionDuration = originalStylesRef.current.transitionDuration;
-				node.style.animationName = originalStylesRef.current.animationName;
-			}
-			setIsPresent(present);
-		}
-	}, [context.open, present]);
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Primitive.div, {
-		"data-state": getState$1(context.open),
-		"data-disabled": context.disabled ? "" : void 0,
-		id: context.contentId,
-		hidden: !isOpen,
-		...contentProps,
-		ref: composedRefs,
-		style: {
-			[`--radix-collapsible-content-height`]: height ? `${height}px` : void 0,
-			[`--radix-collapsible-content-width`]: width ? `${width}px` : void 0,
-			...props.style
-		},
-		children: isOpen && children
-	});
-});
-function getState$1(open) {
-	return open ? "open" : "closed";
-}
-var Root = Collapsible;
-var Trigger = CollapsibleTrigger;
-var Content = CollapsibleContent;
-//#endregion
-//#region ../../cache/modules/melhoria-site-4d716/node_modules/.pnpm/@radix-ui+react-direction@1.1.1_@types+react@19.2.14_react@19.2.4/node_modules/@radix-ui/react-direction/dist/index.mjs
-var DirectionContext = import_react.createContext(void 0);
-function useDirection(localDir) {
-	const globalDir = import_react.useContext(DirectionContext);
-	return localDir || globalDir || "ltr";
-}
-//#endregion
-//#region ../../cache/modules/melhoria-site-4d716/node_modules/.pnpm/@radix-ui+react-accordion@1.2.12_@types+react-dom@19.2.3_@types+react@19.2.14__@types+r_8b3df72274e0fa0cff1629993ef7cc33/node_modules/@radix-ui/react-accordion/dist/index.mjs
-var ACCORDION_NAME = "Accordion";
-var ACCORDION_KEYS = [
-	"Home",
-	"End",
-	"ArrowDown",
-	"ArrowUp",
-	"ArrowLeft",
-	"ArrowRight"
-];
-var [Collection, useCollection, createCollectionScope] = createCollection(ACCORDION_NAME);
-var [createAccordionContext, createAccordionScope] = createContextScope(ACCORDION_NAME, [createCollectionScope, createCollapsibleScope]);
-var useCollapsibleScope = createCollapsibleScope();
-var Accordion$1 = import_react.forwardRef((props, forwardedRef) => {
-	const { type, ...accordionProps } = props;
-	const singleProps = accordionProps;
-	const multipleProps = accordionProps;
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Collection.Provider, {
-		scope: props.__scopeAccordion,
-		children: type === "multiple" ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(AccordionImplMultiple, {
-			...multipleProps,
-			ref: forwardedRef
-		}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(AccordionImplSingle, {
-			...singleProps,
-			ref: forwardedRef
-		})
-	});
-});
-Accordion$1.displayName = ACCORDION_NAME;
-var [AccordionValueProvider, useAccordionValueContext] = createAccordionContext(ACCORDION_NAME);
-var [AccordionCollapsibleProvider, useAccordionCollapsibleContext] = createAccordionContext(ACCORDION_NAME, { collapsible: false });
-var AccordionImplSingle = import_react.forwardRef((props, forwardedRef) => {
-	const { value: valueProp, defaultValue, onValueChange = () => {}, collapsible = false, ...accordionSingleProps } = props;
-	const [value, setValue] = useControllableState({
-		prop: valueProp,
-		defaultProp: defaultValue ?? "",
-		onChange: onValueChange,
-		caller: ACCORDION_NAME
-	});
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(AccordionValueProvider, {
-		scope: props.__scopeAccordion,
-		value: import_react.useMemo(() => value ? [value] : [], [value]),
-		onItemOpen: setValue,
-		onItemClose: import_react.useCallback(() => collapsible && setValue(""), [collapsible, setValue]),
-		children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(AccordionCollapsibleProvider, {
-			scope: props.__scopeAccordion,
-			collapsible,
-			children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(AccordionImpl, {
-				...accordionSingleProps,
-				ref: forwardedRef
-			})
-		})
-	});
-});
-var AccordionImplMultiple = import_react.forwardRef((props, forwardedRef) => {
-	const { value: valueProp, defaultValue, onValueChange = () => {}, ...accordionMultipleProps } = props;
-	const [value, setValue] = useControllableState({
-		prop: valueProp,
-		defaultProp: defaultValue ?? [],
-		onChange: onValueChange,
-		caller: ACCORDION_NAME
-	});
-	const handleItemOpen = import_react.useCallback((itemValue) => setValue((prevValue = []) => [...prevValue, itemValue]), [setValue]);
-	const handleItemClose = import_react.useCallback((itemValue) => setValue((prevValue = []) => prevValue.filter((value2) => value2 !== itemValue)), [setValue]);
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(AccordionValueProvider, {
-		scope: props.__scopeAccordion,
-		value,
-		onItemOpen: handleItemOpen,
-		onItemClose: handleItemClose,
-		children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(AccordionCollapsibleProvider, {
-			scope: props.__scopeAccordion,
-			collapsible: true,
-			children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(AccordionImpl, {
-				...accordionMultipleProps,
-				ref: forwardedRef
-			})
-		})
-	});
-});
-var [AccordionImplProvider, useAccordionContext] = createAccordionContext(ACCORDION_NAME);
-var AccordionImpl = import_react.forwardRef((props, forwardedRef) => {
-	const { __scopeAccordion, disabled, dir, orientation = "vertical", ...accordionProps } = props;
-	const composedRefs = useComposedRefs(import_react.useRef(null), forwardedRef);
-	const getItems = useCollection(__scopeAccordion);
-	const isDirectionLTR = useDirection(dir) === "ltr";
-	const handleKeyDown = composeEventHandlers(props.onKeyDown, (event) => {
-		if (!ACCORDION_KEYS.includes(event.key)) return;
-		const target = event.target;
-		const triggerCollection = getItems().filter((item) => !item.ref.current?.disabled);
-		const triggerIndex = triggerCollection.findIndex((item) => item.ref.current === target);
-		const triggerCount = triggerCollection.length;
-		if (triggerIndex === -1) return;
-		event.preventDefault();
-		let nextIndex = triggerIndex;
-		const homeIndex = 0;
-		const endIndex = triggerCount - 1;
-		const moveNext = () => {
-			nextIndex = triggerIndex + 1;
-			if (nextIndex > endIndex) nextIndex = homeIndex;
-		};
-		const movePrev = () => {
-			nextIndex = triggerIndex - 1;
-			if (nextIndex < homeIndex) nextIndex = endIndex;
-		};
-		switch (event.key) {
-			case "Home":
-				nextIndex = homeIndex;
-				break;
-			case "End":
-				nextIndex = endIndex;
-				break;
-			case "ArrowRight":
-				if (orientation === "horizontal") if (isDirectionLTR) moveNext();
-				else movePrev();
-				break;
-			case "ArrowDown":
-				if (orientation === "vertical") moveNext();
-				break;
-			case "ArrowLeft":
-				if (orientation === "horizontal") if (isDirectionLTR) movePrev();
-				else moveNext();
-				break;
-			case "ArrowUp":
-				if (orientation === "vertical") movePrev();
-				break;
-		}
-		triggerCollection[nextIndex % triggerCount].ref.current?.focus();
-	});
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(AccordionImplProvider, {
-		scope: __scopeAccordion,
-		disabled,
-		direction: dir,
-		orientation,
-		children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Collection.Slot, {
-			scope: __scopeAccordion,
-			children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Primitive.div, {
-				...accordionProps,
-				"data-orientation": orientation,
-				ref: composedRefs,
-				onKeyDown: disabled ? void 0 : handleKeyDown
-			})
-		})
-	});
-});
-var ITEM_NAME = "AccordionItem";
-var [AccordionItemProvider, useAccordionItemContext] = createAccordionContext(ITEM_NAME);
-var AccordionItem$1 = import_react.forwardRef((props, forwardedRef) => {
-	const { __scopeAccordion, value, ...accordionItemProps } = props;
-	const accordionContext = useAccordionContext(ITEM_NAME, __scopeAccordion);
-	const valueContext = useAccordionValueContext(ITEM_NAME, __scopeAccordion);
-	const collapsibleScope = useCollapsibleScope(__scopeAccordion);
-	const triggerId = useId();
-	const open = value && valueContext.value.includes(value) || false;
-	const disabled = accordionContext.disabled || props.disabled;
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(AccordionItemProvider, {
-		scope: __scopeAccordion,
-		open,
-		disabled,
-		triggerId,
-		children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Root, {
-			"data-orientation": accordionContext.orientation,
-			"data-state": getState(open),
-			...collapsibleScope,
-			...accordionItemProps,
-			ref: forwardedRef,
-			disabled,
-			open,
-			onOpenChange: (open2) => {
-				if (open2) valueContext.onItemOpen(value);
-				else valueContext.onItemClose(value);
-			}
-		})
-	});
-});
-AccordionItem$1.displayName = ITEM_NAME;
-var HEADER_NAME = "AccordionHeader";
-var AccordionHeader = import_react.forwardRef((props, forwardedRef) => {
-	const { __scopeAccordion, ...headerProps } = props;
-	const accordionContext = useAccordionContext(ACCORDION_NAME, __scopeAccordion);
-	const itemContext = useAccordionItemContext(HEADER_NAME, __scopeAccordion);
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Primitive.h3, {
-		"data-orientation": accordionContext.orientation,
-		"data-state": getState(itemContext.open),
-		"data-disabled": itemContext.disabled ? "" : void 0,
-		...headerProps,
-		ref: forwardedRef
-	});
-});
-AccordionHeader.displayName = HEADER_NAME;
-var TRIGGER_NAME = "AccordionTrigger";
-var AccordionTrigger$1 = import_react.forwardRef((props, forwardedRef) => {
-	const { __scopeAccordion, ...triggerProps } = props;
-	const accordionContext = useAccordionContext(ACCORDION_NAME, __scopeAccordion);
-	const itemContext = useAccordionItemContext(TRIGGER_NAME, __scopeAccordion);
-	const collapsibleContext = useAccordionCollapsibleContext(TRIGGER_NAME, __scopeAccordion);
-	const collapsibleScope = useCollapsibleScope(__scopeAccordion);
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Collection.ItemSlot, {
-		scope: __scopeAccordion,
-		children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Trigger, {
-			"aria-disabled": itemContext.open && !collapsibleContext.collapsible || void 0,
-			"data-orientation": accordionContext.orientation,
-			id: itemContext.triggerId,
-			...collapsibleScope,
-			...triggerProps,
-			ref: forwardedRef
-		})
-	});
-});
-AccordionTrigger$1.displayName = TRIGGER_NAME;
-var CONTENT_NAME = "AccordionContent";
-var AccordionContent$1 = import_react.forwardRef((props, forwardedRef) => {
-	const { __scopeAccordion, ...contentProps } = props;
-	const accordionContext = useAccordionContext(ACCORDION_NAME, __scopeAccordion);
-	const itemContext = useAccordionItemContext(CONTENT_NAME, __scopeAccordion);
-	const collapsibleScope = useCollapsibleScope(__scopeAccordion);
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Content, {
-		role: "region",
-		"aria-labelledby": itemContext.triggerId,
-		"data-orientation": accordionContext.orientation,
-		...collapsibleScope,
-		...contentProps,
-		ref: forwardedRef,
-		style: {
-			["--radix-accordion-content-height"]: "var(--radix-collapsible-content-height)",
-			["--radix-accordion-content-width"]: "var(--radix-collapsible-content-width)",
-			...props.style
-		}
-	});
-});
-AccordionContent$1.displayName = CONTENT_NAME;
-function getState(open) {
-	return open ? "open" : "closed";
-}
-var Root2 = Accordion$1;
-var Item = AccordionItem$1;
-var Header = AccordionHeader;
-var Trigger2 = AccordionTrigger$1;
-var Content2 = AccordionContent$1;
-//#endregion
-//#region src/components/ui/accordion.tsx
-var Accordion = Root2;
-var AccordionItem = import_react.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Item, {
-	"data-uid": "src/components/ui/accordion.tsx:14:3",
-	"data-prohibitions": "[editContent]",
-	ref,
-	className: cn$1("border-b", className),
-	...props
-}));
-AccordionItem.displayName = "AccordionItem";
-var AccordionTrigger = import_react.forwardRef(({ className, children, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Header, {
-	"data-uid": "src/components/ui/accordion.tsx:22:3",
-	"data-prohibitions": "[editContent]",
-	className: "flex",
-	children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Trigger2, {
-		"data-uid": "src/components/ui/accordion.tsx:23:5",
+//#region src/components/sections/Testimonials.tsx
+function Testimonials() {
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("section", {
+		"data-uid": "src/components/sections/Testimonials.tsx:14:5",
 		"data-prohibitions": "[editContent]",
-		ref,
-		className: cn$1("flex flex-1 items-center justify-between py-4 font-medium transition-all hover:underline [&[data-state=open]>svg]:rotate-180", className),
-		...props,
-		children: [children, /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ChevronDown, {
-			"data-uid": "src/components/ui/accordion.tsx:32:7",
+		id: "resultados",
+		className: "py-24 bg-secondary/20 border-y border-border/50 overflow-hidden",
+		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+			"data-uid": "src/components/sections/Testimonials.tsx:18:7",
 			"data-prohibitions": "[editContent]",
-			className: "h-4 w-4 shrink-0 transition-transform duration-200"
-		})]
-	})
-}));
-AccordionTrigger.displayName = Trigger2.displayName;
-var AccordionContent = import_react.forwardRef(({ className, children, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Content2, {
-	"data-uid": "src/components/ui/accordion.tsx:42:3",
-	"data-prohibitions": "[editContent]",
-	ref,
-	className: "overflow-hidden text-sm transition-all data-[state=closed]:animate-accordion-up data-[state=open]:animate-accordion-down",
-	...props,
-	children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-		"data-uid": "src/components/ui/accordion.tsx:47:5",
-		"data-prohibitions": "[editContent]",
-		className: cn$1("pb-4 pt-0", className),
-		children
-	})
-}));
-AccordionContent.displayName = Content2.displayName;
+			className: "container px-4",
+			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				"data-uid": "src/components/sections/Testimonials.tsx:19:9",
+				"data-prohibitions": "[]",
+				className: "text-center max-w-2xl mx-auto mb-16",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
+					"data-uid": "src/components/sections/Testimonials.tsx:20:11",
+					"data-prohibitions": "[]",
+					className: "text-sm font-bold text-primary tracking-widest uppercase mb-2",
+					children: "Social Proof"
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
+					"data-uid": "src/components/sections/Testimonials.tsx:23:11",
+					"data-prohibitions": "[]",
+					className: "text-3xl md:text-5xl font-serif font-bold mb-6 text-foreground",
+					children: "Experiências Reais"
+				})]
+			}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+				"data-uid": "src/components/sections/Testimonials.tsx:27:9",
+				"data-prohibitions": "[editContent]",
+				className: "max-w-5xl mx-auto relative",
+				children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Carousel, {
+					"data-uid": "src/components/sections/Testimonials.tsx:28:11",
+					"data-prohibitions": "[editContent]",
+					opts: {
+						align: "center",
+						loop: true
+					},
+					className: "w-full",
+					children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CarouselContent, {
+							"data-uid": "src/components/sections/Testimonials.tsx:29:13",
+							"data-prohibitions": "[editContent]",
+							children: testimonials.map((testimonial) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CarouselItem, {
+								"data-uid": "src/components/sections/Testimonials.tsx:31:17",
+								"data-prohibitions": "[editContent]",
+								className: "md:basis-1/2 lg:basis-1/2 pl-4",
+								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Card, {
+									"data-uid": "src/components/sections/Testimonials.tsx:32:19",
+									"data-prohibitions": "[editContent]",
+									className: "border-border/50 bg-background/50 backdrop-blur-sm h-full",
+									children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(CardContent, {
+										"data-uid": "src/components/sections/Testimonials.tsx:33:21",
+										"data-prohibitions": "[editContent]",
+										className: "p-8 flex flex-col h-full justify-between",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											"data-uid": "src/components/sections/Testimonials.tsx:34:23",
+											"data-prohibitions": "[editContent]",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+												"data-uid": "src/components/sections/Testimonials.tsx:35:25",
+												"data-prohibitions": "[editContent]",
+												className: "flex gap-1 text-primary mb-6",
+												children: [...Array(5)].map((_, i) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Star, {
+													"data-uid": "src/components/sections/Testimonials.tsx:37:29",
+													"data-prohibitions": "[editContent]",
+													className: "h-4 w-4 fill-current"
+												}, i))
+											}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+												"data-uid": "src/components/sections/Testimonials.tsx:40:25",
+												"data-prohibitions": "[editContent]",
+												className: "text-lg font-serif italic text-foreground mb-8 leading-relaxed",
+												children: [
+													"\"",
+													testimonial.content,
+													"\""
+												]
+											})]
+										}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											"data-uid": "src/components/sections/Testimonials.tsx:44:23",
+											"data-prohibitions": "[editContent]",
+											className: "flex items-center gap-4 mt-auto",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
+												"data-uid": "src/components/sections/Testimonials.tsx:45:25",
+												"data-prohibitions": "[editContent]",
+												src: testimonial.avatar,
+												alt: testimonial.name,
+												className: "h-12 w-12 rounded-full border border-primary/20 object-cover"
+											}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+												"data-uid": "src/components/sections/Testimonials.tsx:50:25",
+												"data-prohibitions": "[editContent]",
+												children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+													"data-uid": "src/components/sections/Testimonials.tsx:51:27",
+													"data-prohibitions": "[editContent]",
+													className: "font-semibold text-foreground",
+													children: testimonial.name
+												}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+													"data-uid": "src/components/sections/Testimonials.tsx:52:27",
+													"data-prohibitions": "[editContent]",
+													className: "text-sm text-muted-foreground",
+													children: testimonial.role
+												})]
+											})]
+										})]
+									})
+								})
+							}, testimonial.id))
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CarouselPrevious, {
+							"data-uid": "src/components/sections/Testimonials.tsx:60:13",
+							"data-prohibitions": "[editContent]",
+							className: "hidden md:flex -left-12 bg-background border-border hover:bg-primary hover:text-primary-foreground"
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CarouselNext, {
+							"data-uid": "src/components/sections/Testimonials.tsx:61:13",
+							"data-prohibitions": "[editContent]",
+							className: "hidden md:flex -right-12 bg-background border-border hover:bg-primary hover:text-primary-foreground"
+						})
+					]
+				})
+			})]
+		})
+	});
+}
 //#endregion
-//#region src/lib/mock-data.ts
-var specialties = [
-	{
-		id: 1,
-		title: "Implantes Dentários",
-		description: "Recupere sua função mastigatória e a estética do seu sorriso com implantes de alta precisão.",
-		icon: ShieldCheck,
-		colSpan: "md:col-span-2 lg:col-span-2",
-		image: "https://img.usecurling.com/p/800/600?q=dental%20implant&color=black&dpr=2"
-	},
-	{
-		id: 2,
-		title: "Lentes de Contato",
-		description: "Sorrisos transformados de forma minimamente invasiva com lentes ultrafinas.",
-		icon: Award,
-		colSpan: "md:col-span-1 lg:col-span-1",
-		image: "https://img.usecurling.com/p/600/600?q=dental%20veneers&color=blue&dpr=2"
-	},
-	{
-		id: 3,
-		title: "Estética Dental",
-		description: "Clareamento e harmonização do sorriso para resultados naturais e sofisticados.",
-		icon: Star,
-		colSpan: "md:col-span-1 lg:col-span-1",
-		image: "https://img.usecurling.com/p/600/600?q=smile%20whitening&color=gray&dpr=2"
-	},
-	{
-		id: 4,
-		title: "Cirurgia Oral",
-		description: "Procedimentos complexos realizados com máxima segurança e conforto no nosso bloco cirúrgico premium.",
-		icon: Clock,
-		colSpan: "md:col-span-2 lg:col-span-2",
-		image: "https://img.usecurling.com/p/800/600?q=surgery%20room&color=black&dpr=2"
-	}
-];
-var clinicalResults = [
-	"https://img.usecurling.com/p/800/600?q=perfect%20smile&dpr=2",
-	"https://img.usecurling.com/p/800/600?q=beautiful%20teeth&dpr=2",
-	"https://img.usecurling.com/p/800/600?q=luxury%20clinic&dpr=2",
-	"https://img.usecurling.com/p/800/600?q=happy%20smiling%20patient&dpr=2"
-];
-var testimonials = [
-	{
-		id: 1,
-		name: "Carolina M.",
-		role: "Empresária",
-		content: "O tratamento com lentes de contato mudou minha autoestima. A precisão e o cuidado do Dr. André são incomparáveis. Uma verdadeira experiência premium do início ao fim.",
-		avatar: "https://img.usecurling.com/ppl/thumbnail?gender=female&seed=1"
-	},
-	{
-		id: 2,
-		name: "Roberto V.",
-		role: "Advogado",
-		content: "Tinha muito receio de fazer implantes, mas o Dr. André e sua equipe me passaram total segurança. A cirurgia foi indolor e a recuperação fantástica. Recomendo de olhos fechados.",
-		avatar: "https://img.usecurling.com/ppl/thumbnail?gender=male&seed=2"
-	},
-	{
-		id: 3,
-		name: "Juliana P.",
-		role: "Arquiteta",
-		content: "Clínica belíssima, atendimento atencioso e resultados que superaram todas as minhas expectativas. Meu sorriso está exatamente como eu sempre sonhei.",
-		avatar: "https://img.usecurling.com/ppl/thumbnail?gender=female&seed=3"
-	}
-];
-var faqs = [
-	{
-		question: "Como funciona a avaliação para Lentes de Contato?",
-		answer: "Nossa avaliação inicia com um escaneamento intraoral 3D e fotografias profissionais. Em seguida, desenhamos seu novo sorriso digitalmente, permitindo que você visualize o resultado antes de iniciarmos qualquer intervenção clínica."
-	},
-	{
-		question: "A colocação de implantes é dolorosa?",
-		answer: "Não. Utilizamos anestésicos de alta eficácia e técnicas minimamente invasivas guiadas por computador. O conforto do paciente é nossa prioridade, garantindo uma experiência cirúrgica tranquila e uma recuperação rápida."
-	},
-	{
-		question: "Qual a durabilidade dos tratamentos estéticos?",
-		answer: "As lentes de contato em porcelana e os implantes possuem altíssima durabilidade, frequentemente acompanhando o paciente por décadas. O sucesso a longo prazo requer apenas a manutenção correta da higiene e visitas periódicas à clínica."
-	},
-	{
-		question: "Vocês realizam tratamentos sob sedação?",
-		answer: "Sim. Para pacientes mais ansiosos ou procedimentos complexos, oferecemos a opção de sedação consciente acompanhada por um médico anestesista especializado, garantindo total conforto e segurança."
-	}
-];
+//#region src/components/sections/Cta.tsx
+function Cta() {
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
+		"data-uid": "src/components/sections/Cta.tsx:7:5",
+		"data-prohibitions": "[]",
+		className: "py-24 relative overflow-hidden",
+		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+			"data-uid": "src/components/sections/Cta.tsx:8:7",
+			"data-prohibitions": "[editContent]",
+			className: "absolute inset-0 bg-[radial-gradient(circle_at_center,hsl(var(--primary)/0.1),transparent_70%)] -z-10"
+		}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+			"data-uid": "src/components/sections/Cta.tsx:9:7",
+			"data-prohibitions": "[]",
+			className: "container px-4 text-center max-w-3xl mx-auto",
+			children: [
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
+					"data-uid": "src/components/sections/Cta.tsx:10:9",
+					"data-prohibitions": "[]",
+					className: "text-4xl md:text-5xl font-serif font-bold mb-6 text-foreground",
+					children: "Pronto para elevar seu sorriso?"
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+					"data-uid": "src/components/sections/Cta.tsx:13:9",
+					"data-prohibitions": "[]",
+					className: "text-xl text-muted-foreground mb-10 leading-relaxed",
+					children: "Agende uma consulta de avaliação com o Dr. André Godoy e descubra o padrão ouro em odontologia estética e reabilitação oral."
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					"data-uid": "src/components/sections/Cta.tsx:17:9",
+					"data-prohibitions": "[]",
+					className: "flex flex-col sm:flex-row justify-center gap-4",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ContactDialog, {
+						"data-uid": "src/components/sections/Cta.tsx:18:11",
+						"data-prohibitions": "[editContent]",
+						trigger: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
+							"data-uid": "src/components/sections/Cta.tsx:20:15",
+							"data-prohibitions": "[]",
+							size: "lg",
+							className: "h-14 px-8 text-base shadow-lg font-semibold w-full sm:w-auto",
+							children: "Agendar Avaliação"
+						})
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
+						"data-uid": "src/components/sections/Cta.tsx:28:11",
+						"data-prohibitions": "[]",
+						size: "lg",
+						variant: "outline",
+						className: "h-14 px-8 text-base border-primary/50 hover:bg-primary hover:text-primary-foreground w-full sm:w-auto gap-2 transition-colors",
+						asChild: true,
+						children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("a", {
+							"data-uid": "src/components/sections/Cta.tsx:34:13",
+							"data-prohibitions": "[]",
+							href: "https://wa.me/5511999999999",
+							target: "_blank",
+							rel: "noreferrer",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(MessageSquare, {
+								"data-uid": "src/components/sections/Cta.tsx:35:15",
+								"data-prohibitions": "[editContent]",
+								className: "h-5 w-5"
+							}), " Falar no WhatsApp"]
+						})
+					})]
+				})
+			]
+		})]
+	});
+}
 //#endregion
 //#region src/pages/Index.tsx
 function Index() {
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-		"data-uid": "src/pages/Index.tsx:22:5",
-		"data-prohibitions": "[editContent]",
+		"data-uid": "src/pages/Index.tsx:9:5",
+		"data-prohibitions": "[]",
 		className: "flex flex-col w-full overflow-hidden bg-background",
 		children: [
-			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
-				"data-uid": "src/pages/Index.tsx:24:7",
-				"data-prohibitions": "[editContent]",
-				id: "inicio",
-				className: "relative w-full py-20 lg:py-32 overflow-hidden flex items-center justify-center min-h-[90vh]",
-				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-					"data-uid": "src/pages/Index.tsx:28:9",
-					"data-prohibitions": "[editContent]",
-					className: "absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-primary/20 via-background to-background"
-				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					"data-uid": "src/pages/Index.tsx:30:9",
-					"data-prohibitions": "[editContent]",
-					className: "container px-4 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						"data-uid": "src/pages/Index.tsx:31:11",
-						"data-prohibitions": "[editContent]",
-						className: "flex flex-col items-start text-left animate-fade-in-up",
-						children: [
-							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								"data-uid": "src/pages/Index.tsx:32:13",
-								"data-prohibitions": "[]",
-								className: "inline-flex items-center rounded-full border border-primary/30 px-3 py-1 mb-6 text-sm font-medium bg-primary/10 text-primary-foreground backdrop-blur-sm",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Star, {
-									"data-uid": "src/pages/Index.tsx:33:15",
-									"data-prohibitions": "[editContent]",
-									className: "h-4 w-4 mr-2 text-primary",
-									fill: "currentColor"
-								}), "Excelência em Odontologia Estética"]
-							}),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("h1", {
-								"data-uid": "src/pages/Index.tsx:36:13",
-								"data-prohibitions": "[]",
-								className: "text-4xl md:text-6xl lg:text-7xl font-serif font-bold tracking-tight mb-6 text-balance leading-tight text-foreground",
-								children: [
-									"Sua autoridade em ",
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("br", {
-										"data-uid": "src/pages/Index.tsx:37:33",
-										"data-prohibitions": "[editContent]"
-									}),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-										"data-uid": "src/pages/Index.tsx:38:15",
-										"data-prohibitions": "[]",
-										className: "text-primary font-serif",
-										children: "Sorrisos Perfeitos"
-									})
-								]
-							}),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-								"data-uid": "src/pages/Index.tsx:40:13",
-								"data-prohibitions": "[]",
-								className: "text-lg md:text-xl text-muted-foreground max-w-xl mb-10 leading-relaxed",
-								children: "Dr. André Godoy une ciência, arte e tecnologia de ponta para transformar sorrisos e restaurar a confiança de pacientes exigentes."
-							}),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								"data-uid": "src/pages/Index.tsx:44:13",
-								"data-prohibitions": "[]",
-								className: "flex flex-col sm:flex-row gap-4 w-full sm:w-auto",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ContactDialog, {
-									"data-uid": "src/pages/Index.tsx:45:15",
-									"data-prohibitions": "[editContent]",
-									trigger: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Button, {
-										"data-uid": "src/pages/Index.tsx:47:19",
-										"data-prohibitions": "[]",
-										size: "lg",
-										className: "h-14 px-8 text-base shadow-xl shadow-primary/20 font-semibold w-full sm:w-auto",
-										children: ["Agendar Consulta ", /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Calendar, {
-											"data-uid": "src/pages/Index.tsx:51:38",
-											"data-prohibitions": "[editContent]",
-											className: "ml-2 h-5 w-5"
-										})]
-									})
-								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
-									"data-uid": "src/pages/Index.tsx:55:15",
-									"data-prohibitions": "[]",
-									size: "lg",
-									variant: "outline",
-									className: "h-14 px-8 text-base border-primary/50 hover:bg-primary/10 w-full sm:w-auto",
-									asChild: true,
-									children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", {
-										"data-uid": "src/pages/Index.tsx:61:17",
-										"data-prohibitions": "[]",
-										href: "#especialidades",
-										children: "Conhecer Tratamentos"
-									})
-								})]
-							}),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								"data-uid": "src/pages/Index.tsx:65:13",
-								"data-prohibitions": "[editContent]",
-								className: "mt-12 flex items-center gap-6 pt-8 border-t border-border/50",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-									"data-uid": "src/pages/Index.tsx:66:15",
-									"data-prohibitions": "[editContent]",
-									className: "flex -space-x-3",
-									children: [
-										1,
-										2,
-										3,
-										4
-									].map((i) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
-										"data-uid": "src/pages/Index.tsx:68:19",
-										"data-prohibitions": "[editContent]",
-										src: `https://img.usecurling.com/ppl/thumbnail?seed=${i}`,
-										alt: "Paciente",
-										className: "w-10 h-10 rounded-full border-2 border-background"
-									}, i))
-								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-									"data-uid": "src/pages/Index.tsx:76:15",
-									"data-prohibitions": "[editContent]",
-									className: "flex flex-col",
-									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-										"data-uid": "src/pages/Index.tsx:77:17",
-										"data-prohibitions": "[editContent]",
-										className: "flex items-center gap-1 text-primary",
-										children: [...Array(5)].map((_, i) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Star, {
-											"data-uid": "src/pages/Index.tsx:79:21",
-											"data-prohibitions": "[editContent]",
-											className: "h-4 w-4 fill-current"
-										}, i))
-									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-										"data-uid": "src/pages/Index.tsx:82:17",
-										"data-prohibitions": "[]",
-										className: "text-sm font-medium text-muted-foreground",
-										children: "+500 pacientes transformados"
-									})]
-								})]
-							})
-						]
-					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						"data-uid": "src/pages/Index.tsx:89:11",
-						"data-prohibitions": "[editContent]",
-						className: "relative animate-fade-in-up",
-						style: { animationDelay: "200ms" },
-						children: [
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-								"data-uid": "src/pages/Index.tsx:90:13",
-								"data-prohibitions": "[editContent]",
-								className: "absolute inset-0 bg-gradient-to-tr from-primary/20 to-transparent rounded-3xl transform rotate-3 scale-105 -z-10"
-							}),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
-								"data-uid": "src/pages/Index.tsx:91:13",
-								"data-prohibitions": "[editContent]",
-								src: "https://img.usecurling.com/p/800/1000?q=male%20doctor%20portrait&color=blue&dpr=2",
-								alt: "Dr. André Godoy",
-								className: "rounded-3xl object-cover w-full h-[600px] shadow-2xl border border-border/50"
-							}),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-								"data-uid": "src/pages/Index.tsx:97:13",
-								"data-prohibitions": "[]",
-								className: "absolute -bottom-6 -left-6 bg-card/90 backdrop-blur-md p-6 rounded-2xl border border-border shadow-xl",
-								children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-									"data-uid": "src/pages/Index.tsx:98:15",
-									"data-prohibitions": "[]",
-									className: "flex items-center gap-4",
-									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-										"data-uid": "src/pages/Index.tsx:99:17",
-										"data-prohibitions": "[]",
-										className: "bg-primary/20 p-3 rounded-full",
-										children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CircleCheck, {
-											"data-uid": "src/pages/Index.tsx:100:19",
-											"data-prohibitions": "[editContent]",
-											className: "h-8 w-8 text-primary"
-										})
-									}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-										"data-uid": "src/pages/Index.tsx:102:17",
-										"data-prohibitions": "[]",
-										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-											"data-uid": "src/pages/Index.tsx:103:19",
-											"data-prohibitions": "[]",
-											className: "font-bold text-xl text-foreground",
-											children: "15 Anos"
-										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-											"data-uid": "src/pages/Index.tsx:104:19",
-											"data-prohibitions": "[]",
-											className: "text-sm text-muted-foreground",
-											children: "de Experiência Clínica"
-										})]
-									})]
-								})
-							})
-						]
-					})]
-				})]
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Hero, {
+				"data-uid": "src/pages/Index.tsx:10:7",
+				"data-prohibitions": "[editContent]"
 			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("section", {
-				"data-uid": "src/pages/Index.tsx:113:7",
-				"data-prohibitions": "[editContent]",
-				id: "sobre",
-				className: "py-24 bg-secondary/30",
-				children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-					"data-uid": "src/pages/Index.tsx:114:9",
-					"data-prohibitions": "[editContent]",
-					className: "container px-4",
-					children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						"data-uid": "src/pages/Index.tsx:115:11",
-						"data-prohibitions": "[editContent]",
-						className: "grid grid-cols-1 md:grid-cols-2 gap-16 items-center",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-							"data-uid": "src/pages/Index.tsx:116:13",
-							"data-prohibitions": "[]",
-							className: "order-2 md:order-1 relative",
-							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
-								"data-uid": "src/pages/Index.tsx:117:15",
-								"data-prohibitions": "[editContent]",
-								src: "https://img.usecurling.com/p/600/600?q=modern%20dental%20clinic&color=gray",
-								alt: "Clínica Dr. André Godoy",
-								className: "rounded-2xl shadow-lg object-cover aspect-square grayscale-[20%]"
-							})
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							"data-uid": "src/pages/Index.tsx:123:13",
-							"data-prohibitions": "[editContent]",
-							className: "order-1 md:order-2 space-y-6",
-							children: [
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
-									"data-uid": "src/pages/Index.tsx:124:15",
-									"data-prohibitions": "[]",
-									className: "text-sm font-bold text-primary tracking-widest uppercase",
-									children: "Sobre o Especialista"
-								}),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
-									"data-uid": "src/pages/Index.tsx:127:15",
-									"data-prohibitions": "[]",
-									className: "text-3xl md:text-5xl font-serif font-bold text-foreground",
-									children: "Dr. André Godoy"
-								}),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-									"data-uid": "src/pages/Index.tsx:130:15",
-									"data-prohibitions": "[]",
-									className: "text-lg text-muted-foreground leading-relaxed",
-									children: "Referência em reabilitação oral e estética dental, Dr. André Godoy possui especialização e mestrado pelas principais instituições do país e exterior. Sua abordagem foca em tratamentos minimamente invasivos com resultados de alto impacto estético e funcional."
-								}),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("ul", {
-									"data-uid": "src/pages/Index.tsx:136:15",
-									"data-prohibitions": "[editContent]",
-									className: "space-y-4 mt-8",
-									children: [
-										"Especialista em Implantodontia",
-										"Mestre em Dentística Restauradora",
-										"Membro da Sociedade Brasileira de Odontologia Estética"
-									].map((item, idx) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("li", {
-										"data-uid": "src/pages/Index.tsx:142:19",
-										"data-prohibitions": "[editContent]",
-										className: "flex items-center gap-3 text-foreground font-medium",
-										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CircleCheck, {
-											"data-uid": "src/pages/Index.tsx:143:21",
-											"data-prohibitions": "[editContent]",
-											className: "h-5 w-5 text-primary shrink-0"
-										}), item]
-									}, idx))
-								})
-							]
-						})]
-					})
-				})
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(About, {
+				"data-uid": "src/pages/Index.tsx:11:7",
+				"data-prohibitions": "[editContent]"
 			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
-				"data-uid": "src/pages/Index.tsx:154:7",
-				"data-prohibitions": "[editContent]",
-				id: "especialidades",
-				className: "py-24 container px-4",
-				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					"data-uid": "src/pages/Index.tsx:155:9",
-					"data-prohibitions": "[]",
-					className: "text-center max-w-2xl mx-auto mb-16",
-					children: [
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
-							"data-uid": "src/pages/Index.tsx:156:11",
-							"data-prohibitions": "[]",
-							className: "text-sm font-bold text-primary tracking-widest uppercase mb-2",
-							children: "Tratamentos Premium"
-						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
-							"data-uid": "src/pages/Index.tsx:159:11",
-							"data-prohibitions": "[]",
-							className: "text-3xl md:text-4xl font-serif font-bold mb-4 text-foreground",
-							children: "Nossas Especialidades"
-						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-							"data-uid": "src/pages/Index.tsx:162:11",
-							"data-prohibitions": "[]",
-							className: "text-muted-foreground text-lg",
-							children: "Procedimentos odontológicos de alto padrão, personalizados para as necessidades únicas de cada sorriso."
-						})
-					]
-				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-					"data-uid": "src/pages/Index.tsx:168:9",
-					"data-prohibitions": "[editContent]",
-					className: "grid grid-cols-1 md:grid-cols-3 gap-6 auto-rows-[300px]",
-					children: specialties.map((service) => {
-						const Icon = service.icon;
-						return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							"data-uid": "src/pages/Index.tsx:172:15",
-							"data-prohibitions": "[editContent]",
-							className: `group relative overflow-hidden rounded-3xl border border-border/50 bg-card hover:border-primary/50 transition-all duration-500 ${service.colSpan}`,
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								"data-uid": "src/pages/Index.tsx:176:17",
-								"data-prohibitions": "[]",
-								className: "absolute inset-0 opacity-40 group-hover:opacity-20 transition-opacity duration-500",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
-									"data-uid": "src/pages/Index.tsx:177:19",
-									"data-prohibitions": "[editContent]",
-									src: service.image,
-									alt: service.title,
-									className: "w-full h-full object-cover grayscale-[30%]"
-								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-									"data-uid": "src/pages/Index.tsx:182:19",
-									"data-prohibitions": "[editContent]",
-									className: "absolute inset-0 bg-gradient-to-t from-background via-background/80 to-transparent"
-								})]
-							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								"data-uid": "src/pages/Index.tsx:185:17",
-								"data-prohibitions": "[editContent]",
-								className: "absolute inset-0 p-8 flex flex-col justify-end z-10",
-								children: [
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-										"data-uid": "src/pages/Index.tsx:186:19",
-										"data-prohibitions": "[]",
-										className: "h-12 w-12 rounded-full bg-primary/20 backdrop-blur-sm flex items-center justify-center mb-6 group-hover:bg-primary transition-colors duration-300",
-										children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Icon, {
-											"data-uid": "src/pages/Index.tsx:187:21",
-											"data-prohibitions": "[editContent]",
-											className: "h-6 w-6 text-primary-foreground"
-										})
-									}),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h4", {
-										"data-uid": "src/pages/Index.tsx:189:19",
-										"data-prohibitions": "[editContent]",
-										className: "text-2xl font-serif font-bold mb-2 text-foreground",
-										children: service.title
-									}),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-										"data-uid": "src/pages/Index.tsx:192:19",
-										"data-prohibitions": "[editContent]",
-										className: "text-muted-foreground transform translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300",
-										children: service.description
-									})
-								]
-							})]
-						}, service.id);
-					})
-				})]
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Treatments, {
+				"data-uid": "src/pages/Index.tsx:12:7",
+				"data-prohibitions": "[editContent]"
 			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("section", {
-				"data-uid": "src/pages/Index.tsx:203:7",
-				"data-prohibitions": "[editContent]",
-				id: "resultados",
-				className: "py-24 bg-secondary/30 border-y border-border/50",
-				children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					"data-uid": "src/pages/Index.tsx:204:9",
-					"data-prohibitions": "[editContent]",
-					className: "container px-4",
-					children: [
-						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							"data-uid": "src/pages/Index.tsx:205:11",
-							"data-prohibitions": "[]",
-							className: "text-center max-w-2xl mx-auto mb-16",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
-								"data-uid": "src/pages/Index.tsx:206:13",
-								"data-prohibitions": "[]",
-								className: "text-sm font-bold text-primary tracking-widest uppercase mb-2",
-								children: "Casos de Sucesso"
-							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
-								"data-uid": "src/pages/Index.tsx:209:13",
-								"data-prohibitions": "[]",
-								className: "text-3xl md:text-4xl font-serif font-bold mb-4 text-foreground",
-								children: "Sorrisos Transformados"
-							})]
-						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-							"data-uid": "src/pages/Index.tsx:214:11",
-							"data-prohibitions": "[editContent]",
-							className: "grid grid-cols-2 md:grid-cols-4 gap-4 mb-20",
-							children: clinicalResults.map((img, idx) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								"data-uid": "src/pages/Index.tsx:216:15",
-								"data-prohibitions": "[]",
-								className: "aspect-square rounded-2xl overflow-hidden relative group cursor-pointer",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
-									"data-uid": "src/pages/Index.tsx:220:17",
-									"data-prohibitions": "[editContent]",
-									src: img,
-									alt: `Caso clínico ${idx + 1}`,
-									className: "w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-									"data-uid": "src/pages/Index.tsx:225:17",
-									"data-prohibitions": "[]",
-									className: "absolute inset-0 bg-primary/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center",
-									children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-										"data-uid": "src/pages/Index.tsx:226:19",
-										"data-prohibitions": "[]",
-										className: "bg-background text-foreground px-4 py-2 rounded-full text-sm font-medium",
-										children: "Ver Antes/Depois"
-									})
-								})]
-							}, idx))
-						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							"data-uid": "src/pages/Index.tsx:234:11",
-							"data-prohibitions": "[editContent]",
-							className: "max-w-4xl mx-auto",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
-								"data-uid": "src/pages/Index.tsx:235:13",
-								"data-prohibitions": "[]",
-								className: "text-2xl font-serif font-bold text-center mb-10 text-foreground",
-								children: "O que dizem nossos pacientes"
-							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Carousel, {
-								"data-uid": "src/pages/Index.tsx:238:13",
-								"data-prohibitions": "[editContent]",
-								opts: {
-									align: "center",
-									loop: true
-								},
-								className: "w-full",
-								children: [
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CarouselContent, {
-										"data-uid": "src/pages/Index.tsx:239:15",
-										"data-prohibitions": "[editContent]",
-										children: testimonials.map((testimonial) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CarouselItem, {
-											"data-uid": "src/pages/Index.tsx:241:19",
-											"data-prohibitions": "[editContent]",
-											className: "md:basis-full lg:basis-full",
-											children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Card, {
-												"data-uid": "src/pages/Index.tsx:242:21",
-												"data-prohibitions": "[editContent]",
-												className: "border-border/50 bg-background",
-												children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(CardContent, {
-													"data-uid": "src/pages/Index.tsx:243:23",
-													"data-prohibitions": "[editContent]",
-													className: "p-8 md:p-12 text-center",
-													children: [
-														/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-															"data-uid": "src/pages/Index.tsx:244:25",
-															"data-prohibitions": "[editContent]",
-															className: "flex justify-center gap-1 text-primary mb-6",
-															children: [...Array(5)].map((_, i) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Star, {
-																"data-uid": "src/pages/Index.tsx:246:29",
-																"data-prohibitions": "[editContent]",
-																className: "h-5 w-5 fill-current"
-															}, i))
-														}),
-														/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
-															"data-uid": "src/pages/Index.tsx:249:25",
-															"data-prohibitions": "[editContent]",
-															className: "text-xl md:text-2xl font-serif italic text-foreground mb-8",
-															children: [
-																"\"",
-																testimonial.content,
-																"\""
-															]
-														}),
-														/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-															"data-uid": "src/pages/Index.tsx:252:25",
-															"data-prohibitions": "[editContent]",
-															className: "flex flex-col items-center gap-2",
-															children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
-																"data-uid": "src/pages/Index.tsx:253:27",
-																"data-prohibitions": "[editContent]",
-																src: testimonial.avatar,
-																alt: testimonial.name,
-																className: "h-16 w-16 rounded-full border-2 border-primary/20"
-															}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-																"data-uid": "src/pages/Index.tsx:258:27",
-																"data-prohibitions": "[editContent]",
-																children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-																	"data-uid": "src/pages/Index.tsx:259:29",
-																	"data-prohibitions": "[editContent]",
-																	className: "font-semibold text-foreground",
-																	children: testimonial.name
-																}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-																	"data-uid": "src/pages/Index.tsx:260:29",
-																	"data-prohibitions": "[editContent]",
-																	className: "text-sm text-muted-foreground",
-																	children: testimonial.role
-																})]
-															})]
-														})
-													]
-												})
-											})
-										}, testimonial.id))
-									}),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CarouselPrevious, {
-										"data-uid": "src/pages/Index.tsx:268:15",
-										"data-prohibitions": "[editContent]",
-										className: "hidden md:flex -left-12"
-									}),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CarouselNext, {
-										"data-uid": "src/pages/Index.tsx:269:15",
-										"data-prohibitions": "[editContent]",
-										className: "hidden md:flex -right-12"
-									})
-								]
-							})]
-						})
-					]
-				})
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Testimonials, {
+				"data-uid": "src/pages/Index.tsx:13:7",
+				"data-prohibitions": "[editContent]"
 			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
-				"data-uid": "src/pages/Index.tsx:276:7",
-				"data-prohibitions": "[editContent]",
-				className: "py-24 container px-4 max-w-4xl",
-				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					"data-uid": "src/pages/Index.tsx:277:9",
-					"data-prohibitions": "[]",
-					className: "text-center mb-12",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
-						"data-uid": "src/pages/Index.tsx:278:11",
-						"data-prohibitions": "[]",
-						className: "text-3xl md:text-4xl font-serif font-bold mb-4 text-foreground",
-						children: "Dúvidas Frequentes"
-					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-						"data-uid": "src/pages/Index.tsx:281:11",
-						"data-prohibitions": "[]",
-						className: "text-muted-foreground",
-						children: "Informações detalhadas sobre nossos procedimentos e filosofia de trabalho."
-					})]
-				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Accordion, {
-					"data-uid": "src/pages/Index.tsx:286:9",
-					"data-prohibitions": "[editContent]",
-					type: "single",
-					collapsible: true,
-					className: "w-full",
-					children: faqs.map((faq, i) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(AccordionItem, {
-						"data-uid": "src/pages/Index.tsx:288:13",
-						"data-prohibitions": "[editContent]",
-						value: `item-${i}`,
-						className: "border-border/50 py-2",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(AccordionTrigger, {
-							"data-uid": "src/pages/Index.tsx:289:15",
-							"data-prohibitions": "[editContent]",
-							className: "text-left text-lg font-medium text-foreground hover:text-primary transition-colors",
-							children: faq.question
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(AccordionContent, {
-							"data-uid": "src/pages/Index.tsx:292:15",
-							"data-prohibitions": "[editContent]",
-							className: "text-muted-foreground text-base leading-relaxed",
-							children: faq.answer
-						})]
-					}, i))
-				})]
-			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
-				"data-uid": "src/pages/Index.tsx:301:7",
-				"data-prohibitions": "[]",
-				className: "py-24 relative overflow-hidden",
-				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-					"data-uid": "src/pages/Index.tsx:302:9",
-					"data-prohibitions": "[editContent]",
-					className: "absolute inset-0 bg-primary/5 -z-10"
-				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					"data-uid": "src/pages/Index.tsx:303:9",
-					"data-prohibitions": "[]",
-					className: "container px-4 text-center max-w-3xl mx-auto",
-					children: [
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
-							"data-uid": "src/pages/Index.tsx:304:11",
-							"data-prohibitions": "[]",
-							className: "text-4xl md:text-5xl font-serif font-bold mb-6 text-foreground",
-							children: "Pronto para o sorriso dos seus sonhos?"
-						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-							"data-uid": "src/pages/Index.tsx:307:11",
-							"data-prohibitions": "[]",
-							className: "text-xl text-muted-foreground mb-10",
-							children: "Dê o primeiro passo em direção à sua melhor versão. Agende uma avaliação exclusiva com o Dr. André Godoy."
-						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							"data-uid": "src/pages/Index.tsx:311:11",
-							"data-prohibitions": "[]",
-							className: "flex flex-col sm:flex-row justify-center gap-4",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ContactDialog, {
-								"data-uid": "src/pages/Index.tsx:312:13",
-								"data-prohibitions": "[editContent]",
-								trigger: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
-									"data-uid": "src/pages/Index.tsx:314:17",
-									"data-prohibitions": "[]",
-									size: "lg",
-									className: "h-14 px-8 text-base shadow-xl font-semibold w-full sm:w-auto",
-									children: "Agendar Avaliação"
-								})
-							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
-								"data-uid": "src/pages/Index.tsx:322:13",
-								"data-prohibitions": "[]",
-								size: "lg",
-								variant: "outline",
-								className: "h-14 px-8 text-base border-primary/50 hover:bg-primary/10 w-full sm:w-auto gap-2",
-								asChild: true,
-								children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("a", {
-									"data-uid": "src/pages/Index.tsx:328:15",
-									"data-prohibitions": "[]",
-									href: "https://wa.me/5511999999999",
-									target: "_blank",
-									rel: "noreferrer",
-									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(MessageSquare, {
-										"data-uid": "src/pages/Index.tsx:329:17",
-										"data-prohibitions": "[editContent]",
-										className: "h-5 w-5"
-									}), " Falar no WhatsApp"]
-								})
-							})]
-						})
-					]
-				})]
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Cta, {
+				"data-uid": "src/pages/Index.tsx:14:7",
+				"data-prohibitions": "[editContent]"
 			})
 		]
 	});
@@ -29183,4 +28714,4 @@ var App = () => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(BrowserRouter, {
 }));
 //#endregion
 
-//# sourceMappingURL=index-Df7fk_mB.js.map
+//# sourceMappingURL=index-CJjlK70b.js.map

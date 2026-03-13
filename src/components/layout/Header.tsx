@@ -1,16 +1,16 @@
 import { useState, useEffect } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
-import { Menu, Diamond } from 'lucide-react'
+import { Menu } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet'
+import { Sheet, SheetContent, SheetTrigger, SheetTitle } from '@/components/ui/sheet'
 import { cn } from '@/lib/utils'
 import ContactDialog from '@/components/ContactDialog'
 
 const navLinks = [
   { name: 'Início', path: '#inicio' },
-  { name: 'Sobre o Dr.', path: '#sobre' },
+  { name: 'Sobre', path: '#sobre' },
   { name: 'Especialidades', path: '#especialidades' },
-  { name: 'Casos Clínicos', path: '#resultados' },
+  { name: 'Resultados', path: '#resultados' },
 ]
 
 export function Header() {
@@ -42,38 +42,38 @@ export function Header() {
   return (
     <header
       className={cn(
-        'fixed top-0 w-full z-50 transition-all duration-300',
+        'fixed top-0 w-full z-50 transition-all duration-500',
         scrolled
-          ? 'bg-background/80 backdrop-blur-md border-b border-border/50 py-4 shadow-sm'
+          ? 'bg-background/90 backdrop-blur-lg border-b border-border/50 py-4 shadow-sm'
           : 'bg-transparent py-6',
       )}
     >
       <div className="container mx-auto px-4 flex items-center justify-between">
         <div
           onClick={() => handleNavClick('#inicio')}
-          className="flex items-center gap-2 group cursor-pointer"
+          className="flex flex-col cursor-pointer group"
         >
-          <div className="text-primary group-hover:scale-105 transition-transform">
-            <Diamond size={28} strokeWidth={2} />
-          </div>
-          <span className="font-serif font-bold text-xl tracking-wide text-foreground uppercase">
+          <span className="font-serif font-bold text-2xl tracking-widest text-foreground uppercase leading-none group-hover:text-primary transition-colors">
             André Godoy
+          </span>
+          <span className="text-[10px] tracking-[0.3em] text-muted-foreground uppercase mt-1">
+            Odontologia Estética
           </span>
         </div>
 
         {/* Desktop Nav */}
-        <nav className="hidden md:flex items-center gap-8">
+        <nav className="hidden md:flex items-center gap-10">
           {navLinks.map((link) => (
             <button
               key={link.path}
               onClick={() => handleNavClick(link.path)}
-              className="text-sm font-medium transition-colors hover:text-primary text-muted-foreground"
+              className="text-sm font-medium transition-colors hover:text-primary text-muted-foreground uppercase tracking-wider"
             >
               {link.name}
             </button>
           ))}
           <ContactDialog
-            trigger={<Button className="font-semibold shadow-md">Agendar Consulta</Button>}
+            trigger={<Button className="font-semibold shadow-lg">Agendar Consulta</Button>}
           />
         </nav>
 
@@ -81,20 +81,21 @@ export function Header() {
         <div className="md:hidden">
           <Sheet open={isOpen} onOpenChange={setIsOpen}>
             <SheetTrigger asChild>
-              <Button variant="ghost" size="icon" className="text-foreground">
-                <Menu size={24} />
+              <Button variant="ghost" size="icon" className="text-foreground hover:bg-transparent">
+                <Menu size={28} />
               </Button>
             </SheetTrigger>
             <SheetContent
               side="right"
               className="flex flex-col gap-8 pt-16 bg-background border-l-border/50"
             >
+              <SheetTitle className="sr-only">Menu de Navegação</SheetTitle>
               <nav className="flex flex-col gap-6">
                 {navLinks.map((link) => (
                   <button
                     key={link.path}
                     onClick={() => handleNavClick(link.path)}
-                    className="text-2xl font-serif font-bold transition-colors hover:text-primary text-left text-muted-foreground"
+                    className="text-2xl font-serif font-bold transition-colors hover:text-primary text-left text-foreground"
                   >
                     {link.name}
                   </button>
@@ -103,7 +104,7 @@ export function Header() {
               <div className="mt-auto pb-8">
                 <ContactDialog
                   trigger={
-                    <Button className="w-full h-12 text-base font-semibold" size="lg">
+                    <Button className="w-full h-14 text-base font-semibold" size="lg">
                       Agendar Consulta
                     </Button>
                   }
