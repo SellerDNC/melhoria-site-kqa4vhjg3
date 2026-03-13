@@ -26372,7 +26372,7 @@ function Hero() {
 								"data-uid": "src/components/sections/Hero.tsx:39:13",
 								"data-prohibitions": "[]",
 								className: "text-lg md:text-xl text-muted-foreground max-w-xl leading-relaxed font-light",
-								children: "Recupere seu sorriso e sua confiança com a técnica All-On-4. Resultados definitivos, carga imediata e altíssima precisão técnica."
+								children: "Recupere seu sorriso e sua confiança com a técnica All-On-4. Sorria novamente em poucos dias. Dentes Fixos Sem Enxerto Ósseo e com Carga Imediata."
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 								"data-uid": "src/components/sections/Hero.tsx:44:13",
@@ -26481,7 +26481,7 @@ function About() {
 								"data-uid": "src/components/sections/About.tsx:19:15",
 								"data-prohibitions": "[]",
 								className: "font-serif text-5xl font-light text-primary mb-2",
-								children: "25"
+								children: "26"
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 								"data-uid": "src/components/sections/About.tsx:20:15",
 								"data-prohibitions": "[]",
@@ -26515,16 +26515,16 @@ function About() {
 							"data-prohibitions": "[]",
 							className: "text-4xl md:text-5xl font-serif font-light text-foreground mb-10 leading-[1.2]",
 							children: [
-								"Dedicando décadas ao ",
+								"Décadas dedicadas ao estudo e ensino dos ",
 								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("br", {
-									"data-uid": "src/components/sections/About.tsx:35:36",
+									"data-uid": "src/components/sections/About.tsx:35:56",
 									"data-prohibitions": "[editContent]"
 								}),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 									"data-uid": "src/components/sections/About.tsx:36:15",
 									"data-prohibitions": "[]",
 									className: "italic text-primary",
-									children: "estudo da odontologia"
+									children: "tratamentos reabilitadores"
 								})
 							]
 						}),
@@ -26536,30 +26536,28 @@ function About() {
 								"data-uid": "src/components/sections/About.tsx:40:15",
 								"data-prohibitions": "[]",
 								children: [
-									"Com mais de",
+									"O conhecimento acumulado em",
 									" ",
 									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("strong", {
 										"data-uid": "src/components/sections/About.tsx:42:17",
 										"data-prohibitions": "[]",
 										className: "text-foreground font-medium",
-										children: "25 anos de experiência clínica"
+										children: "26 anos de experiência clínica"
 									}),
-									" ",
-									"e",
+									", somados aos",
 									" ",
 									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("strong", {
 										"data-uid": "src/components/sections/About.tsx:46:17",
 										"data-prohibitions": "[]",
 										className: "text-foreground font-medium",
-										children: "22 anos dedicados ao ensino"
+										children: "23 anos ensinando técnicas de Implantodontia avançada"
 									}),
-									" ",
-									"na odontologia, o Dr. André Godoy tornou-se uma referência incontestável na odontologia moderna."
+									", nos permite em muitos casos, eliminar a necessidade de enxertos ósseos."
 								]
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-								"data-uid": "src/components/sections/About.tsx:50:15",
+								"data-uid": "src/components/sections/About.tsx:51:15",
 								"data-prohibitions": "[]",
-								children: "Sua abordagem focada na técnica All-On-4, implantes sem enxerto ósseo e tratamentos estéticos avançados permite entregar resultados extraordinários, aliando profundo rigor científico a uma execução clínica impecável. Confiança que se constrói em cada sorriso restaurado."
+								children: "Confiança não se compra, se conquista. Nossa abordagem focada na técnica All-On-4, aliando profundo rigor científico, experiência clínica e seguindo um protocolo de planejamento digital avançado, instalamos apenas 4 implantes estratégicos por arcada que devolvem seu Sorriso Fixo e Completo com carga imediata."
 							})]
 						})
 					]
@@ -27583,4 +27581,4 @@ var App = () => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(BrowserRouter, {
 }));
 //#endregion
 
-//# sourceMappingURL=index-DHmQrqD6.js.map
+//# sourceMappingURL=index-CBYMOgB1.js.map

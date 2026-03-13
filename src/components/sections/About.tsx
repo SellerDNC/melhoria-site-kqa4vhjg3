@@ -16,7 +16,7 @@ export function About() {
             />
 
             <div className="absolute top-1/2 -right-8 -translate-y-1/2 bg-card p-8 border border-border/50 shadow-2xl z-20 hidden md:block w-48">
-              <p className="font-serif text-5xl font-light text-primary mb-2">25</p>
+              <p className="font-serif text-5xl font-light text-primary mb-2">26</p>
               <p className="text-muted-foreground text-[10px] uppercase tracking-[0.2em] font-medium leading-relaxed">
                 Anos de Experiência
               </p>
@@ -32,26 +32,27 @@ export function About() {
             </div>
 
             <h2 className="text-4xl md:text-5xl font-serif font-light text-foreground mb-10 leading-[1.2]">
-              Dedicando décadas ao <br />
-              <span className="italic text-primary">estudo da odontologia</span>
+              Décadas dedicadas ao estudo e ensino dos <br />
+              <span className="italic text-primary">tratamentos reabilitadores</span>
             </h2>
 
             <div className="space-y-6 text-base text-muted-foreground leading-relaxed font-light max-w-lg">
               <p>
-                Com mais de{' '}
+                O conhecimento acumulado em{' '}
                 <strong className="text-foreground font-medium">
-                  25 anos de experiência clínica
-                </strong>{' '}
-                e{' '}
-                <strong className="text-foreground font-medium">22 anos dedicados ao ensino</strong>{' '}
-                na odontologia, o Dr. André Godoy tornou-se uma referência incontestável na
-                odontologia moderna.
+                  26 anos de experiência clínica
+                </strong>
+                , somados aos{' '}
+                <strong className="text-foreground font-medium">
+                  23 anos ensinando técnicas de Implantodontia avançada
+                </strong>
+                , nos permite em muitos casos, eliminar a necessidade de enxertos ósseos.
               </p>
               <p>
-                Sua abordagem focada na técnica All-On-4, implantes sem enxerto ósseo e tratamentos
-                estéticos avançados permite entregar resultados extraordinários, aliando profundo
-                rigor científico a uma execução clínica impecável. Confiança que se constrói em cada
-                sorriso restaurado.
+                Confiança não se compra, se conquista. Nossa abordagem focada na técnica All-On-4,
+                aliando profundo rigor científico, experiência clínica e seguindo um protocolo de
+                planejamento digital avançado, instalamos apenas 4 implantes estratégicos por arcada
+                que devolvem seu Sorriso Fixo e Completo com carga imediata.
               </p>
             </div>
           </div>

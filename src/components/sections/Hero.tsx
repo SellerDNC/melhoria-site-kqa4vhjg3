@@ -37,8 +37,8 @@ export function Hero() {
             </h1>
 
             <p className="text-lg md:text-xl text-muted-foreground max-w-xl leading-relaxed font-light">
-              Recupere seu sorriso e sua confiança com a técnica All-On-4. Resultados definitivos,
-              carga imediata e altíssima precisão técnica.
+              Recupere seu sorriso e sua confiança com a técnica All-On-4. Sorria novamente em
+              poucos dias. Dentes Fixos Sem Enxerto Ósseo e com Carga Imediata.
             </p>
 
             <div className="flex flex-col sm:flex-row gap-6 w-full sm:w-auto pt-4">
