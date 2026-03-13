@@ -26113,7 +26113,7 @@ function Footer() {
 									"data-uid": "src/components/layout/Footer.tsx:14:15",
 									"data-prohibitions": "[]",
 									className: "text-[10px] tracking-[0.4em] text-primary uppercase mt-3",
-									children: "Implantodontia Avançada"
+									children: "Odontologia Avançada"
 								})]
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
@@ -26178,61 +26178,54 @@ function Footer() {
 									"data-prohibitions": "[]",
 									href: "#sobre",
 									className: "hover:text-primary transition-colors",
-									children: "Sobre o Dr. André"
+									children: "Dr. André Godoy"
 								}),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", {
 									"data-uid": "src/components/layout/Footer.tsx:49:15",
 									"data-prohibitions": "[]",
 									href: "#especialidades",
 									className: "hover:text-primary transition-colors",
-									children: "Procedimentos"
-								}),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", {
-									"data-uid": "src/components/layout/Footer.tsx:52:15",
-									"data-prohibitions": "[]",
-									href: "#curriculo",
-									className: "hover:text-primary transition-colors",
-									children: "Currículo"
+									children: "Tratamentos"
 								})
 							]
 						})]
 					}),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						"data-uid": "src/components/layout/Footer.tsx:58:11",
+						"data-uid": "src/components/layout/Footer.tsx:55:11",
 						"data-prohibitions": "[]",
 						className: "col-span-1 md:col-span-4 flex flex-col gap-8",
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
-							"data-uid": "src/components/layout/Footer.tsx:59:13",
+							"data-uid": "src/components/layout/Footer.tsx:56:13",
 							"data-prohibitions": "[]",
 							className: "font-sans font-medium text-foreground text-xs uppercase tracking-[0.2em] text-primary",
 							children: "Contato & Local"
 						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							"data-uid": "src/components/layout/Footer.tsx:62:13",
+							"data-uid": "src/components/layout/Footer.tsx:59:13",
 							"data-prohibitions": "[]",
 							className: "flex flex-col gap-6 text-sm text-muted-foreground font-light",
 							children: [
 								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-									"data-uid": "src/components/layout/Footer.tsx:63:15",
+									"data-uid": "src/components/layout/Footer.tsx:60:15",
 									"data-prohibitions": "[]",
 									className: "flex items-start gap-4",
 									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(MapPin, {
-										"data-uid": "src/components/layout/Footer.tsx:64:17",
+										"data-uid": "src/components/layout/Footer.tsx:61:17",
 										"data-prohibitions": "[editContent]",
 										className: "h-5 w-5 text-primary shrink-0 mt-0.5",
 										strokeWidth: 1.5
 									}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-										"data-uid": "src/components/layout/Footer.tsx:65:17",
+										"data-uid": "src/components/layout/Footer.tsx:62:17",
 										"data-prohibitions": "[]",
 										className: "leading-loose",
 										children: [
 											"Av. Amador Bueno da Veiga 1230",
 											/* @__PURE__ */ (0, import_jsx_runtime.jsx)("br", {
-												"data-uid": "src/components/layout/Footer.tsx:67:19",
+												"data-uid": "src/components/layout/Footer.tsx:64:19",
 												"data-prohibitions": "[editContent]"
 											}),
 											"Sala 1007, Penha",
 											/* @__PURE__ */ (0, import_jsx_runtime.jsx)("br", {
-												"data-uid": "src/components/layout/Footer.tsx:69:19",
+												"data-uid": "src/components/layout/Footer.tsx:66:19",
 												"data-prohibitions": "[editContent]"
 											}),
 											"São Paulo - SP"
@@ -26240,31 +26233,31 @@ function Footer() {
 									})]
 								}),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-									"data-uid": "src/components/layout/Footer.tsx:73:15",
+									"data-uid": "src/components/layout/Footer.tsx:70:15",
 									"data-prohibitions": "[]",
 									className: "flex items-center gap-4",
 									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Phone, {
-										"data-uid": "src/components/layout/Footer.tsx:74:17",
+										"data-uid": "src/components/layout/Footer.tsx:71:17",
 										"data-prohibitions": "[editContent]",
 										className: "h-5 w-5 text-primary shrink-0",
 										strokeWidth: 1.5
 									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-										"data-uid": "src/components/layout/Footer.tsx:75:17",
+										"data-uid": "src/components/layout/Footer.tsx:72:17",
 										"data-prohibitions": "[]",
 										children: "+55 (11) 91251-2570"
 									})]
 								}),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-									"data-uid": "src/components/layout/Footer.tsx:77:15",
+									"data-uid": "src/components/layout/Footer.tsx:74:15",
 									"data-prohibitions": "[]",
 									className: "flex items-center gap-4",
 									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Mail, {
-										"data-uid": "src/components/layout/Footer.tsx:78:17",
+										"data-uid": "src/components/layout/Footer.tsx:75:17",
 										"data-prohibitions": "[editContent]",
 										className: "h-5 w-5 text-primary shrink-0",
 										strokeWidth: 1.5
 									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-										"data-uid": "src/components/layout/Footer.tsx:79:17",
+										"data-uid": "src/components/layout/Footer.tsx:76:17",
 										"data-prohibitions": "[]",
 										children: "contato@andregodoy.com"
 									})]
@@ -26274,11 +26267,11 @@ function Footer() {
 					})
 				]
 			}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-				"data-uid": "src/components/layout/Footer.tsx:85:9",
+				"data-uid": "src/components/layout/Footer.tsx:82:9",
 				"data-prohibitions": "[editContent]",
 				className: "border-t border-border/30 pt-8 flex flex-col md:flex-row items-center justify-between gap-6 text-[11px] text-muted-foreground font-light tracking-wide uppercase",
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
-					"data-uid": "src/components/layout/Footer.tsx:86:11",
+					"data-uid": "src/components/layout/Footer.tsx:83:11",
 					"data-prohibitions": "[editContent]",
 					children: [
 						"© ",
@@ -26286,17 +26279,17 @@ function Footer() {
 						" Dr. André Godoy - CRO/SP 123456. Todos os direitos reservados."
 					]
 				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					"data-uid": "src/components/layout/Footer.tsx:90:11",
+					"data-uid": "src/components/layout/Footer.tsx:87:11",
 					"data-prohibitions": "[]",
 					className: "flex gap-8",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Link, {
-						"data-uid": "src/components/layout/Footer.tsx:91:13",
+						"data-uid": "src/components/layout/Footer.tsx:88:13",
 						"data-prohibitions": "[]",
 						to: "#",
 						className: "hover:text-foreground transition-colors",
 						children: "Privacidade"
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Link, {
-						"data-uid": "src/components/layout/Footer.tsx:94:13",
+						"data-uid": "src/components/layout/Footer.tsx:91:13",
 						"data-prohibitions": "[]",
 						to: "#",
 						className: "hover:text-foreground transition-colors",
@@ -26463,7 +26456,7 @@ function Hero() {
 								"data-uid": "src/components/sections/Hero.tsx:23:13",
 								"data-prohibitions": "[]",
 								className: "text-[10px] md:text-xs font-medium text-primary uppercase tracking-[0.3em]",
-								children: "Excelencia em Odontologia Estética"
+								children: "Excelência em Implantes"
 							})]
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("h1", {
@@ -28818,4 +28811,4 @@ var App = () => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(BrowserRouter, {
 }));
 //#endregion
 
-//# sourceMappingURL=index-C1YgUGgc.js.map
+//# sourceMappingURL=index-CA30ifCb.js.map

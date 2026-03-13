@@ -12,7 +12,7 @@ export function Footer() {
                 André Godoy
               </span>
               <span className="text-[10px] tracking-[0.4em] text-primary uppercase mt-3">
-                Implantodontia Avançada
+                Odontologia Avançada
               </span>
             </Link>
             <p className="text-muted-foreground text-sm leading-relaxed max-w-md font-light">
@@ -44,13 +44,10 @@ export function Footer() {
                 Início
               </a>
               <a href="#sobre" className="hover:text-primary transition-colors">
-                Sobre o Dr. André
+                Dr. André Godoy
               </a>
               <a href="#especialidades" className="hover:text-primary transition-colors">
-                Procedimentos
-              </a>
-              <a href="#curriculo" className="hover:text-primary transition-colors">
-                Currículo
+                Tratamentos
               </a>
             </nav>
           </div>
