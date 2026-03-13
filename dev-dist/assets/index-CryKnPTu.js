@@ -26566,7 +26566,7 @@ function About() {
 								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 									"data-uid": "src/components/sections/About.tsx:56:17",
 									"data-prohibitions": "[]",
-									children: "Nossa abordagem focada na técnica All-On-4, aliando profundo rigor científico, experiência clínica e seguindo um protocolo de planejamento digital avançado, instalamos apenas 4 implantes estratégicos por arcada que devolvem seu Sorriso Fixo e Completo com carga imediata."
+									children: "Nossa abordagem focada na técnica All-On-4, aliando profundo rigor científico, experiência clínica e seguindo um protocolo de planejamento digital avançado, o tratamento consiste na instalação de apenas 4 implantes por arcada, em posições estratégicas, devolvendo seu Sorriso Fixo e Completo com carga imediata."
 								})]
 							})]
 						})
@@ -27591,4 +27591,4 @@ var App = () => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(BrowserRouter, {
 }));
 //#endregion
 
-//# sourceMappingURL=index-D6XDpP_t.js.map
+//# sourceMappingURL=index-CryKnPTu.js.map

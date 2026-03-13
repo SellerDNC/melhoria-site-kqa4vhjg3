@@ -55,9 +55,9 @@ export function About() {
                 </h3>
                 <p>
                   Nossa abordagem focada na técnica All-On-4, aliando profundo rigor científico,
-                  experiência clínica e seguindo um protocolo de planejamento digital avançado,
-                  instalamos apenas 4 implantes estratégicos por arcada que devolvem seu Sorriso
-                  Fixo e Completo com carga imediata.
+                  experiência clínica e seguindo um protocolo de planejamento digital avançado, o
+                  tratamento consiste na instalação de apenas 4 implantes por arcada, em posições
+                  estratégicas, devolvendo seu Sorriso Fixo e Completo com carga imediata.
                 </p>
               </div>
             </div>
