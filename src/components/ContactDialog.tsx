@@ -11,10 +11,10 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Phone } from 'lucide-react'
 
-export default function ContactDialog({ trigger }: { trigger: ReactNode }) {
+export function ContactDialog({ children }: { children: ReactNode }) {
   return (
     <Dialog>
-      <DialogTrigger asChild>{trigger}</DialogTrigger>
+      <DialogTrigger asChild>{children}</DialogTrigger>
       <DialogContent className="sm:max-w-[450px] border-border/50 bg-card/95 backdrop-blur-xl shadow-2xl rounded-none p-8">
         <DialogHeader className="mb-6">
           <DialogTitle className="text-2xl font-serif font-light text-foreground tracking-wide">
