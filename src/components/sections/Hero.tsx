@@ -1,6 +1,5 @@
 import { Play } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import { ContactDialog } from '@/components/ContactDialog'
 import heroBg from '@/assets/1x1.4-1562c.png'
 
 export function Hero() {
@@ -43,14 +42,19 @@ export function Hero() {
             </p>
 
             <div className="flex flex-col sm:flex-row gap-6 w-full sm:w-auto pt-4">
-              <ContactDialog>
-                <Button
-                  size="lg"
-                  className="w-full sm:w-auto text-[11px] uppercase tracking-[0.2em] font-medium rounded-none bg-primary text-primary-foreground hover:bg-primary/90 transition-all duration-300 h-14 px-10"
+              <Button
+                size="lg"
+                className="w-full sm:w-auto text-[11px] uppercase tracking-[0.2em] font-medium rounded-none bg-primary text-primary-foreground hover:bg-primary/90 transition-all duration-300 h-14 px-10"
+                asChild
+              >
+                <a
+                  href="https://wa.me/5511912512570?text=Ol%C3%A1%20Dr.%20Andr%C3%A9%2C%20gostaria%20de%20agendar%20uma%20consulta%20sobre%20Implantes%20Totais."
+                  target="_blank"
+                  rel="noreferrer"
                 >
-                  Agendar Avaliação
-                </Button>
-              </ContactDialog>
+                  Agendar Consulta
+                </a>
+              </Button>
               <Button
                 size="lg"
                 variant="outline"

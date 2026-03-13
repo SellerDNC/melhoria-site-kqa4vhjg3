@@ -53,3 +53,36 @@ export const testimonials = [
     avatar: 'https://img.usecurling.com/ppl/thumbnail?gender=female&seed=36',
   },
 ]
+
+export const faqs = [
+  {
+    id: 1,
+    question: 'O que são Implantes Totais?',
+    answer:
+      'Implantes totais, também conhecidos como protocolo ou All-On-4, são próteses fixas suportadas por 4 a 6 implantes de titânio. Eles substituem todos os dentes de uma arcada, devolvendo a função mastigatória e a estética com aspecto natural.',
+  },
+  {
+    id: 2,
+    question: 'É necessário fazer enxerto ósseo?',
+    answer:
+      'Na maioria dos casos, não. Utilizamos técnicas avançadas como o All-On-4, que permite o posicionamento estratégico dos implantes em áreas com maior densidade óssea, evitando a necessidade de enxertos complexos e reduzindo o tempo de tratamento.',
+  },
+  {
+    id: 3,
+    question: 'Quanto tempo dura o tratamento?',
+    answer:
+      'Com a técnica de carga imediata, é possível instalar a prótese fixa provisória em até 72 horas após a cirurgia. O tratamento definitivo é concluído após o período de cicatrização óssea, que leva em média de 4 a 6 meses.',
+  },
+  {
+    id: 4,
+    question: 'O procedimento é doloroso?',
+    answer:
+      'O procedimento é realizado sob anestesia local e com técnicas modernas para garantir total conforto e ausência de dor durante a cirurgia. O pós-operatório costuma ser muito tranquilo com a medicação adequada.',
+  },
+  {
+    id: 5,
+    question: 'Quais são as formas de pagamento?',
+    answer:
+      'Oferecemos diversas opções de pagamento para viabilizar o seu tratamento, incluindo parcelamento e condições flexíveis. Os detalhes são apresentados de forma transparente durante a sua avaliação personalizada.',
+  },
+]
