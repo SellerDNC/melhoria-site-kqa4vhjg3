@@ -26322,7 +26322,7 @@ function Hero() {
 					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 						"data-uid": "src/components/sections/Hero.tsx:15:9",
 						"data-prohibitions": "[editContent]",
-						className: "absolute inset-0 md:bg-[right_top] bg-[center_top] bg-cover bg-no-repeat opacity-60 mix-blend-luminosity",
+						className: "absolute inset-0 bg-[right_top] bg-cover bg-no-repeat opacity-60 mix-blend-luminosity",
 						style: { backgroundImage: `url(${_1x1_4_1562c_default})` }
 					}),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
@@ -28718,4 +28718,4 @@ var App = () => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(BrowserRouter, {
 }));
 //#endregion
 
-//# sourceMappingURL=index-CBEo1zvB.js.map
+//# sourceMappingURL=index-D6UJNOgs.js.map

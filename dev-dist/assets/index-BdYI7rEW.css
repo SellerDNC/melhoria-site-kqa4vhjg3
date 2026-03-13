@@ -1987,8 +1987,8 @@ body::selection{
   background-size: cover;
 }
 
-.bg-\[center_top\]{
-  background-position: center top;
+.bg-\[right_top\]{
+  background-position: right top;
 }
 
 .bg-no-repeat{
@@ -4052,10 +4052,6 @@ body::selection{
 
   .md\:to-transparent{
     --tw-gradient-to: transparent var(--tw-gradient-to-position);
-  }
-
-  .md\:bg-\[right_top\]{
-    background-position: right top;
   }
 
   .md\:px-12{

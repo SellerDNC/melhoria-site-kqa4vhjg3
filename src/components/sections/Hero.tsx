@@ -13,7 +13,7 @@ export function Hero() {
       <div className="absolute inset-0 z-0">
         <div className="absolute inset-0 bg-background" />
         <div
-          className="absolute inset-0 md:bg-[right_top] bg-[center_top] bg-cover bg-no-repeat opacity-60 mix-blend-luminosity"
+          className="absolute inset-0 bg-[right_top] bg-cover bg-no-repeat opacity-60 mix-blend-luminosity"
           style={{ backgroundImage: `url(${heroBg})` }}
         />
         {/* Gradient overlays to ensure text legibility matching dark theme */}
