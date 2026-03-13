@@ -1,13 +1,17 @@
-/* Layout Component - A component that wraps the main content of the app
-   - Use this file to add a header, footer, or other elements that should be present on every page
-   - This component is used in the App.tsx file to wrap the main content of the app */
-
 import { Outlet } from 'react-router-dom'
+import { Header } from './layout/Header'
+import { Footer } from './layout/Footer'
+import ScrollToTop from './ScrollToTop'
 
 export default function Layout() {
   return (
-    <main className="flex flex-col min-h-screen">
-      <Outlet />
-    </main>
+    <div className="flex flex-col min-h-screen bg-background font-sans">
+      <ScrollToTop />
+      <Header />
+      <main className="flex-grow pt-[88px] md:pt-[104px] flex flex-col">
+        <Outlet />
+      </main>
+      <Footer />
+    </div>
   )
 }
