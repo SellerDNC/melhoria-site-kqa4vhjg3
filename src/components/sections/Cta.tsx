@@ -1,6 +1,6 @@
 import { MessageSquare, Calendar } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import ContactDialog from '@/components/ContactDialog'
+import { ContactDialog } from '@/components/ContactDialog'
 
 export function Cta() {
   return (
@@ -24,16 +24,14 @@ export function Cta() {
         </p>
 
         <div className="flex flex-col sm:flex-row justify-center gap-6">
-          <ContactDialog
-            trigger={
-              <Button
-                size="lg"
-                className="h-16 px-12 text-[11px] uppercase tracking-[0.2em] font-medium rounded-none bg-primary text-primary-foreground hover:bg-primary/90 w-full sm:w-auto gap-3 transition-all duration-500"
-              >
-                <Calendar className="h-4 w-4" /> Agendar Avaliação
-              </Button>
-            }
-          />
+          <ContactDialog>
+            <Button
+              size="lg"
+              className="h-16 px-12 text-[11px] uppercase tracking-[0.2em] font-medium rounded-none bg-primary text-primary-foreground hover:bg-primary/90 w-full sm:w-auto gap-3 transition-all duration-500"
+            >
+              <Calendar className="h-4 w-4" /> Agendar Avaliação
+            </Button>
+          </ContactDialog>
           <Button
             size="lg"
             variant="outline"
