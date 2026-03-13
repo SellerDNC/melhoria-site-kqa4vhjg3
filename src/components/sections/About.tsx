@@ -48,12 +48,18 @@ export function About() {
                 </strong>
                 , nos permite em muitos casos, eliminar a necessidade de enxertos ósseos.
               </p>
-              <p>
-                Confiança não se compra, se conquista. Nossa abordagem focada na técnica All-On-4,
-                aliando profundo rigor científico, experiência clínica e seguindo um protocolo de
-                planejamento digital avançado, instalamos apenas 4 implantes estratégicos por arcada
-                que devolvem seu Sorriso Fixo e Completo com carga imediata.
-              </p>
+
+              <div className="pt-2">
+                <h3 className="text-xl md:text-2xl font-serif text-primary italic mb-4">
+                  Confiança não se compra, se conquista.
+                </h3>
+                <p>
+                  Nossa abordagem focada na técnica All-On-4, aliando profundo rigor científico,
+                  experiência clínica e seguindo um protocolo de planejamento digital avançado,
+                  instalamos apenas 4 implantes estratégicos por arcada que devolvem seu Sorriso
+                  Fixo e Completo com carga imediata.
+                </p>
+              </div>
             </div>
           </div>
         </div>

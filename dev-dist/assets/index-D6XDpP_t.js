@@ -26554,10 +26554,20 @@ function About() {
 									}),
 									", nos permite em muitos casos, eliminar a necessidade de enxertos ósseos."
 								]
-							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-								"data-uid": "src/components/sections/About.tsx:51:15",
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								"data-uid": "src/components/sections/About.tsx:52:15",
 								"data-prohibitions": "[]",
-								children: "Confiança não se compra, se conquista. Nossa abordagem focada na técnica All-On-4, aliando profundo rigor científico, experiência clínica e seguindo um protocolo de planejamento digital avançado, instalamos apenas 4 implantes estratégicos por arcada que devolvem seu Sorriso Fixo e Completo com carga imediata."
+								className: "pt-2",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
+									"data-uid": "src/components/sections/About.tsx:53:17",
+									"data-prohibitions": "[]",
+									className: "text-xl md:text-2xl font-serif text-primary italic mb-4",
+									children: "Confiança não se compra, se conquista."
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+									"data-uid": "src/components/sections/About.tsx:56:17",
+									"data-prohibitions": "[]",
+									children: "Nossa abordagem focada na técnica All-On-4, aliando profundo rigor científico, experiência clínica e seguindo um protocolo de planejamento digital avançado, instalamos apenas 4 implantes estratégicos por arcada que devolvem seu Sorriso Fixo e Completo com carga imediata."
+								})]
 							})]
 						})
 					]
@@ -27581,4 +27591,4 @@ var App = () => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(BrowserRouter, {
 }));
 //#endregion
 
-//# sourceMappingURL=index-CBYMOgB1.js.map
+//# sourceMappingURL=index-D6XDpP_t.js.map
