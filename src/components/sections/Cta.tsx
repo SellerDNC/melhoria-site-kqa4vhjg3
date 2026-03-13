@@ -4,7 +4,7 @@ import { ContactDialog } from '@/components/ContactDialog'
 
 export function Cta() {
   return (
-    <section className="py-32 relative overflow-hidden bg-background">
+    <section id="contato" className="py-32 relative overflow-hidden bg-background">
       <div className="absolute inset-0 z-0">
         <img
           src="https://img.usecurling.com/p/1920/600?q=dark%20dental%20office%20minimal&color=black&dpr=2"

@@ -75,6 +75,19 @@
     animation: fade-in-up 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
   }
 
+  @keyframes slide-down {
+    0% {
+      transform: translateY(-100%);
+    }
+    100% {
+      transform: translateY(200%);
+    }
+  }
+
+  .animate-slide-down {
+    animation: slide-down 2s ease-in-out infinite;
+  }
+
   .text-balance {
     text-wrap: balance;
   }
