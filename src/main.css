@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -6,63 +6,63 @@
 
 @layer base {
   :root {
-    /* Premium Dark Mode Palette: Lead (Chumbo) and Deep Blue */
-    --background: 222 20% 8%; /* Lead Dark */
-    --foreground: 210 40% 98%;
-    --card: 222 20% 12%;
-    --card-foreground: 210 40% 98%;
-    --popover: 222 20% 12%;
-    --popover-foreground: 210 40% 98%;
-    --primary: 215 90% 45%; /* Deep Blue */
-    --primary-foreground: 210 40% 98%;
-    --secondary: 222 20% 16%;
-    --secondary-foreground: 210 40% 98%;
-    --muted: 222 20% 18%;
-    --muted-foreground: 215 20% 70%;
-    --accent: 215 90% 45%;
-    --accent-foreground: 210 40% 98%;
+    /* Luxury Dark Palette inspired by Gustavo Giordani */
+    --background: 0 0% 4%; /* Deepest Black/Gray */
+    --foreground: 0 0% 98%;
+    --card: 0 0% 6%;
+    --card-foreground: 0 0% 98%;
+    --popover: 0 0% 6%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 43 65% 55%; /* Elegant Gold / Bronze */
+    --primary-foreground: 0 0% 10%;
+    --secondary: 0 0% 10%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 0 0% 15%;
+    --muted-foreground: 0 0% 65%;
+    --accent: 43 65% 55%;
+    --accent-foreground: 0 0% 10%;
     --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
-    --border: 222 20% 20%;
-    --input: 222 20% 20%;
-    --ring: 215 90% 55%;
-    --radius: 0.5rem;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 15%;
+    --input: 0 0% 15%;
+    --ring: 43 65% 55%;
+    --radius: 0rem; /* Sharp edges for luxury editorial feel */
   }
 
   .dark {
-    --background: 222 20% 8%;
-    --foreground: 210 40% 98%;
-    --card: 222 20% 12%;
-    --card-foreground: 210 40% 98%;
-    --popover: 222 20% 12%;
-    --popover-foreground: 210 40% 98%;
-    --primary: 215 90% 45%;
-    --primary-foreground: 210 40% 98%;
-    --secondary: 222 20% 16%;
-    --secondary-foreground: 210 40% 98%;
-    --muted: 222 20% 18%;
-    --muted-foreground: 215 20% 70%;
-    --accent: 215 90% 45%;
-    --accent-foreground: 210 40% 98%;
+    --background: 0 0% 4%;
+    --foreground: 0 0% 98%;
+    --card: 0 0% 6%;
+    --card-foreground: 0 0% 98%;
+    --popover: 0 0% 6%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 43 65% 55%;
+    --primary-foreground: 0 0% 10%;
+    --secondary: 0 0% 10%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 0 0% 15%;
+    --muted-foreground: 0 0% 65%;
+    --accent: 43 65% 55%;
+    --accent-foreground: 0 0% 10%;
     --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
-    --border: 222 20% 20%;
-    --input: 222 20% 20%;
-    --ring: 215 90% 55%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 15%;
+    --input: 0 0% 15%;
+    --ring: 43 65% 55%;
   }
 
   * {
     @apply border-border;
   }
   body {
-    @apply bg-background text-foreground font-sans antialiased selection:bg-primary/30 selection:text-primary-foreground;
+    @apply bg-background text-foreground font-sans antialiased selection:bg-primary/30 selection:text-primary;
   }
 }
 
 @layer utilities {
   @keyframes fade-in-up {
     from {
-      transform: translateY(30px);
+      transform: translateY(40px);
       opacity: 0;
     }
     to {
@@ -72,6 +72,10 @@
   }
 
   .animate-fade-in-up {
-    animation: fade-in-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    animation: fade-in-up 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  .text-balance {
+    text-wrap: balance;
   }
 }

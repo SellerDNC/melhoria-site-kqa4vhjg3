@@ -19035,6 +19035,13 @@ var ArrowRight = createLucideIcon("arrow-right", [["path", {
 	d: "m12 5 7 7-7 7",
 	key: "xquz4c"
 }]]);
+var ArrowUpRight = createLucideIcon("arrow-up-right", [["path", {
+	d: "M7 7h10v10",
+	key: "1tivn9"
+}], ["path", {
+	d: "M7 17 17 7",
+	key: "1vkiza"
+}]]);
 var Calendar = createLucideIcon("calendar", [
 	["path", {
 		d: "M8 2v4",
@@ -19057,14 +19064,9 @@ var Calendar = createLucideIcon("calendar", [
 		key: "8toen8"
 	}]
 ]);
-var CircleCheck = createLucideIcon("circle-check", [["circle", {
-	cx: "12",
-	cy: "12",
-	r: "10",
-	key: "1mglay"
-}], ["path", {
-	d: "m9 12 2 2 4-4",
-	key: "dzmm74"
+var Check = createLucideIcon("check", [["path", {
+	d: "M20 6 9 17l-5-5",
+	key: "1gmf2c"
 }]]);
 var Clock = createLucideIcon("clock", [["circle", {
 	cx: "12",
@@ -19161,6 +19163,10 @@ var MessageSquare = createLucideIcon("message-square", [["path", {
 var Phone = createLucideIcon("phone", [["path", {
 	d: "M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384",
 	key: "9njp5v"
+}]]);
+var Play = createLucideIcon("play", [["path", {
+	d: "M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z",
+	key: "10ikf1"
 }]]);
 var ShieldCheck = createLucideIcon("shield-check", [["path", {
 	d: "M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z",
@@ -24264,7 +24270,7 @@ function getElementRef(element) {
 }
 //#endregion
 //#region src/components/ui/button.tsx
-var buttonVariants = cva("inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0", {
+var buttonVariants = cva("inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-none text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0", {
 	variants: {
 		variant: {
 			default: "bg-primary text-primary-foreground hover:bg-primary/90",
@@ -24276,8 +24282,8 @@ var buttonVariants = cva("inline-flex items-center justify-center gap-2 whitespa
 		},
 		size: {
 			default: "h-10 px-4 py-2",
-			sm: "h-9 rounded-md px-3",
-			lg: "h-11 rounded-md px-8",
+			sm: "h-9 rounded-none px-3",
+			lg: "h-11 rounded-none px-8",
 			icon: "h-10 w-10"
 		}
 	},
@@ -24288,7 +24294,7 @@ var buttonVariants = cva("inline-flex items-center justify-center gap-2 whitespa
 });
 var Button = import_react.forwardRef(({ className, variant, size, asChild = false, ...props }, ref) => {
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(asChild ? Slot$1 : "button", {
-		"data-uid": "src/components/ui/button.tsx:44:7",
+		"data-uid": "src/components/ui/button.tsx:43:7",
 		"data-prohibitions": "[editContent]",
 		className: cn$1(buttonVariants({
 			variant,
@@ -25793,116 +25799,122 @@ function ContactDialog({ trigger }) {
 		}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(DialogContent, {
 			"data-uid": "src/components/ContactDialog.tsx:18:7",
 			"data-prohibitions": "[]",
-			className: "sm:max-w-[425px] border-border bg-card shadow-2xl",
+			className: "sm:max-w-[450px] border-border/50 bg-card/95 backdrop-blur-xl shadow-2xl rounded-none p-8",
 			children: [
 				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(DialogHeader, {
 					"data-uid": "src/components/ContactDialog.tsx:19:9",
 					"data-prohibitions": "[]",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(DialogTitle, {
+					className: "mb-6",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(DialogTitle, {
 						"data-uid": "src/components/ContactDialog.tsx:20:11",
 						"data-prohibitions": "[]",
-						className: "text-2xl font-serif font-bold text-foreground",
-						children: "Agendar Avaliação VIP"
+						className: "text-2xl font-serif font-light text-foreground tracking-wide",
+						children: ["Agendar ", /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+							"data-uid": "src/components/ContactDialog.tsx:21:21",
+							"data-prohibitions": "[]",
+							className: "text-primary italic",
+							children: "Avaliação"
+						})]
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(DialogDescription, {
 						"data-uid": "src/components/ContactDialog.tsx:23:11",
 						"data-prohibitions": "[]",
-						className: "text-muted-foreground font-medium",
+						className: "text-muted-foreground font-light pt-2",
 						children: "Preencha seus dados. Nossa equipe especializada entrará em contato para agendar seu horário exclusivo."
 					})]
 				}),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					"data-uid": "src/components/ContactDialog.tsx:28:9",
+					"data-uid": "src/components/ContactDialog.tsx:29:9",
 					"data-prohibitions": "[]",
-					className: "grid gap-5 py-6",
+					className: "grid gap-6 mb-8",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						"data-uid": "src/components/ContactDialog.tsx:29:11",
+						"data-uid": "src/components/ContactDialog.tsx:30:11",
 						"data-prohibitions": "[]",
 						className: "grid gap-2",
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
-							"data-uid": "src/components/ContactDialog.tsx:30:13",
+							"data-uid": "src/components/ContactDialog.tsx:31:13",
 							"data-prohibitions": "[]",
 							htmlFor: "name",
-							className: "text-sm font-bold uppercase tracking-wider text-muted-foreground",
+							className: "text-[10px] font-medium uppercase tracking-[0.2em] text-foreground/80",
 							children: "Nome Completo"
 						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
-							"data-uid": "src/components/ContactDialog.tsx:36:13",
+							"data-uid": "src/components/ContactDialog.tsx:37:13",
 							"data-prohibitions": "[editContent]",
 							id: "name",
 							placeholder: "Ex: João da Silva",
-							className: "bg-background border-border text-foreground h-14 text-lg"
+							className: "bg-transparent border-border text-foreground h-12 rounded-none focus-visible:ring-primary focus-visible:border-primary placeholder:text-muted-foreground/50"
 						})]
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						"data-uid": "src/components/ContactDialog.tsx:42:11",
+						"data-uid": "src/components/ContactDialog.tsx:43:11",
 						"data-prohibitions": "[]",
 						className: "grid gap-2",
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
-							"data-uid": "src/components/ContactDialog.tsx:43:13",
+							"data-uid": "src/components/ContactDialog.tsx:44:13",
 							"data-prohibitions": "[]",
 							htmlFor: "phone",
-							className: "text-sm font-bold uppercase tracking-wider text-muted-foreground",
+							className: "text-[10px] font-medium uppercase tracking-[0.2em] text-foreground/80",
 							children: "WhatsApp"
 						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
-							"data-uid": "src/components/ContactDialog.tsx:49:13",
+							"data-uid": "src/components/ContactDialog.tsx:50:13",
 							"data-prohibitions": "[editContent]",
 							id: "phone",
 							placeholder: "(11) 99999-9999",
-							className: "bg-background border-border text-foreground h-14 text-lg"
+							className: "bg-transparent border-border text-foreground h-12 rounded-none focus-visible:ring-primary focus-visible:border-primary placeholder:text-muted-foreground/50"
 						})]
 					})]
 				}),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					"data-uid": "src/components/ContactDialog.tsx:56:9",
+					"data-uid": "src/components/ContactDialog.tsx:58:9",
 					"data-prohibitions": "[]",
 					className: "flex flex-col gap-4",
 					children: [
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
-							"data-uid": "src/components/ContactDialog.tsx:57:11",
+							"data-uid": "src/components/ContactDialog.tsx:59:11",
 							"data-prohibitions": "[]",
-							className: "w-full h-14 text-base font-bold uppercase tracking-wider shadow-lg",
+							className: "w-full h-14 text-[11px] font-medium uppercase tracking-[0.2em] rounded-none bg-primary text-primary-foreground hover:bg-primary/90",
 							children: "Solicitar Agendamento"
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							"data-uid": "src/components/ContactDialog.tsx:60:11",
+							"data-uid": "src/components/ContactDialog.tsx:63:11",
 							"data-prohibitions": "[]",
 							className: "relative my-4",
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-								"data-uid": "src/components/ContactDialog.tsx:61:13",
+								"data-uid": "src/components/ContactDialog.tsx:64:13",
 								"data-prohibitions": "[]",
 								className: "absolute inset-0 flex items-center",
 								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-									"data-uid": "src/components/ContactDialog.tsx:62:15",
+									"data-uid": "src/components/ContactDialog.tsx:65:15",
 									"data-prohibitions": "[editContent]",
-									className: "w-full border-t border-border"
+									className: "w-full border-t border-border/50"
 								})
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-								"data-uid": "src/components/ContactDialog.tsx:64:13",
+								"data-uid": "src/components/ContactDialog.tsx:67:13",
 								"data-prohibitions": "[]",
-								className: "relative flex justify-center text-xs font-bold uppercase tracking-widest",
+								className: "relative flex justify-center text-[10px] font-medium uppercase tracking-[0.2em]",
 								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-									"data-uid": "src/components/ContactDialog.tsx:65:15",
+									"data-uid": "src/components/ContactDialog.tsx:68:15",
 									"data-prohibitions": "[]",
 									className: "bg-card px-4 text-muted-foreground",
-									children: "Ou"
+									children: "Ou contate via"
 								})
 							})]
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
-							"data-uid": "src/components/ContactDialog.tsx:68:11",
+							"data-uid": "src/components/ContactDialog.tsx:72:11",
 							"data-prohibitions": "[]",
 							variant: "outline",
-							className: "w-full h-14 text-base font-bold uppercase tracking-wider border-primary/50 hover:bg-primary hover:text-primary-foreground gap-3 transition-colors bg-background",
+							className: "w-full h-14 text-[11px] font-medium uppercase tracking-[0.2em] rounded-none border-border hover:border-primary hover:bg-transparent hover:text-primary gap-3 transition-colors bg-transparent text-foreground",
 							asChild: true,
 							children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("a", {
-								"data-uid": "src/components/ContactDialog.tsx:73:13",
+								"data-uid": "src/components/ContactDialog.tsx:77:13",
 								"data-prohibitions": "[]",
 								href: "https://wa.me/5511912512570",
 								target: "_blank",
 								rel: "noreferrer",
 								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Phone, {
-									"data-uid": "src/components/ContactDialog.tsx:74:15",
+									"data-uid": "src/components/ContactDialog.tsx:78:15",
 									"data-prohibitions": "[editContent]",
-									className: "h-5 w-5"
-								}), " WhatsApp (11) 91251-2570"]
+									className: "h-4 w-4"
+								}), " (11) 91251-2570"]
 							})
 						})
 					]
@@ -25919,7 +25931,7 @@ var navLinks = [
 		path: "#inicio"
 	},
 	{
-		name: "Sobre o Doutor",
+		name: "Sobre",
 		path: "#sobre"
 	},
 	{
@@ -25927,8 +25939,12 @@ var navLinks = [
 		path: "#especialidades"
 	},
 	{
-		name: "Depoimentos",
-		path: "#resultados"
+		name: "Currículo",
+		path: "#curriculo"
+	},
+	{
+		name: "Contato",
+		path: "#contato"
 	}
 ];
 function Header() {
@@ -25938,7 +25954,7 @@ function Header() {
 	const navigate = useNavigate();
 	(0, import_react.useEffect)(() => {
 		const handleScroll = () => {
-			setScrolled(window.scrollY > 20);
+			setScrolled(window.scrollY > 50);
 		};
 		window.addEventListener("scroll", handleScroll);
 		return () => window.removeEventListener("scroll", handleScroll);
@@ -25952,190 +25968,130 @@ function Header() {
 			}, 100);
 		} else document.querySelector(path)?.scrollIntoView({ behavior: "smooth" });
 	};
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("header", {
-		"data-uid": "src/components/layout/Header.tsx:43:5",
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("header", {
+		"data-uid": "src/components/layout/Header.tsx:44:5",
 		"data-prohibitions": "[editContent]",
-		className: "fixed top-0 w-full z-50 flex flex-col transition-all duration-500",
-		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-			"data-uid": "src/components/layout/Header.tsx:44:7",
+		className: cn$1("fixed top-0 w-full z-50 transition-all duration-700 border-b", scrolled ? "bg-background/95 backdrop-blur-md border-border/50 py-4 shadow-2xl" : "bg-gradient-to-b from-black/80 to-transparent border-transparent py-6"),
+		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+			"data-uid": "src/components/layout/Header.tsx:52:7",
 			"data-prohibitions": "[editContent]",
-			className: cn$1("bg-card text-muted-foreground transition-all duration-500 overflow-hidden", scrolled ? "h-0 opacity-0" : "h-auto opacity-100 py-2 border-b border-border/50"),
-			children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-				"data-uid": "src/components/layout/Header.tsx:50:9",
-				"data-prohibitions": "[]",
-				className: "container mx-auto px-4 flex flex-col lg:flex-row justify-between items-center gap-2 text-[11px] md:text-xs",
-				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-					"data-uid": "src/components/layout/Header.tsx:51:11",
-					"data-prohibitions": "[]",
-					className: "text-primary font-medium text-center lg:text-left truncate w-full lg:w-auto",
-					children: "Recupere seu sorriso com a técnica All-On-4. Dentes Fixos Sem Enxerto Ósseo e com Carga Imediata."
-				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					"data-uid": "src/components/layout/Header.tsx:55:11",
-					"data-prohibitions": "[]",
-					className: "flex items-center gap-4 shrink-0 hidden md:flex font-medium",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-						"data-uid": "src/components/layout/Header.tsx:56:13",
+			className: "container mx-auto px-6 md:px-12 flex items-center justify-between",
+			children: [
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+					"data-uid": "src/components/layout/Header.tsx:53:9",
+					"data-prohibitions": "[editContent]",
+					onClick: () => handleNavClick("#inicio"),
+					className: "flex items-center gap-3 cursor-pointer group",
+					children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						"data-uid": "src/components/layout/Header.tsx:58:11",
 						"data-prohibitions": "[]",
-						className: "flex items-center gap-1.5 hover:text-foreground transition-colors cursor-default",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(MapPin, {
-							"data-uid": "src/components/layout/Header.tsx:57:15",
-							"data-prohibitions": "[editContent]",
-							className: "h-3.5 w-3.5 text-primary"
-						}), " Av. Amador Bueno da Veiga 1230 sl 1007 - SP"]
-					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-						"data-uid": "src/components/layout/Header.tsx:60:13",
-						"data-prohibitions": "[]",
-						className: "flex items-center gap-1.5 hover:text-foreground transition-colors cursor-default",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Phone, {
-							"data-uid": "src/components/layout/Header.tsx:61:15",
-							"data-prohibitions": "[editContent]",
-							className: "h-3.5 w-3.5 text-primary"
-						}), " (11) 91251-2570"]
-					})]
-				})]
-			})
-		}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-			"data-uid": "src/components/layout/Header.tsx:67:7",
-			"data-prohibitions": "[editContent]",
-			className: cn$1("transition-all duration-500", scrolled ? "bg-background/95 backdrop-blur-xl border-b border-border/50 py-4 shadow-xl shadow-background/20" : "bg-background/80 backdrop-blur-md py-6"),
-			children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-				"data-uid": "src/components/layout/Header.tsx:75:9",
-				"data-prohibitions": "[editContent]",
-				className: "container mx-auto px-4 flex items-center justify-between",
-				children: [
-					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						"data-uid": "src/components/layout/Header.tsx:76:11",
-						"data-prohibitions": "[]",
-						onClick: () => handleNavClick("#inicio"),
-						className: "flex flex-col cursor-pointer group",
+						className: "flex flex-col",
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-							"data-uid": "src/components/layout/Header.tsx:80:13",
+							"data-uid": "src/components/layout/Header.tsx:59:13",
 							"data-prohibitions": "[]",
-							className: "font-serif font-bold text-2xl tracking-widest text-foreground uppercase leading-none group-hover:text-primary transition-colors",
+							className: "font-serif font-medium text-2xl tracking-[0.15em] text-foreground uppercase leading-none group-hover:text-primary transition-colors duration-500",
 							children: "André Godoy"
 						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-							"data-uid": "src/components/layout/Header.tsx:83:13",
+							"data-uid": "src/components/layout/Header.tsx:62:13",
 							"data-prohibitions": "[]",
-							className: "text-[10px] tracking-[0.3em] text-muted-foreground uppercase mt-1",
+							className: "text-[9px] tracking-[0.4em] text-primary uppercase mt-2 opacity-80",
 							children: "Implantodontia Avançada"
 						})]
-					}),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("nav", {
-						"data-uid": "src/components/layout/Header.tsx:88:11",
+					})
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("nav", {
+					"data-uid": "src/components/layout/Header.tsx:68:9",
+					"data-prohibitions": "[editContent]",
+					className: "hidden lg:flex items-center gap-10",
+					children: [navLinks.map((link) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+						"data-uid": "src/components/layout/Header.tsx:70:13",
 						"data-prohibitions": "[editContent]",
-						className: "hidden lg:flex items-center gap-8",
-						children: [navLinks.map((link) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-							"data-uid": "src/components/layout/Header.tsx:90:15",
-							"data-prohibitions": "[editContent]",
-							onClick: () => handleNavClick(link.path),
-							className: "text-xs font-semibold transition-colors hover:text-primary text-foreground uppercase tracking-widest",
-							children: link.name
-						}, link.path)), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ContactDialog, {
-							"data-uid": "src/components/layout/Header.tsx:98:13",
-							"data-prohibitions": "[editContent]",
-							trigger: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
-								"data-uid": "src/components/layout/Header.tsx:100:17",
+						onClick: () => handleNavClick(link.path),
+						className: "text-[11px] font-medium transition-colors hover:text-primary text-foreground/90 uppercase tracking-[0.2em]",
+						children: link.name
+					}, link.path)), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ContactDialog, {
+						"data-uid": "src/components/layout/Header.tsx:78:11",
+						"data-prohibitions": "[editContent]",
+						trigger: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
+							"data-uid": "src/components/layout/Header.tsx:80:15",
+							"data-prohibitions": "[]",
+							variant: "outline",
+							className: "border-primary text-primary hover:bg-primary hover:text-primary-foreground tracking-[0.15em] uppercase text-[10px] h-10 px-8 rounded-none transition-all duration-500",
+							children: "Agendar"
+						})
+					})]
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+					"data-uid": "src/components/layout/Header.tsx:90:9",
+					"data-prohibitions": "[editContent]",
+					className: "lg:hidden",
+					children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Sheet, {
+						"data-uid": "src/components/layout/Header.tsx:91:11",
+						"data-prohibitions": "[editContent]",
+						open: isOpen,
+						onOpenChange: setIsOpen,
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SheetTrigger, {
+							"data-uid": "src/components/layout/Header.tsx:92:13",
+							"data-prohibitions": "[]",
+							asChild: true,
+							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
+								"data-uid": "src/components/layout/Header.tsx:93:15",
 								"data-prohibitions": "[]",
-								className: "font-semibold shadow-lg shadow-primary/20 tracking-wide uppercase text-xs h-11 px-6",
-								children: "Agendar Avaliação"
+								variant: "ghost",
+								size: "icon",
+								className: "text-foreground hover:bg-transparent hover:text-primary transition-colors",
+								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Menu, {
+									"data-uid": "src/components/layout/Header.tsx:98:17",
+									"data-prohibitions": "[editContent]",
+									size: 32,
+									strokeWidth: 1.5
+								})
 							})
-						})]
-					}),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-						"data-uid": "src/components/layout/Header.tsx:107:11",
-						"data-prohibitions": "[editContent]",
-						className: "lg:hidden",
-						children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Sheet, {
-							"data-uid": "src/components/layout/Header.tsx:108:13",
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(SheetContent, {
+							"data-uid": "src/components/layout/Header.tsx:101:13",
 							"data-prohibitions": "[editContent]",
-							open: isOpen,
-							onOpenChange: setIsOpen,
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SheetTrigger, {
-								"data-uid": "src/components/layout/Header.tsx:109:15",
-								"data-prohibitions": "[]",
-								asChild: true,
-								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
-									"data-uid": "src/components/layout/Header.tsx:110:17",
+							side: "right",
+							className: "flex flex-col gap-8 pt-20 bg-background/95 backdrop-blur-xl border-l-border/50 w-full sm:w-[400px]",
+							children: [
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SheetTitle, {
+									"data-uid": "src/components/layout/Header.tsx:105:15",
 									"data-prohibitions": "[]",
-									variant: "ghost",
-									size: "icon",
-									className: "text-foreground hover:bg-transparent",
-									children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Menu, {
-										"data-uid": "src/components/layout/Header.tsx:115:19",
+									className: "sr-only",
+									children: "Menu"
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("nav", {
+									"data-uid": "src/components/layout/Header.tsx:106:15",
+									"data-prohibitions": "[editContent]",
+									className: "flex flex-col gap-8",
+									children: navLinks.map((link) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+										"data-uid": "src/components/layout/Header.tsx:108:19",
 										"data-prohibitions": "[editContent]",
-										size: 28
+										onClick: () => handleNavClick(link.path),
+										className: "text-2xl font-serif font-light tracking-wide transition-colors hover:text-primary text-left text-foreground",
+										children: link.name
+									}, link.path))
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+									"data-uid": "src/components/layout/Header.tsx:117:15",
+									"data-prohibitions": "[]",
+									className: "mt-auto pb-12 flex flex-col gap-6",
+									children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ContactDialog, {
+										"data-uid": "src/components/layout/Header.tsx:118:17",
+										"data-prohibitions": "[editContent]",
+										trigger: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
+											"data-uid": "src/components/layout/Header.tsx:120:21",
+											"data-prohibitions": "[]",
+											className: "w-full h-14 text-sm font-medium tracking-[0.2em] uppercase rounded-none bg-primary text-primary-foreground hover:bg-primary/90",
+											children: "Agendar Avaliação"
+										})
 									})
 								})
-							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(SheetContent, {
-								"data-uid": "src/components/layout/Header.tsx:118:15",
-								"data-prohibitions": "[editContent]",
-								side: "right",
-								className: "flex flex-col gap-8 pt-16 bg-background border-l-border/50",
-								children: [
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SheetTitle, {
-										"data-uid": "src/components/layout/Header.tsx:122:17",
-										"data-prohibitions": "[]",
-										className: "sr-only",
-										children: "Menu de Navegação"
-									}),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("nav", {
-										"data-uid": "src/components/layout/Header.tsx:123:17",
-										"data-prohibitions": "[editContent]",
-										className: "flex flex-col gap-6",
-										children: navLinks.map((link) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-											"data-uid": "src/components/layout/Header.tsx:125:21",
-											"data-prohibitions": "[editContent]",
-											onClick: () => handleNavClick(link.path),
-											className: "text-2xl font-serif font-bold transition-colors hover:text-primary text-left text-foreground",
-											children: link.name
-										}, link.path))
-									}),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-										"data-uid": "src/components/layout/Header.tsx:134:17",
-										"data-prohibitions": "[]",
-										className: "mt-auto pb-8 flex flex-col gap-4",
-										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-											"data-uid": "src/components/layout/Header.tsx:135:19",
-											"data-prohibitions": "[]",
-											className: "flex flex-col gap-2 text-sm text-muted-foreground mb-4",
-											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-												"data-uid": "src/components/layout/Header.tsx:136:21",
-												"data-prohibitions": "[]",
-												className: "flex items-center gap-2",
-												children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Phone, {
-													"data-uid": "src/components/layout/Header.tsx:137:23",
-													"data-prohibitions": "[editContent]",
-													className: "h-4 w-4 text-primary"
-												}), " (11) 91251-2570"]
-											}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-												"data-uid": "src/components/layout/Header.tsx:139:21",
-												"data-prohibitions": "[]",
-												className: "flex items-center gap-2",
-												children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(MapPin, {
-													"data-uid": "src/components/layout/Header.tsx:140:23",
-													"data-prohibitions": "[editContent]",
-													className: "h-4 w-4 text-primary"
-												}), " Av. Amador Bueno da Veiga 1230"]
-											})]
-										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ContactDialog, {
-											"data-uid": "src/components/layout/Header.tsx:143:19",
-											"data-prohibitions": "[editContent]",
-											trigger: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
-												"data-uid": "src/components/layout/Header.tsx:145:23",
-												"data-prohibitions": "[]",
-												className: "w-full h-14 text-base font-semibold",
-												size: "lg",
-												children: "Agendar Avaliação"
-											})
-										})]
-									})
-								]
-							})]
-						})
+							]
+						})]
 					})
-				]
-			})
-		})]
+				})
+			]
+		})
 	});
 }
 //#endregion
@@ -26144,20 +26100,21 @@ function Footer() {
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("footer", {
 		"data-uid": "src/components/layout/Footer.tsx:6:5",
 		"data-prohibitions": "[editContent]",
-		className: "bg-card border-t border-border/50 pt-20 pb-10 mt-auto",
+		id: "contato",
+		className: "bg-background border-t border-border/30 pt-24 pb-12 mt-auto",
 		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 			"data-uid": "src/components/layout/Footer.tsx:7:7",
 			"data-prohibitions": "[editContent]",
-			className: "container px-4",
+			className: "container px-6 md:px-12",
 			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 				"data-uid": "src/components/layout/Footer.tsx:8:9",
 				"data-prohibitions": "[]",
-				className: "grid grid-cols-1 md:grid-cols-12 gap-12 mb-16",
+				className: "grid grid-cols-1 md:grid-cols-12 gap-16 mb-20",
 				children: [
 					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 						"data-uid": "src/components/layout/Footer.tsx:9:11",
 						"data-prohibitions": "[]",
-						className: "col-span-1 md:col-span-4 flex flex-col gap-6",
+						className: "col-span-1 md:col-span-5 flex flex-col gap-8",
 						children: [
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Link, {
 								"data-uid": "src/components/layout/Footer.tsx:10:13",
@@ -26167,44 +26124,46 @@ function Footer() {
 								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 									"data-uid": "src/components/layout/Footer.tsx:11:15",
 									"data-prohibitions": "[]",
-									className: "font-serif font-bold text-2xl tracking-widest text-foreground uppercase leading-none",
+									className: "font-serif font-medium text-3xl tracking-[0.15em] text-foreground uppercase leading-none",
 									children: "André Godoy"
 								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 									"data-uid": "src/components/layout/Footer.tsx:14:15",
 									"data-prohibitions": "[]",
-									className: "text-[10px] tracking-[0.3em] text-muted-foreground uppercase mt-1",
+									className: "text-[10px] tracking-[0.4em] text-primary uppercase mt-3",
 									children: "Implantodontia Avançada"
 								})]
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 								"data-uid": "src/components/layout/Footer.tsx:18:13",
 								"data-prohibitions": "[]",
-								className: "text-muted-foreground text-sm leading-relaxed max-w-sm",
-								children: "Especialistas em Implantes Totais All-On-4. Recuperando sorrisos e confiança com tecnologia, precisão e carga imediata sem necessidade de enxerto ósseo."
+								className: "text-muted-foreground text-sm leading-relaxed max-w-md font-light",
+								children: "Especialista em Implantes Totais All-On-4. Recuperando sorrisos e confiança com tecnologia, precisão e carga imediata sem necessidade de enxerto ósseo."
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 								"data-uid": "src/components/layout/Footer.tsx:22:13",
 								"data-prohibitions": "[]",
-								className: "flex items-center gap-4 mt-4",
+								className: "flex items-center gap-4 mt-2",
 								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", {
 									"data-uid": "src/components/layout/Footer.tsx:23:15",
 									"data-prohibitions": "[]",
 									href: "#",
-									className: "w-10 h-10 rounded-full bg-background border border-border flex items-center justify-center text-foreground hover:bg-primary hover:text-primary-foreground hover:border-primary transition-all",
+									className: "w-12 h-12 border border-border flex items-center justify-center text-foreground hover:bg-primary hover:text-primary-foreground hover:border-primary transition-all duration-500",
 									children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Instagram, {
 										"data-uid": "src/components/layout/Footer.tsx:27:17",
 										"data-prohibitions": "[editContent]",
-										size: 18
+										size: 20,
+										strokeWidth: 1.5
 									})
 								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", {
 									"data-uid": "src/components/layout/Footer.tsx:29:15",
 									"data-prohibitions": "[]",
 									href: "#",
-									className: "w-10 h-10 rounded-full bg-background border border-border flex items-center justify-center text-foreground hover:bg-primary hover:text-primary-foreground hover:border-primary transition-all",
+									className: "w-12 h-12 border border-border flex items-center justify-center text-foreground hover:bg-primary hover:text-primary-foreground hover:border-primary transition-all duration-500",
 									children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Linkedin, {
 										"data-uid": "src/components/layout/Footer.tsx:33:17",
 										"data-prohibitions": "[editContent]",
-										size: 18
+										size: 20,
+										strokeWidth: 1.5
 									})
 								})]
 							})
@@ -26213,44 +26172,44 @@ function Footer() {
 					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 						"data-uid": "src/components/layout/Footer.tsx:38:11",
 						"data-prohibitions": "[]",
-						className: "col-span-1 md:col-span-3 md:col-start-6 flex flex-col gap-6",
+						className: "col-span-1 md:col-span-3 flex flex-col gap-8",
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
 							"data-uid": "src/components/layout/Footer.tsx:39:13",
 							"data-prohibitions": "[]",
-							className: "font-serif font-bold text-foreground text-lg uppercase tracking-wider",
-							children: "Procedimentos"
+							className: "font-sans font-medium text-foreground text-xs uppercase tracking-[0.2em] text-primary",
+							children: "Navegação"
 						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("nav", {
 							"data-uid": "src/components/layout/Footer.tsx:42:13",
 							"data-prohibitions": "[]",
-							className: "flex flex-col gap-4 text-sm text-muted-foreground font-medium",
+							className: "flex flex-col gap-4 text-sm text-muted-foreground font-light",
 							children: [
 								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", {
 									"data-uid": "src/components/layout/Footer.tsx:43:15",
 									"data-prohibitions": "[]",
-									href: "#especialidades",
+									href: "#inicio",
 									className: "hover:text-primary transition-colors",
-									children: "Implantes Totais All-On-4"
+									children: "Início"
 								}),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", {
 									"data-uid": "src/components/layout/Footer.tsx:46:15",
 									"data-prohibitions": "[]",
-									href: "#especialidades",
+									href: "#sobre",
 									className: "hover:text-primary transition-colors",
-									children: "Dentes Sem Enxerto Ósseo"
+									children: "Sobre o Dr. André"
 								}),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", {
 									"data-uid": "src/components/layout/Footer.tsx:49:15",
 									"data-prohibitions": "[]",
 									href: "#especialidades",
 									className: "hover:text-primary transition-colors",
-									children: "Carga Imediata"
+									children: "Procedimentos"
 								}),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", {
 									"data-uid": "src/components/layout/Footer.tsx:52:15",
 									"data-prohibitions": "[]",
-									href: "#especialidades",
+									href: "#curriculo",
 									className: "hover:text-primary transition-colors",
-									children: "Reabilitação Estética"
+									children: "Currículo"
 								})
 							]
 						})]
@@ -26258,29 +26217,30 @@ function Footer() {
 					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 						"data-uid": "src/components/layout/Footer.tsx:58:11",
 						"data-prohibitions": "[]",
-						className: "col-span-1 md:col-span-4 flex flex-col gap-6",
+						className: "col-span-1 md:col-span-4 flex flex-col gap-8",
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
 							"data-uid": "src/components/layout/Footer.tsx:59:13",
 							"data-prohibitions": "[]",
-							className: "font-serif font-bold text-foreground text-lg uppercase tracking-wider",
+							className: "font-sans font-medium text-foreground text-xs uppercase tracking-[0.2em] text-primary",
 							children: "Contato & Local"
 						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 							"data-uid": "src/components/layout/Footer.tsx:62:13",
 							"data-prohibitions": "[]",
-							className: "flex flex-col gap-4 text-sm text-muted-foreground",
+							className: "flex flex-col gap-6 text-sm text-muted-foreground font-light",
 							children: [
 								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 									"data-uid": "src/components/layout/Footer.tsx:63:15",
 									"data-prohibitions": "[]",
-									className: "flex items-start gap-3",
+									className: "flex items-start gap-4",
 									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(MapPin, {
 										"data-uid": "src/components/layout/Footer.tsx:64:17",
 										"data-prohibitions": "[editContent]",
-										className: "h-5 w-5 text-primary shrink-0"
+										className: "h-5 w-5 text-primary shrink-0 mt-0.5",
+										strokeWidth: 1.5
 									}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
 										"data-uid": "src/components/layout/Footer.tsx:65:17",
 										"data-prohibitions": "[]",
-										className: "leading-relaxed font-medium",
+										className: "leading-loose",
 										children: [
 											"Av. Amador Bueno da Veiga 1230",
 											/* @__PURE__ */ (0, import_jsx_runtime.jsx)("br", {
@@ -26299,30 +26259,30 @@ function Footer() {
 								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 									"data-uid": "src/components/layout/Footer.tsx:73:15",
 									"data-prohibitions": "[]",
-									className: "flex items-center gap-3",
+									className: "flex items-center gap-4",
 									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Phone, {
 										"data-uid": "src/components/layout/Footer.tsx:74:17",
 										"data-prohibitions": "[editContent]",
-										className: "h-5 w-5 text-primary shrink-0"
+										className: "h-5 w-5 text-primary shrink-0",
+										strokeWidth: 1.5
 									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 										"data-uid": "src/components/layout/Footer.tsx:75:17",
 										"data-prohibitions": "[]",
-										className: "font-medium",
 										children: "+55 (11) 91251-2570"
 									})]
 								}),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 									"data-uid": "src/components/layout/Footer.tsx:77:15",
 									"data-prohibitions": "[]",
-									className: "flex items-center gap-3",
+									className: "flex items-center gap-4",
 									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Mail, {
 										"data-uid": "src/components/layout/Footer.tsx:78:17",
 										"data-prohibitions": "[editContent]",
-										className: "h-5 w-5 text-primary shrink-0"
+										className: "h-5 w-5 text-primary shrink-0",
+										strokeWidth: 1.5
 									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 										"data-uid": "src/components/layout/Footer.tsx:79:17",
 										"data-prohibitions": "[]",
-										className: "font-medium",
 										children: "contato@andregodoy.com"
 									})]
 								})
@@ -26333,7 +26293,7 @@ function Footer() {
 			}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 				"data-uid": "src/components/layout/Footer.tsx:85:9",
 				"data-prohibitions": "[editContent]",
-				className: "border-t border-border/50 pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-muted-foreground font-medium",
+				className: "border-t border-border/30 pt-8 flex flex-col md:flex-row items-center justify-between gap-6 text-[11px] text-muted-foreground font-light tracking-wide uppercase",
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
 					"data-uid": "src/components/layout/Footer.tsx:86:11",
 					"data-prohibitions": "[editContent]",
@@ -26345,19 +26305,19 @@ function Footer() {
 				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 					"data-uid": "src/components/layout/Footer.tsx:90:11",
 					"data-prohibitions": "[]",
-					className: "flex gap-6",
+					className: "flex gap-8",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Link, {
 						"data-uid": "src/components/layout/Footer.tsx:91:13",
 						"data-prohibitions": "[]",
 						to: "#",
 						className: "hover:text-foreground transition-colors",
-						children: "Política de Privacidade"
+						children: "Privacidade"
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Link, {
 						"data-uid": "src/components/layout/Footer.tsx:94:13",
 						"data-prohibitions": "[]",
 						to: "#",
 						className: "hover:text-foreground transition-colors",
-						children: "Termos de Uso"
+						children: "Termos"
 					})]
 				})]
 			})]
@@ -26393,35 +26353,35 @@ function Layout() {
 				"data-prohibitions": "[editContent]"
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("main", {
-				"data-uid": "src/components/Layout.tsx:13:7",
+				"data-uid": "src/components/Layout.tsx:12:7",
 				"data-prohibitions": "[]",
-				className: "flex-grow pt-[120px] md:pt-[140px] flex flex-col",
+				className: "flex-grow flex flex-col",
 				children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Outlet, {
-					"data-uid": "src/components/Layout.tsx:14:9",
+					"data-uid": "src/components/Layout.tsx:13:9",
 					"data-prohibitions": "[editContent]"
 				})
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Footer, {
-				"data-uid": "src/components/Layout.tsx:16:7",
+				"data-uid": "src/components/Layout.tsx:15:7",
 				"data-prohibitions": "[editContent]"
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("a", {
-				"data-uid": "src/components/Layout.tsx:19:7",
+				"data-uid": "src/components/Layout.tsx:18:7",
 				"data-prohibitions": "[]",
 				href: "https://wa.me/5511912512570",
 				target: "_blank",
 				rel: "noreferrer",
-				className: "fixed bottom-6 right-6 z-50 bg-[#25D366] text-white p-4 rounded-full shadow-2xl hover:scale-110 transition-transform duration-300 flex items-center justify-center group",
+				className: "fixed bottom-8 right-8 z-50 bg-[#25D366] text-white p-4 rounded-full shadow-2xl hover:scale-110 transition-transform duration-300 flex items-center justify-center group",
 				"aria-label": "Fale conosco no WhatsApp",
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(MessageCircle, {
-					"data-uid": "src/components/Layout.tsx:26:9",
+					"data-uid": "src/components/Layout.tsx:25:9",
 					"data-prohibitions": "[editContent]",
 					className: "w-7 h-7"
 				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-					"data-uid": "src/components/Layout.tsx:27:9",
+					"data-uid": "src/components/Layout.tsx:26:9",
 					"data-prohibitions": "[]",
-					className: "absolute right-full mr-4 bg-card text-foreground text-sm font-semibold px-4 py-2 rounded-lg opacity-0 pointer-events-none group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap shadow-lg border border-border",
-					children: "Fale com a equipe!"
+					className: "absolute right-full mr-4 bg-card text-foreground text-sm font-medium px-4 py-2 rounded-none opacity-0 pointer-events-none group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap shadow-xl border border-border",
+					children: "Agendar Avaliação"
 				})]
 			})
 		]
@@ -26471,144 +26431,135 @@ var NotFound = () => {
 function Hero() {
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
 		"data-uid": "src/components/sections/Hero.tsx:7:5",
-		"data-prohibitions": "[]",
+		"data-prohibitions": "[editContent]",
 		id: "inicio",
-		className: "relative w-full min-h-[85vh] flex items-center pt-16 pb-24 overflow-hidden border-b border-border/50",
-		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-			"data-uid": "src/components/sections/Hero.tsx:11:7",
-			"data-prohibitions": "[]",
-			className: "absolute inset-0 z-0 bg-background",
-			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-				"data-uid": "src/components/sections/Hero.tsx:12:9",
-				"data-prohibitions": "[editContent]",
-				className: "absolute inset-0 bg-[radial-gradient(circle_at_center,hsl(var(--primary)/0.08),transparent_70%)]"
-			}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-				"data-uid": "src/components/sections/Hero.tsx:13:9",
-				"data-prohibitions": "[editContent]",
-				className: "absolute inset-0 opacity-10 mix-blend-overlay",
-				style: {
-					backgroundImage: "url(\"https://img.usecurling.com/p/1920/1080?q=dark%20dental%20clinic&color=blue&dpr=2\")",
-					backgroundSize: "cover",
-					backgroundPosition: "center"
-				}
-			})]
-		}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-			"data-uid": "src/components/sections/Hero.tsx:24:7",
-			"data-prohibitions": "[]",
-			className: "container px-4 relative z-10 grid lg:grid-cols-12 gap-12 items-center",
-			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-				"data-uid": "src/components/sections/Hero.tsx:25:9",
+		className: "relative w-full h-screen flex items-center overflow-hidden",
+		children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				"data-uid": "src/components/sections/Hero.tsx:9:7",
 				"data-prohibitions": "[]",
-				className: "col-span-1 lg:col-span-7 flex flex-col items-start animate-fade-in-up",
+				className: "absolute inset-0 z-0",
 				children: [
-					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						"data-uid": "src/components/sections/Hero.tsx:26:11",
-						"data-prohibitions": "[]",
-						className: "inline-flex items-center rounded-full border border-primary/30 px-4 py-1.5 mb-8 text-sm font-bold bg-primary/10 text-primary uppercase tracking-widest backdrop-blur-sm",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ShieldCheck, {
-							"data-uid": "src/components/sections/Hero.tsx:27:13",
-							"data-prohibitions": "[editContent]",
-							className: "h-4 w-4 mr-2"
-						}), "Autoridade em Implantodontia"]
-					}),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("h1", {
-						"data-uid": "src/components/sections/Hero.tsx:31:11",
-						"data-prohibitions": "[]",
-						className: "text-4xl md:text-6xl lg:text-[4.5rem] font-sans font-bold tracking-tight mb-8 text-balance leading-[1.1] text-foreground",
-						children: [
-							"Implantes Totais ",
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("br", {
-								"data-uid": "src/components/sections/Hero.tsx:32:30",
-								"data-prohibitions": "[editContent]"
-							}),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-								"data-uid": "src/components/sections/Hero.tsx:33:13",
-								"data-prohibitions": "[]",
-								className: "text-primary",
-								children: "Sem Enxerto Ósseo!"
-							})
-						]
-					}),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-						"data-uid": "src/components/sections/Hero.tsx:36:11",
-						"data-prohibitions": "[]",
-						className: "text-lg md:text-xl text-muted-foreground max-w-2xl mb-8 leading-relaxed font-medium",
-						children: "Com 25 anos de experiência clínica e 22 anos ensinando, dedicamos décadas ao estudo dos desafios e soluções com implantes dentários AO4."
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+						"data-uid": "src/components/sections/Hero.tsx:10:9",
+						"data-prohibitions": "[editContent]",
+						className: "absolute inset-0 bg-gradient-to-r from-background via-background/90 to-background/40 z-10"
 					}),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-						"data-uid": "src/components/sections/Hero.tsx:41:11",
-						"data-prohibitions": "[]",
-						className: "p-6 border-l-4 border-primary bg-card/50 backdrop-blur-sm rounded-r-xl mb-10 w-full max-w-2xl shadow-lg",
-						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-							"data-uid": "src/components/sections/Hero.tsx:42:13",
-							"data-prohibitions": "[]",
-							className: "text-xl md:text-2xl font-serif text-foreground italic leading-snug",
-							children: "\"Confiança Não Se Compra Se Conquista!\""
-						})
+						"data-uid": "src/components/sections/Hero.tsx:11:9",
+						"data-prohibitions": "[editContent]",
+						className: "absolute inset-0 bg-black/40 z-10"
 					}),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-						"data-uid": "src/components/sections/Hero.tsx:47:11",
-						"data-prohibitions": "[]",
-						className: "flex flex-col sm:flex-row gap-4 w-full sm:w-auto",
-						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ContactDialog, {
-							"data-uid": "src/components/sections/Hero.tsx:48:13",
-							"data-prohibitions": "[editContent]",
-							trigger: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Button, {
-								"data-uid": "src/components/sections/Hero.tsx:50:17",
-								"data-prohibitions": "[]",
-								size: "lg",
-								className: "h-14 px-10 text-base font-bold uppercase tracking-wider shadow-lg shadow-primary/20 w-full sm:w-auto",
-								children: ["Agendar Avaliação ", /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Calendar, {
-									"data-uid": "src/components/sections/Hero.tsx:54:37",
-									"data-prohibitions": "[editContent]",
-									className: "ml-3 h-5 w-5"
-								})]
-							})
-						})
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
+						"data-uid": "src/components/sections/Hero.tsx:12:9",
+						"data-prohibitions": "[editContent]",
+						src: "https://img.usecurling.com/p/1920/1080?q=dentist%20professional%20portrait&color=black&dpr=2",
+						alt: "Dr. André Godoy",
+						className: "w-full h-full object-cover object-center grayscale-[50%] opacity-70"
 					})
 				]
-			}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-				"data-uid": "src/components/sections/Hero.tsx:61:9",
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+				"data-uid": "src/components/sections/Hero.tsx:19:7",
 				"data-prohibitions": "[]",
-				className: "col-span-1 lg:col-span-5 relative animate-fade-in-up hidden lg:block",
-				style: { animationDelay: "200ms" },
+				className: "container px-6 md:px-12 relative z-20 pt-20",
 				children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					"data-uid": "src/components/sections/Hero.tsx:65:11",
+					"data-uid": "src/components/sections/Hero.tsx:20:9",
 					"data-prohibitions": "[]",
-					className: "aspect-[3/4] rounded-2xl overflow-hidden border border-border shadow-2xl relative",
+					className: "max-w-3xl flex flex-col items-start animate-fade-in-up",
 					children: [
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
-							"data-uid": "src/components/sections/Hero.tsx:66:13",
-							"data-prohibitions": "[editContent]",
-							src: "https://img.usecurling.com/p/800/1066?q=senior%20male%20dentist%20portrait&color=blue&dpr=2",
-							alt: "Dr. André Godoy",
-							className: "w-full h-full object-cover grayscale-[40%] contrast-125"
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							"data-uid": "src/components/sections/Hero.tsx:21:11",
+							"data-prohibitions": "[]",
+							className: "flex items-center gap-4 mb-8",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+								"data-uid": "src/components/sections/Hero.tsx:22:13",
+								"data-prohibitions": "[]",
+								className: "h-[1px] w-12 bg-primary block"
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+								"data-uid": "src/components/sections/Hero.tsx:23:13",
+								"data-prohibitions": "[]",
+								className: "text-[10px] md:text-xs font-medium text-primary uppercase tracking-[0.3em]",
+								children: "Excelência em Reabilitação"
+							})]
 						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-							"data-uid": "src/components/sections/Hero.tsx:71:13",
-							"data-prohibitions": "[editContent]",
-							className: "absolute inset-0 bg-gradient-to-t from-background via-background/20 to-transparent"
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("h1", {
+							"data-uid": "src/components/sections/Hero.tsx:28:11",
+							"data-prohibitions": "[]",
+							className: "text-5xl md:text-7xl lg:text-[5.5rem] font-serif font-normal tracking-tight mb-8 text-balance leading-[1.05] text-foreground",
+							children: [
+								"Implantes Totais ",
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("br", {
+									"data-uid": "src/components/sections/Hero.tsx:29:30",
+									"data-prohibitions": "[editContent]"
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+									"data-uid": "src/components/sections/Hero.tsx:30:13",
+									"data-prohibitions": "[]",
+									className: "italic font-light text-primary/90",
+									children: "Sem Enxerto Ósseo."
+								})
+							]
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+							"data-uid": "src/components/sections/Hero.tsx:33:11",
+							"data-prohibitions": "[]",
+							className: "text-lg md:text-xl text-muted-foreground max-w-xl mb-12 leading-relaxed font-light",
+							children: "Recupere seu sorriso e sua confiança com a técnica All-On-4. Resultados definitivos, carga imediata e altíssima precisão técnica."
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							"data-uid": "src/components/sections/Hero.tsx:72:13",
+							"data-uid": "src/components/sections/Hero.tsx:38:11",
 							"data-prohibitions": "[]",
-							className: "absolute bottom-8 left-8 right-8",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-								"data-uid": "src/components/sections/Hero.tsx:73:15",
+							className: "flex flex-col sm:flex-row gap-6 w-full sm:w-auto",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ContactDialog, {
+								"data-uid": "src/components/sections/Hero.tsx:39:13",
+								"data-prohibitions": "[editContent]",
+								trigger: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
+									"data-uid": "src/components/sections/Hero.tsx:41:17",
+									"data-prohibitions": "[]",
+									size: "lg",
+									className: "h-14 px-10 text-[11px] font-medium uppercase tracking-[0.2em] rounded-none bg-primary text-primary-foreground hover:bg-primary/90 transition-all duration-500 w-full sm:w-auto",
+									children: "Agendar Avaliação"
+								})
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
+								"data-uid": "src/components/sections/Hero.tsx:49:13",
 								"data-prohibitions": "[]",
-								className: "font-serif text-3xl font-bold text-foreground mb-1",
-								children: "Dr. André Godoy"
-							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-								"data-uid": "src/components/sections/Hero.tsx:74:15",
-								"data-prohibitions": "[]",
-								className: "text-primary font-semibold uppercase tracking-widest text-sm",
-								children: "Especialista em AO4"
+								size: "lg",
+								variant: "outline",
+								className: "h-14 px-8 text-[11px] font-medium uppercase tracking-[0.2em] rounded-none border-border text-foreground hover:bg-white/5 hover:text-white transition-all duration-500 w-full sm:w-auto gap-3",
+								asChild: true,
+								children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("a", {
+									"data-uid": "src/components/sections/Hero.tsx:55:15",
+									"data-prohibitions": "[]",
+									href: "#sobre",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Play, {
+										"data-uid": "src/components/sections/Hero.tsx:56:17",
+										"data-prohibitions": "[editContent]",
+										className: "h-4 w-4 text-primary",
+										fill: "currentColor"
+									}), " Conhecer o Doutor"]
+								})
 							})]
 						})
 					]
 				})
-			})]
-		})]
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				"data-uid": "src/components/sections/Hero.tsx:64:7",
+				"data-prohibitions": "[]",
+				className: "absolute bottom-10 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center gap-2 animate-bounce opacity-50",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+					"data-uid": "src/components/sections/Hero.tsx:65:9",
+					"data-prohibitions": "[]",
+					className: "text-[9px] uppercase tracking-[0.3em] text-foreground/70",
+					children: "Scroll"
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+					"data-uid": "src/components/sections/Hero.tsx:66:9",
+					"data-prohibitions": "[]",
+					className: "w-[1px] h-12 bg-gradient-to-b from-foreground/50 to-transparent"
+				})]
+			})
+		]
 	});
 }
 //#endregion
@@ -26618,124 +26569,346 @@ function About() {
 		"data-uid": "src/components/sections/About.tsx:5:5",
 		"data-prohibitions": "[editContent]",
 		id: "sobre",
-		className: "py-24 bg-secondary/30 border-b border-border/50 relative",
+		className: "py-32 bg-background relative overflow-hidden",
 		children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 			"data-uid": "src/components/sections/About.tsx:6:7",
 			"data-prohibitions": "[editContent]",
-			className: "container px-4 relative z-10",
+			className: "container px-6 md:px-12 relative z-10",
 			children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 				"data-uid": "src/components/sections/About.tsx:7:9",
 				"data-prohibitions": "[editContent]",
-				className: "grid grid-cols-1 md:grid-cols-2 gap-16 items-center",
+				className: "grid grid-cols-1 lg:grid-cols-2 gap-20 items-center",
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					"data-uid": "src/components/sections/About.tsx:8:11",
-					"data-prohibitions": "[]",
-					className: "relative order-2 md:order-1",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						"data-uid": "src/components/sections/About.tsx:9:13",
-						"data-prohibitions": "[]",
-						className: "grid grid-cols-2 gap-4",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
-							"data-uid": "src/components/sections/About.tsx:10:15",
-							"data-prohibitions": "[editContent]",
-							src: "https://img.usecurling.com/p/600/800?q=dental%20surgery%20room&color=black&dpr=2",
-							alt: "Clínica Moderna",
-							className: "rounded-2xl shadow-2xl object-cover aspect-[3/4] grayscale-[20%] border border-border/50"
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
-							"data-uid": "src/components/sections/About.tsx:15:15",
-							"data-prohibitions": "[editContent]",
-							src: "https://img.usecurling.com/p/600/800?q=dentist%20teaching&color=blue&dpr=2",
-							alt: "Ensino Odontológico",
-							className: "rounded-2xl shadow-2xl object-cover aspect-[3/4] grayscale-[20%] border border-border/50 translate-y-8"
-						})]
-					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						"data-uid": "src/components/sections/About.tsx:21:13",
-						"data-prohibitions": "[]",
-						className: "absolute -bottom-4 -left-8 bg-primary p-8 rounded-2xl border border-primary/50 shadow-2xl max-w-[280px] hidden md:block z-20",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-							"data-uid": "src/components/sections/About.tsx:22:15",
-							"data-prohibitions": "[]",
-							className: "font-serif text-4xl font-bold text-primary-foreground mb-2",
-							children: "25 Anos"
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-							"data-uid": "src/components/sections/About.tsx:23:15",
-							"data-prohibitions": "[]",
-							className: "text-primary-foreground/90 text-sm font-medium leading-relaxed",
-							children: "De experiência clínica transformando sorrisos com excelência e previsibilidade."
-						})]
-					})]
-				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					"data-uid": "src/components/sections/About.tsx:28:11",
+					"data-uid": "src/components/sections/About.tsx:9:11",
 					"data-prohibitions": "[editContent]",
-					className: "space-y-8 order-1 md:order-2",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						"data-uid": "src/components/sections/About.tsx:29:13",
+					className: "relative h-[500px] lg:h-[700px] w-full order-2 lg:order-1",
+					children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
+							"data-uid": "src/components/sections/About.tsx:10:13",
+							"data-prohibitions": "[editContent]",
+							src: "https://img.usecurling.com/p/800/1000?q=dentist%20portrait%20dark&color=black&dpr=2",
+							alt: "Dr. André Godoy",
+							className: "absolute top-0 left-0 w-[75%] h-[80%] object-cover grayscale opacity-90 transition-all duration-700 hover:grayscale-0"
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
+							"data-uid": "src/components/sections/About.tsx:15:13",
+							"data-prohibitions": "[editContent]",
+							src: "https://img.usecurling.com/p/600/800?q=dental%20surgery%20modern&color=black&dpr=2",
+							alt: "Clínica Moderna",
+							className: "absolute bottom-0 right-0 w-[60%] h-[65%] object-cover grayscale border-[12px] border-background z-10 shadow-2xl transition-all duration-700 hover:grayscale-0"
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							"data-uid": "src/components/sections/About.tsx:22:13",
+							"data-prohibitions": "[]",
+							className: "absolute top-1/2 -right-8 -translate-y-1/2 bg-card p-8 border border-border/50 shadow-2xl z-20 hidden md:block w-48",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+								"data-uid": "src/components/sections/About.tsx:23:15",
+								"data-prohibitions": "[]",
+								className: "font-serif text-5xl font-light text-primary mb-2",
+								children: "25"
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+								"data-uid": "src/components/sections/About.tsx:24:15",
+								"data-prohibitions": "[]",
+								className: "text-muted-foreground text-[10px] uppercase tracking-[0.2em] font-medium leading-relaxed",
+								children: "Anos de Experiência"
+							})]
+						})
+					]
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					"data-uid": "src/components/sections/About.tsx:30:11",
+					"data-prohibitions": "[]",
+					className: "flex flex-col items-start order-1 lg:order-2",
+					children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							"data-uid": "src/components/sections/About.tsx:31:13",
+							"data-prohibitions": "[]",
+							className: "flex items-center gap-4 mb-8",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+								"data-uid": "src/components/sections/About.tsx:32:15",
+								"data-prohibitions": "[]",
+								className: "text-[10px] font-medium text-primary uppercase tracking-[0.3em]",
+								children: "O Especialista"
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+								"data-uid": "src/components/sections/About.tsx:35:15",
+								"data-prohibitions": "[]",
+								className: "h-[1px] w-12 bg-primary/50 block"
+							})]
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("h2", {
+							"data-uid": "src/components/sections/About.tsx:38:13",
+							"data-prohibitions": "[]",
+							className: "text-4xl md:text-5xl font-serif font-light text-foreground mb-10 leading-[1.2]",
+							children: [
+								"Dedicando décadas ao ",
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("br", {
+									"data-uid": "src/components/sections/About.tsx:39:36",
+									"data-prohibitions": "[editContent]"
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+									"data-uid": "src/components/sections/About.tsx:40:15",
+									"data-prohibitions": "[]",
+									className: "italic text-primary",
+									children: "estudo dos implantes"
+								})
+							]
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							"data-uid": "src/components/sections/About.tsx:43:13",
+							"data-prohibitions": "[]",
+							className: "space-y-6 text-base text-muted-foreground leading-relaxed font-light max-w-lg mb-12",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+								"data-uid": "src/components/sections/About.tsx:44:15",
+								"data-prohibitions": "[]",
+								children: [
+									"Com mais de",
+									" ",
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("strong", {
+										"data-uid": "src/components/sections/About.tsx:46:17",
+										"data-prohibitions": "[]",
+										className: "text-foreground font-medium",
+										children: "25 anos de experiência clínica"
+									}),
+									" ",
+									"e",
+									" ",
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("strong", {
+										"data-uid": "src/components/sections/About.tsx:50:17",
+										"data-prohibitions": "[]",
+										className: "text-foreground font-medium",
+										children: "22 anos dedicados ao ensino"
+									}),
+									" ",
+									"na odontologia, o Dr. André Godoy tornou-se uma referência incontestável na Implantodontia moderna."
+								]
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+								"data-uid": "src/components/sections/About.tsx:54:15",
+								"data-prohibitions": "[]",
+								children: "Sua abordagem focada na técnica All-On-4 e implantes sem enxerto ósseo permite entregar resultados extraordinários, aliando profundo rigor científico a uma execução clínica impecável. Confiança que se constrói em cada sorriso restaurado."
+							})]
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("a", {
+							"data-uid": "src/components/sections/About.tsx:61:13",
+							"data-prohibitions": "[]",
+							href: "#curriculo",
+							className: "group flex items-center gap-4 text-[11px] font-medium uppercase tracking-[0.2em] text-foreground hover:text-primary transition-colors",
+							children: ["Ver Currículo Completo", /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								"data-uid": "src/components/sections/About.tsx:66:15",
+								"data-prohibitions": "[]",
+								className: "w-10 h-10 rounded-full border border-border flex items-center justify-center group-hover:border-primary transition-colors",
+								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ArrowRight, {
+									"data-uid": "src/components/sections/About.tsx:67:17",
+									"data-prohibitions": "[editContent]",
+									className: "w-4 h-4"
+								})
+							})]
+						})
+					]
+				})]
+			})
+		})
+	});
+}
+//#endregion
+//#region src/components/sections/Curriculum.tsx
+function Curriculum() {
+	const highlights = [
+		"Especialista em Implantes Totais All-On-4",
+		"25 Anos de Experiência Clínica",
+		"22 Anos de Docência e Ensino na Odontologia",
+		"Pioneiro em Reabilitação sem Enxerto Ósseo",
+		"Membro das principais academias de Implantodontia",
+		"Milhares de sorrisos reconstruídos com sucesso"
+	];
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("section", {
+		"data-uid": "src/components/sections/Curriculum.tsx:14:5",
+		"data-prohibitions": "[editContent]",
+		id: "curriculo",
+		className: "py-32 bg-background relative border-t border-border/30",
+		children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+			"data-uid": "src/components/sections/Curriculum.tsx:15:7",
+			"data-prohibitions": "[editContent]",
+			className: "container px-6 md:px-12",
+			children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				"data-uid": "src/components/sections/Curriculum.tsx:16:9",
+				"data-prohibitions": "[editContent]",
+				className: "grid grid-cols-1 lg:grid-cols-12 gap-16 items-start",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+					"data-uid": "src/components/sections/Curriculum.tsx:17:11",
+					"data-prohibitions": "[]",
+					className: "lg:col-span-5",
+					children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						"data-uid": "src/components/sections/Curriculum.tsx:18:13",
 						"data-prohibitions": "[]",
+						className: "sticky top-32",
 						children: [
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
-								"data-uid": "src/components/sections/About.tsx:30:15",
-								"data-prohibitions": "[]",
-								className: "text-sm font-bold text-primary tracking-widest uppercase mb-4",
-								children: "Trajetória Profissional"
-							}),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
-								"data-uid": "src/components/sections/About.tsx:33:15",
-								"data-prohibitions": "[]",
-								className: "text-3xl md:text-5xl font-serif font-bold text-foreground mb-8 leading-tight",
-								children: "Dedicando décadas ao estudo dos implantes"
-							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								"data-uid": "src/components/sections/About.tsx:36:15",
+								"data-uid": "src/components/sections/Curriculum.tsx:19:15",
 								"data-prohibitions": "[]",
-								className: "space-y-6 text-lg text-muted-foreground leading-relaxed font-medium",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
-									"data-uid": "src/components/sections/About.tsx:37:17",
+								className: "flex items-center gap-4 mb-6",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+									"data-uid": "src/components/sections/Curriculum.tsx:20:17",
 									"data-prohibitions": "[]",
-									children: [
-										"Com ",
-										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("strong", {
-											"data-uid": "src/components/sections/About.tsx:38:23",
-											"data-prohibitions": "[]",
-											className: "text-foreground",
-											children: "25 anos de experiência clínica"
-										}),
-										" e",
-										" ",
-										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("strong", {
-											"data-uid": "src/components/sections/About.tsx:39:19",
-											"data-prohibitions": "[]",
-											className: "text-foreground",
-											children: "22 anos dedicados ao ensino"
-										}),
-										", o Dr. André Godoy tornou-se uma referência incontestável na Implantodontia moderna."
-									]
-								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-									"data-uid": "src/components/sections/About.tsx:42:17",
+									className: "text-[10px] font-medium text-primary uppercase tracking-[0.3em]",
+									children: "Trajetória Profissional"
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+									"data-uid": "src/components/sections/Curriculum.tsx:23:17",
 									"data-prohibitions": "[]",
-									children: "Sua abordagem focada na técnica All-On-4 e implantes sem enxerto ósseo permite entregar resultados extraordinários, aliando profundo rigor científico a uma execução clínica impecável. Confiança que se constrói em cada sorriso restaurado."
+									className: "h-[1px] w-12 bg-primary/50 block"
 								})]
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("h2", {
+								"data-uid": "src/components/sections/Curriculum.tsx:25:15",
+								"data-prohibitions": "[]",
+								className: "text-4xl md:text-5xl font-serif font-light text-foreground leading-[1.2] mb-8",
+								children: [
+									"Rigor Científico & ",
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("br", {
+										"data-uid": "src/components/sections/Curriculum.tsx:26:36",
+										"data-prohibitions": "[editContent]",
+										className: "hidden md:block"
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+										"data-uid": "src/components/sections/Curriculum.tsx:27:17",
+										"data-prohibitions": "[]",
+										className: "italic text-primary",
+										children: "Prática de Excelência"
+									})
+								]
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+								"data-uid": "src/components/sections/Curriculum.tsx:29:15",
+								"data-prohibitions": "[]",
+								className: "text-muted-foreground font-light leading-relaxed mb-8",
+								children: "A união entre o ambiente acadêmico e a prática clínica diária garante a execução de tratamentos previsíveis, seguros e com estética impecável."
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								"data-uid": "src/components/sections/Curriculum.tsx:34:15",
+								"data-prohibitions": "[]",
+								className: "aspect-[4/5] relative w-full max-w-sm border-l border-b border-primary/30 p-4",
+								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
+									"data-uid": "src/components/sections/Curriculum.tsx:35:17",
+									"data-prohibitions": "[editContent]",
+									src: "https://img.usecurling.com/p/600/800?q=dentist%20teaching%20dark&color=black&dpr=2",
+									alt: "Dr. André ensinando",
+									className: "w-full h-full object-cover grayscale opacity-80"
+								})
 							})
 						]
-					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("ul", {
-						"data-uid": "src/components/sections/About.tsx:49:13",
+					})
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+					"data-uid": "src/components/sections/Curriculum.tsx:44:11",
+					"data-prohibitions": "[editContent]",
+					className: "lg:col-span-7 lg:pl-12",
+					children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						"data-uid": "src/components/sections/Curriculum.tsx:45:13",
 						"data-prohibitions": "[editContent]",
-						className: "space-y-5 pt-8 border-t border-border/50",
-						children: [
-							"Especialista em Implantes Totais All-On-4",
-							"25 Anos de Experiência Clínica",
-							"22 Anos de Ensino na Odontologia",
-							"Reabilitação de Alta Complexidade sem Enxerto"
-						].map((item, idx) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("li", {
-							"data-uid": "src/components/sections/About.tsx:56:17",
+						className: "space-y-16",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							"data-uid": "src/components/sections/Curriculum.tsx:47:15",
 							"data-prohibitions": "[editContent]",
-							className: "flex items-center gap-4 text-foreground font-semibold",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CircleCheck, {
-								"data-uid": "src/components/sections/About.tsx:57:19",
-								"data-prohibitions": "[editContent]",
-								className: "h-6 w-6 text-primary shrink-0"
-							}), item]
-						}, idx))
-					})]
+							className: "relative pl-8 md:pl-0",
+							children: [
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+									"data-uid": "src/components/sections/Curriculum.tsx:48:17",
+									"data-prohibitions": "[]",
+									className: "hidden md:block absolute left-[-41px] top-2 w-[1px] h-full bg-border"
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+									"data-uid": "src/components/sections/Curriculum.tsx:49:17",
+									"data-prohibitions": "[]",
+									className: "hidden md:block absolute left-[-45px] top-2 w-2 h-2 rounded-full bg-primary ring-4 ring-background"
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
+									"data-uid": "src/components/sections/Curriculum.tsx:51:17",
+									"data-prohibitions": "[]",
+									className: "text-2xl font-serif text-foreground mb-4",
+									children: "Experiência e Docência"
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+									"data-uid": "src/components/sections/Curriculum.tsx:52:17",
+									"data-prohibitions": "[]",
+									className: "text-muted-foreground font-light leading-relaxed mb-6",
+									children: "Desde o início de sua carreira, o Dr. André Godoy compreendeu que o ensino é a forma mais elevada de aprendizado. Por 22 anos, dedica-se a formar novos especialistas, compartilhando sua expertise em casos de altíssima complexidade."
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									"data-uid": "src/components/sections/Curriculum.tsx:57:17",
+									"data-prohibitions": "[editContent]",
+									className: "bg-card border border-border/50 p-8 relative overflow-hidden",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+										"data-uid": "src/components/sections/Curriculum.tsx:58:19",
+										"data-prohibitions": "[]",
+										className: "absolute right-0 top-0 opacity-5",
+										children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("svg", {
+											"data-uid": "src/components/sections/Curriculum.tsx:59:21",
+											"data-prohibitions": "[]",
+											width: "120",
+											height: "120",
+											viewBox: "0 0 24 24",
+											fill: "currentColor",
+											children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+												"data-uid": "src/components/sections/Curriculum.tsx:60:23",
+												"data-prohibitions": "[editContent]",
+												d: "M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"
+											})
+										})
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("ul", {
+										"data-uid": "src/components/sections/Curriculum.tsx:63:19",
+										"data-prohibitions": "[editContent]",
+										className: "space-y-4 relative z-10",
+										children: highlights.map((item, idx) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("li", {
+											"data-uid": "src/components/sections/Curriculum.tsx:65:23",
+											"data-prohibitions": "[editContent]",
+											className: "flex items-start gap-4 text-foreground/80 font-light text-sm",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Check, {
+												"data-uid": "src/components/sections/Curriculum.tsx:69:25",
+												"data-prohibitions": "[editContent]",
+												className: "h-4 w-4 text-primary shrink-0 mt-0.5"
+											}), item]
+										}, idx))
+									})]
+								})
+							]
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							"data-uid": "src/components/sections/Curriculum.tsx:78:15",
+							"data-prohibitions": "[]",
+							className: "relative pl-8 md:pl-0",
+							children: [
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+									"data-uid": "src/components/sections/Curriculum.tsx:79:17",
+									"data-prohibitions": "[]",
+									className: "hidden md:block absolute left-[-41px] top-2 w-[1px] h-full bg-border"
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+									"data-uid": "src/components/sections/Curriculum.tsx:80:17",
+									"data-prohibitions": "[]",
+									className: "hidden md:block absolute left-[-45px] top-2 w-2 h-2 rounded-full bg-primary ring-4 ring-background"
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
+									"data-uid": "src/components/sections/Curriculum.tsx:82:17",
+									"data-prohibitions": "[]",
+									className: "text-2xl font-serif text-foreground mb-4",
+									children: "Filosofia de Trabalho"
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("blockquote", {
+									"data-uid": "src/components/sections/Curriculum.tsx:83:17",
+									"data-prohibitions": "[]",
+									className: "border-l-2 border-primary pl-6 py-2 my-6",
+									children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+										"data-uid": "src/components/sections/Curriculum.tsx:84:19",
+										"data-prohibitions": "[]",
+										className: "font-serif text-xl md:text-2xl text-foreground italic font-light leading-relaxed",
+										children: "\"A confiança não se compra, se conquista. Cada cirurgia é uma oportunidade de devolver não apenas a função mastigatória, mas a dignidade do paciente.\""
+									})
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+									"data-uid": "src/components/sections/Curriculum.tsx:89:17",
+									"data-prohibitions": "[]",
+									className: "text-muted-foreground font-light leading-relaxed",
+									children: "Utilizando infraestrutura de ponta e planejamento digital minucioso, oferece um ambiente seguro onde a técnica All-On-4 é executada com precisão milimétrica."
+								})
+							]
+						})]
+					})
 				})]
 			})
 		})
@@ -26747,10 +26920,10 @@ var specialties = [
 	{
 		id: 1,
 		title: "Implantes Totais All-On-4",
-		description: "Recupere seu sorriso e sua confiança com a técnica All-On-4. Dentes Fixos Sem Enxerto Ósseo e com Carga Imediata em poucos dias. A solução definitiva para quem busca qualidade de vida e excelência.",
+		description: "Recupere seu sorriso e sua confiança com a técnica All-On-4. Dentes Fixos Sem Enxerto Ósseo e com Carga Imediata em poucos dias.",
 		icon: ShieldCheck,
 		className: "md:col-span-2 md:row-span-2",
-		image: "https://img.usecurling.com/p/1200/800?q=dental%20implant%20surgery&color=blue&dpr=2"
+		image: "https://img.usecurling.com/p/1200/800?q=dental%20implant%20macro&color=black&dpr=2"
 	},
 	{
 		id: 2,
@@ -26758,7 +26931,7 @@ var specialties = [
 		description: "Técnicas avançadas que dispensam procedimentos longos e dolorosos de enxertia óssea prévia.",
 		icon: Sparkles,
 		className: "md:col-span-1 md:row-span-1",
-		image: "https://img.usecurling.com/p/600/600?q=dental%20x-ray&color=gray&dpr=2"
+		image: "https://img.usecurling.com/p/600/600?q=dental%20x-ray&color=black&dpr=2"
 	},
 	{
 		id: 3,
@@ -26766,7 +26939,7 @@ var specialties = [
 		description: "Saia com dentes fixos rapidamente. Previsibilidade e conforto do início ao fim do tratamento.",
 		icon: Clock,
 		className: "md:col-span-1 md:row-span-1",
-		image: "https://img.usecurling.com/p/600/600?q=dentist%20tools&color=black&dpr=2"
+		image: "https://img.usecurling.com/p/600/600?q=dental%20tools%20dark&color=black&dpr=2"
 	},
 	{
 		id: 4,
@@ -26774,7 +26947,7 @@ var specialties = [
 		description: "Harmonia facial e naturalidade. Cada sorriso é planejado digitalmente para resultados perfeitos.",
 		icon: Stethoscope,
 		className: "md:col-span-2 md:row-span-1",
-		image: "https://img.usecurling.com/p/1200/600?q=beautiful%20smile&color=blue&dpr=2"
+		image: "https://img.usecurling.com/p/1200/600?q=beautiful%20smile%20dark&color=black&dpr=2"
 	}
 ];
 var testimonials = [
@@ -26803,100 +26976,116 @@ var testimonials = [
 //#endregion
 //#region src/components/sections/Treatments.tsx
 function Treatments() {
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("section", {
 		"data-uid": "src/components/sections/Treatments.tsx:6:5",
 		"data-prohibitions": "[editContent]",
 		id: "especialidades",
-		className: "py-24 container px-4",
-		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+		className: "py-32 bg-secondary/30 relative",
+		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 			"data-uid": "src/components/sections/Treatments.tsx:7:7",
-			"data-prohibitions": "[]",
-			className: "text-left md:text-center max-w-3xl mx-auto mb-16",
-			children: [
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
-					"data-uid": "src/components/sections/Treatments.tsx:8:9",
-					"data-prohibitions": "[]",
-					className: "text-sm font-bold text-primary tracking-widest uppercase mb-4",
-					children: "Excelência Clínica"
-				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("h3", {
-					"data-uid": "src/components/sections/Treatments.tsx:11:9",
-					"data-prohibitions": "[]",
-					className: "text-3xl md:text-5xl font-serif font-bold mb-6 text-foreground leading-tight",
-					children: [
-						"Soluções Premium em ",
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("br", {
-							"data-uid": "src/components/sections/Treatments.tsx:12:31",
-							"data-prohibitions": "[editContent]",
-							className: "hidden md:block"
-						}),
-						" Reabilitação Oral"
-					]
-				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-					"data-uid": "src/components/sections/Treatments.tsx:14:9",
-					"data-prohibitions": "[]",
-					className: "text-muted-foreground text-lg md:text-xl font-medium",
-					children: "Procedimentos de alto padrão projetados para garantir segurança, rapidez e resultados definitivos."
-				})
-			]
-		}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-			"data-uid": "src/components/sections/Treatments.tsx:20:7",
 			"data-prohibitions": "[editContent]",
-			className: "grid grid-cols-1 md:grid-cols-3 gap-6 auto-rows-[300px]",
-			children: specialties.map((service) => {
-				const Icon = service.icon;
-				return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					"data-uid": "src/components/sections/Treatments.tsx:24:13",
-					"data-prohibitions": "[editContent]",
-					className: cn$1("group relative overflow-hidden rounded-3xl border border-border bg-card transition-all duration-500 hover:border-primary/50 shadow-lg", service.className),
+			className: "container px-6 md:px-12",
+			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				"data-uid": "src/components/sections/Treatments.tsx:8:9",
+				"data-prohibitions": "[]",
+				className: "flex flex-col md:flex-row md:items-end justify-between gap-8 mb-20",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					"data-uid": "src/components/sections/Treatments.tsx:9:11",
+					"data-prohibitions": "[]",
+					className: "max-w-2xl",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						"data-uid": "src/components/sections/Treatments.tsx:31:15",
+						"data-uid": "src/components/sections/Treatments.tsx:10:13",
 						"data-prohibitions": "[]",
-						className: "absolute inset-0 opacity-40 group-hover:opacity-30 transition-opacity duration-500",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
-							"data-uid": "src/components/sections/Treatments.tsx:32:17",
-							"data-prohibitions": "[editContent]",
-							src: service.image,
-							alt: service.title,
-							className: "w-full h-full object-cover grayscale-[30%]"
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-							"data-uid": "src/components/sections/Treatments.tsx:37:17",
-							"data-prohibitions": "[editContent]",
-							className: "absolute inset-0 bg-gradient-to-t from-background/95 via-background/80 to-background/20"
+						className: "flex items-center gap-4 mb-6",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+							"data-uid": "src/components/sections/Treatments.tsx:11:15",
+							"data-prohibitions": "[]",
+							className: "h-[1px] w-12 bg-primary block"
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+							"data-uid": "src/components/sections/Treatments.tsx:12:15",
+							"data-prohibitions": "[]",
+							className: "text-[10px] font-medium text-primary uppercase tracking-[0.3em]",
+							children: "Procedimentos"
 						})]
-					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						"data-uid": "src/components/sections/Treatments.tsx:39:15",
-						"data-prohibitions": "[editContent]",
-						className: "absolute inset-0 p-8 flex flex-col justify-end z-10",
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("h2", {
+						"data-uid": "src/components/sections/Treatments.tsx:16:13",
+						"data-prohibitions": "[]",
+						className: "text-4xl md:text-5xl font-serif font-light text-foreground leading-[1.2]",
 						children: [
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-								"data-uid": "src/components/sections/Treatments.tsx:40:17",
-								"data-prohibitions": "[]",
-								className: "h-16 w-16 rounded-2xl bg-primary/20 border border-primary/30 flex items-center justify-center mb-6 group-hover:bg-primary transition-colors duration-500 backdrop-blur-md",
-								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Icon, {
-									"data-uid": "src/components/sections/Treatments.tsx:41:19",
-									"data-prohibitions": "[editContent]",
-									className: "h-8 w-8 text-primary group-hover:text-primary-foreground transition-colors"
-								})
-							}),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h4", {
-								"data-uid": "src/components/sections/Treatments.tsx:43:17",
+							"Soluções Premium em ",
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("br", {
+								"data-uid": "src/components/sections/Treatments.tsx:17:35",
 								"data-prohibitions": "[editContent]",
-								className: "text-2xl md:text-3xl font-serif font-bold mb-4 text-foreground leading-tight",
-								children: service.title
+								className: "hidden md:block"
 							}),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-								"data-uid": "src/components/sections/Treatments.tsx:46:17",
-								"data-prohibitions": "[editContent]",
-								className: "text-muted-foreground font-medium text-lg transform translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500",
-								children: service.description
-							})
+							" Reabilitação Oral"
 						]
 					})]
-				}, service.id);
-			})
-		})]
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+					"data-uid": "src/components/sections/Treatments.tsx:20:11",
+					"data-prohibitions": "[]",
+					className: "text-muted-foreground text-base font-light max-w-sm leading-relaxed",
+					children: "Procedimentos de alto padrão projetados para garantir segurança, rapidez e resultados definitivos."
+				})]
+			}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+				"data-uid": "src/components/sections/Treatments.tsx:26:9",
+				"data-prohibitions": "[editContent]",
+				className: "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6",
+				children: specialties.map((service, index) => {
+					const isLarge = index === 0;
+					return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						"data-uid": "src/components/sections/Treatments.tsx:30:15",
+						"data-prohibitions": "[editContent]",
+						className: `group relative overflow-hidden bg-background border border-border/50 transition-all duration-700 hover:border-primary/50 ${isLarge ? "md:col-span-2 lg:col-span-2 aspect-[16/9] lg:aspect-auto" : "aspect-square"}`,
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							"data-uid": "src/components/sections/Treatments.tsx:38:17",
+							"data-prohibitions": "[]",
+							className: "absolute inset-0 z-0",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
+								"data-uid": "src/components/sections/Treatments.tsx:39:19",
+								"data-prohibitions": "[editContent]",
+								src: service.image,
+								alt: service.title,
+								className: "w-full h-full object-cover grayscale opacity-40 group-hover:opacity-60 transition-all duration-700 group-hover:scale-105"
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								"data-uid": "src/components/sections/Treatments.tsx:44:19",
+								"data-prohibitions": "[editContent]",
+								className: "absolute inset-0 bg-gradient-to-t from-background via-background/60 to-transparent"
+							})]
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							"data-uid": "src/components/sections/Treatments.tsx:47:17",
+							"data-prohibitions": "[editContent]",
+							className: "absolute inset-0 p-8 md:p-12 flex flex-col justify-end z-10",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								"data-uid": "src/components/sections/Treatments.tsx:48:19",
+								"data-prohibitions": "[editContent]",
+								className: "flex items-start justify-between mb-6",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
+									"data-uid": "src/components/sections/Treatments.tsx:49:21",
+									"data-prohibitions": "[editContent]",
+									className: `font-serif font-light text-foreground leading-tight ${isLarge ? "text-3xl md:text-4xl max-w-md" : "text-2xl"}`,
+									children: service.title
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+									"data-uid": "src/components/sections/Treatments.tsx:56:21",
+									"data-prohibitions": "[]",
+									className: "w-10 h-10 rounded-full bg-background/20 backdrop-blur border border-white/10 flex items-center justify-center group-hover:bg-primary group-hover:border-primary transition-colors duration-500 opacity-0 group-hover:opacity-100 transform translate-y-4 group-hover:translate-y-0",
+									children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ArrowUpRight, {
+										"data-uid": "src/components/sections/Treatments.tsx:57:23",
+										"data-prohibitions": "[editContent]",
+										className: "w-4 h-4 text-white"
+									})
+								})]
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+								"data-uid": "src/components/sections/Treatments.tsx:61:19",
+								"data-prohibitions": "[editContent]",
+								className: "text-muted-foreground font-light text-sm leading-relaxed max-w-md transform translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500 delay-100",
+								children: service.description
+							})]
+						})]
+					}, service.id);
+				})
+			})]
+		})
 	});
 }
 //#endregion
@@ -28562,36 +28751,57 @@ CarouselNext.displayName = "CarouselNext";
 //#endregion
 //#region src/components/sections/Testimonials.tsx
 function Testimonials() {
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("section", {
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
 		"data-uid": "src/components/sections/Testimonials.tsx:14:5",
 		"data-prohibitions": "[editContent]",
 		id: "resultados",
-		className: "py-24 bg-secondary/20 border-y border-border/50 overflow-hidden",
-		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+		className: "py-32 bg-secondary/20 border-y border-border/30 overflow-hidden relative",
+		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 			"data-uid": "src/components/sections/Testimonials.tsx:18:7",
 			"data-prohibitions": "[editContent]",
-			className: "container px-4",
+			className: "absolute inset-0 bg-[radial-gradient(circle_at_center,hsl(var(--primary)/0.03),transparent_70%)]"
+		}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+			"data-uid": "src/components/sections/Testimonials.tsx:20:7",
+			"data-prohibitions": "[editContent]",
+			className: "container px-6 md:px-12 relative z-10",
 			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-				"data-uid": "src/components/sections/Testimonials.tsx:19:9",
+				"data-uid": "src/components/sections/Testimonials.tsx:21:9",
 				"data-prohibitions": "[]",
-				className: "text-center max-w-2xl mx-auto mb-16",
-				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
-					"data-uid": "src/components/sections/Testimonials.tsx:20:11",
+				className: "text-center max-w-2xl mx-auto mb-20",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					"data-uid": "src/components/sections/Testimonials.tsx:22:11",
 					"data-prohibitions": "[]",
-					className: "text-sm font-bold text-primary tracking-widest uppercase mb-2",
-					children: "Social Proof"
+					className: "flex items-center justify-center gap-4 mb-6",
+					children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+							"data-uid": "src/components/sections/Testimonials.tsx:23:13",
+							"data-prohibitions": "[]",
+							className: "h-[1px] w-8 bg-primary block"
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+							"data-uid": "src/components/sections/Testimonials.tsx:24:13",
+							"data-prohibitions": "[]",
+							className: "text-[10px] font-medium text-primary uppercase tracking-[0.3em]",
+							children: "Resultados"
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+							"data-uid": "src/components/sections/Testimonials.tsx:27:13",
+							"data-prohibitions": "[]",
+							className: "h-[1px] w-8 bg-primary block"
+						})
+					]
 				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
-					"data-uid": "src/components/sections/Testimonials.tsx:23:11",
+					"data-uid": "src/components/sections/Testimonials.tsx:29:11",
 					"data-prohibitions": "[]",
-					className: "text-3xl md:text-5xl font-serif font-bold mb-6 text-foreground",
+					className: "text-4xl md:text-5xl font-serif font-light text-foreground",
 					children: "Experiências Reais"
 				})]
 			}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-				"data-uid": "src/components/sections/Testimonials.tsx:27:9",
+				"data-uid": "src/components/sections/Testimonials.tsx:34:9",
 				"data-prohibitions": "[editContent]",
 				className: "max-w-5xl mx-auto relative",
 				children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Carousel, {
-					"data-uid": "src/components/sections/Testimonials.tsx:28:11",
+					"data-uid": "src/components/sections/Testimonials.tsx:35:11",
 					"data-prohibitions": "[editContent]",
 					opts: {
 						align: "center",
@@ -28600,36 +28810,36 @@ function Testimonials() {
 					className: "w-full",
 					children: [
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CarouselContent, {
-							"data-uid": "src/components/sections/Testimonials.tsx:29:13",
+							"data-uid": "src/components/sections/Testimonials.tsx:36:13",
 							"data-prohibitions": "[editContent]",
 							children: testimonials.map((testimonial) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CarouselItem, {
-								"data-uid": "src/components/sections/Testimonials.tsx:31:17",
+								"data-uid": "src/components/sections/Testimonials.tsx:38:17",
 								"data-prohibitions": "[editContent]",
-								className: "md:basis-1/2 lg:basis-1/2 pl-4",
+								className: "md:basis-1/2 lg:basis-1/2 pl-6",
 								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Card, {
-									"data-uid": "src/components/sections/Testimonials.tsx:32:19",
+									"data-uid": "src/components/sections/Testimonials.tsx:39:19",
 									"data-prohibitions": "[editContent]",
-									className: "border-border/50 bg-background/50 backdrop-blur-sm h-full",
+									className: "border-border/50 bg-background/50 backdrop-blur-sm h-full rounded-none",
 									children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(CardContent, {
-										"data-uid": "src/components/sections/Testimonials.tsx:33:21",
+										"data-uid": "src/components/sections/Testimonials.tsx:40:21",
 										"data-prohibitions": "[editContent]",
-										className: "p-8 flex flex-col h-full justify-between",
+										className: "p-10 flex flex-col h-full justify-between",
 										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-											"data-uid": "src/components/sections/Testimonials.tsx:34:23",
+											"data-uid": "src/components/sections/Testimonials.tsx:41:23",
 											"data-prohibitions": "[editContent]",
 											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-												"data-uid": "src/components/sections/Testimonials.tsx:35:25",
+												"data-uid": "src/components/sections/Testimonials.tsx:42:25",
 												"data-prohibitions": "[editContent]",
-												className: "flex gap-1 text-primary mb-6",
+												className: "flex gap-1 text-primary mb-8",
 												children: [...Array(5)].map((_, i) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Star, {
-													"data-uid": "src/components/sections/Testimonials.tsx:37:29",
+													"data-uid": "src/components/sections/Testimonials.tsx:44:29",
 													"data-prohibitions": "[editContent]",
 													className: "h-4 w-4 fill-current"
 												}, i))
 											}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
-												"data-uid": "src/components/sections/Testimonials.tsx:40:25",
+												"data-uid": "src/components/sections/Testimonials.tsx:47:25",
 												"data-prohibitions": "[editContent]",
-												className: "text-lg font-serif italic text-foreground mb-8 leading-relaxed",
+												className: "text-lg font-serif italic font-light text-foreground/90 mb-10 leading-relaxed",
 												children: [
 													"\"",
 													testimonial.content,
@@ -28637,27 +28847,27 @@ function Testimonials() {
 												]
 											})]
 										}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-											"data-uid": "src/components/sections/Testimonials.tsx:44:23",
+											"data-uid": "src/components/sections/Testimonials.tsx:51:23",
 											"data-prohibitions": "[editContent]",
-											className: "flex items-center gap-4 mt-auto",
+											className: "flex items-center gap-5 mt-auto pt-6 border-t border-border/50",
 											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
-												"data-uid": "src/components/sections/Testimonials.tsx:45:25",
+												"data-uid": "src/components/sections/Testimonials.tsx:52:25",
 												"data-prohibitions": "[editContent]",
 												src: testimonial.avatar,
 												alt: testimonial.name,
-												className: "h-12 w-12 rounded-full border border-primary/20 object-cover"
+												className: "h-12 w-12 rounded-full border border-primary/30 object-cover grayscale"
 											}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-												"data-uid": "src/components/sections/Testimonials.tsx:50:25",
+												"data-uid": "src/components/sections/Testimonials.tsx:57:25",
 												"data-prohibitions": "[editContent]",
 												children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-													"data-uid": "src/components/sections/Testimonials.tsx:51:27",
+													"data-uid": "src/components/sections/Testimonials.tsx:58:27",
 													"data-prohibitions": "[editContent]",
-													className: "font-semibold text-foreground",
+													className: "font-medium text-sm text-foreground uppercase tracking-wider",
 													children: testimonial.name
 												}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-													"data-uid": "src/components/sections/Testimonials.tsx:52:27",
+													"data-uid": "src/components/sections/Testimonials.tsx:61:27",
 													"data-prohibitions": "[editContent]",
-													className: "text-sm text-muted-foreground",
+													className: "text-xs text-muted-foreground uppercase tracking-widest mt-1",
 													children: testimonial.role
 												})]
 											})]
@@ -28667,19 +28877,19 @@ function Testimonials() {
 							}, testimonial.id))
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CarouselPrevious, {
-							"data-uid": "src/components/sections/Testimonials.tsx:60:13",
+							"data-uid": "src/components/sections/Testimonials.tsx:71:13",
 							"data-prohibitions": "[editContent]",
-							className: "hidden md:flex -left-12 bg-background border-border hover:bg-primary hover:text-primary-foreground"
+							className: "hidden md:flex -left-16 bg-transparent border-border text-muted-foreground hover:text-primary hover:border-primary rounded-none h-12 w-12"
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CarouselNext, {
-							"data-uid": "src/components/sections/Testimonials.tsx:61:13",
+							"data-uid": "src/components/sections/Testimonials.tsx:72:13",
 							"data-prohibitions": "[editContent]",
-							className: "hidden md:flex -right-12 bg-background border-border hover:bg-primary hover:text-primary-foreground"
+							className: "hidden md:flex -right-16 bg-transparent border-border text-muted-foreground hover:text-primary hover:border-primary rounded-none h-12 w-12"
 						})
 					]
 				})
 			})]
-		})
+		})]
 	});
 }
 //#endregion
@@ -28688,64 +28898,79 @@ function Cta() {
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
 		"data-uid": "src/components/sections/Cta.tsx:7:5",
 		"data-prohibitions": "[]",
-		className: "py-24 relative overflow-hidden border-b border-border/50",
-		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+		className: "py-32 relative overflow-hidden bg-background",
+		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 			"data-uid": "src/components/sections/Cta.tsx:8:7",
-			"data-prohibitions": "[editContent]",
-			className: "absolute inset-0 bg-[radial-gradient(ellipse_at_center,hsl(var(--primary)/0.15),transparent_70%)] -z-10"
-		}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-			"data-uid": "src/components/sections/Cta.tsx:9:7",
 			"data-prohibitions": "[]",
-			className: "container px-4 text-center max-w-4xl mx-auto",
+			className: "absolute inset-0 z-0",
+			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
+				"data-uid": "src/components/sections/Cta.tsx:9:9",
+				"data-prohibitions": "[editContent]",
+				src: "https://img.usecurling.com/p/1920/600?q=dark%20dental%20office%20minimal&color=black&dpr=2",
+				alt: "Clínica",
+				className: "w-full h-full object-cover grayscale opacity-20"
+			}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+				"data-uid": "src/components/sections/Cta.tsx:14:9",
+				"data-prohibitions": "[editContent]",
+				className: "absolute inset-0 bg-gradient-to-t from-background via-background/90 to-background/50"
+			})]
+		}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+			"data-uid": "src/components/sections/Cta.tsx:17:7",
+			"data-prohibitions": "[]",
+			className: "container px-6 md:px-12 text-center max-w-4xl mx-auto relative z-10",
 			children: [
 				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("h2", {
-					"data-uid": "src/components/sections/Cta.tsx:10:9",
+					"data-uid": "src/components/sections/Cta.tsx:18:9",
 					"data-prohibitions": "[]",
-					className: "text-4xl md:text-5xl lg:text-6xl font-serif font-bold mb-8 text-foreground leading-tight",
+					className: "text-4xl md:text-5xl lg:text-6xl font-serif font-light mb-8 text-foreground leading-[1.1]",
 					children: ["Recupere seu sorriso e sua ", /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-						"data-uid": "src/components/sections/Cta.tsx:11:38",
+						"data-uid": "src/components/sections/Cta.tsx:19:38",
 						"data-prohibitions": "[]",
-						className: "text-primary italic",
+						className: "italic text-primary",
 						children: "confiança"
 					})]
 				}),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-					"data-uid": "src/components/sections/Cta.tsx:13:9",
+					"data-uid": "src/components/sections/Cta.tsx:21:9",
 					"data-prohibitions": "[]",
-					className: "text-xl md:text-2xl text-muted-foreground mb-12 leading-relaxed font-medium",
-					children: "Dentes Fixos Sem Enxerto Ósseo e com Carga Imediata. Dê o primeiro passo para a melhor versão do seu sorriso."
+					className: "text-lg md:text-xl text-muted-foreground mb-16 leading-relaxed font-light max-w-2xl mx-auto",
+					children: "Dentes Fixos Sem Enxerto Ósseo e com Carga Imediata. Dê o primeiro passo para a melhor versão do seu sorriso em um ambiente seguro e sofisticado."
 				}),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					"data-uid": "src/components/sections/Cta.tsx:17:9",
+					"data-uid": "src/components/sections/Cta.tsx:26:9",
 					"data-prohibitions": "[]",
 					className: "flex flex-col sm:flex-row justify-center gap-6",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ContactDialog, {
-						"data-uid": "src/components/sections/Cta.tsx:18:11",
+						"data-uid": "src/components/sections/Cta.tsx:27:11",
 						"data-prohibitions": "[editContent]",
-						trigger: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
-							"data-uid": "src/components/sections/Cta.tsx:20:15",
+						trigger: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Button, {
+							"data-uid": "src/components/sections/Cta.tsx:29:15",
 							"data-prohibitions": "[]",
 							size: "lg",
-							className: "h-16 px-10 text-lg uppercase tracking-wider font-bold shadow-xl shadow-primary/20 w-full sm:w-auto",
-							children: "Agendar Avaliação"
+							className: "h-16 px-12 text-[11px] uppercase tracking-[0.2em] font-medium rounded-none bg-primary text-primary-foreground hover:bg-primary/90 w-full sm:w-auto gap-3 transition-all duration-500",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Calendar, {
+								"data-uid": "src/components/sections/Cta.tsx:33:17",
+								"data-prohibitions": "[editContent]",
+								className: "h-4 w-4"
+							}), " Agendar Avaliação"]
 						})
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
-						"data-uid": "src/components/sections/Cta.tsx:28:11",
+						"data-uid": "src/components/sections/Cta.tsx:37:11",
 						"data-prohibitions": "[]",
 						size: "lg",
 						variant: "outline",
-						className: "h-16 px-10 text-lg uppercase tracking-wider font-bold border-primary hover:bg-primary hover:text-primary-foreground w-full sm:w-auto gap-3 transition-colors bg-card",
+						className: "h-16 px-12 text-[11px] uppercase tracking-[0.2em] font-medium rounded-none border-border hover:border-primary hover:bg-transparent hover:text-primary w-full sm:w-auto gap-3 transition-all duration-500 bg-transparent text-foreground",
 						asChild: true,
 						children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("a", {
-							"data-uid": "src/components/sections/Cta.tsx:34:13",
+							"data-uid": "src/components/sections/Cta.tsx:43:13",
 							"data-prohibitions": "[]",
 							href: "https://wa.me/5511912512570",
 							target: "_blank",
 							rel: "noreferrer",
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(MessageSquare, {
-								"data-uid": "src/components/sections/Cta.tsx:35:15",
+								"data-uid": "src/components/sections/Cta.tsx:44:15",
 								"data-prohibitions": "[editContent]",
-								className: "h-6 w-6"
+								className: "h-4 w-4"
 							}), " WhatsApp Direto"]
 						})
 					})]
@@ -28758,28 +28983,32 @@ function Cta() {
 //#region src/pages/Index.tsx
 function Index() {
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-		"data-uid": "src/pages/Index.tsx:9:5",
+		"data-uid": "src/pages/Index.tsx:10:5",
 		"data-prohibitions": "[]",
 		className: "flex flex-col w-full overflow-hidden bg-background",
 		children: [
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Hero, {
-				"data-uid": "src/pages/Index.tsx:10:7",
-				"data-prohibitions": "[editContent]"
-			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(About, {
 				"data-uid": "src/pages/Index.tsx:11:7",
 				"data-prohibitions": "[editContent]"
 			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Treatments, {
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(About, {
 				"data-uid": "src/pages/Index.tsx:12:7",
 				"data-prohibitions": "[editContent]"
 			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Testimonials, {
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Curriculum, {
 				"data-uid": "src/pages/Index.tsx:13:7",
 				"data-prohibitions": "[editContent]"
 			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Cta, {
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Treatments, {
 				"data-uid": "src/pages/Index.tsx:14:7",
+				"data-prohibitions": "[editContent]"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Testimonials, {
+				"data-uid": "src/pages/Index.tsx:15:7",
+				"data-prohibitions": "[editContent]"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Cta, {
+				"data-uid": "src/pages/Index.tsx:16:7",
 				"data-prohibitions": "[editContent]"
 			})
 		]
@@ -28846,4 +29075,4 @@ var App = () => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(BrowserRouter, {
 }));
 //#endregion
 
-//# sourceMappingURL=index-DOsRQhw_.js.map
+//# sourceMappingURL=index-DGy2KaCd.js.map
